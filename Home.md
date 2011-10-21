@@ -1,0 +1,1 @@
+Welcome to the json-schema-validator wiki!
