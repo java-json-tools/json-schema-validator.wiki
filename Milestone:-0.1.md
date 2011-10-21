@@ -7,4 +7,8 @@
 
 * Complete coverage
 * Create README
+
+## Other
+
 * Publish to Maven?
+* Improve Javadoc?
