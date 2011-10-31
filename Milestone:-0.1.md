@@ -1,7 +1,6 @@
 ## Features
 
-* As is
-* Err out on limitations (some of them are done, not all)
+* Finish branch v2, publish it
 
 ## Misc
 
@@ -11,4 +10,3 @@
 ## Other
 
 * Publish to Maven?
-* Improve Javadoc?
