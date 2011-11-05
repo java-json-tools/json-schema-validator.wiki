@@ -1,12 +1,12 @@
 ## Features
 
-* Finish branch v2, publish it
+* Ability to add validators
 
 ## Misc
 
 * Complete coverage
-* Create README
+* Improve README
 
 ## Other
 
-* Publish to Maven?
+* Publish to Maven
