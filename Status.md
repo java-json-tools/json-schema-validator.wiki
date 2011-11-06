@@ -17,7 +17,7 @@ All in all, quite a complete implementation.
 
 ### Currently no support at all for...
 
-**ALL** of section 6 is for now unsupported. Mainly because the author doesn't understand much about it... I prefer to leave it untouched rather than implementing crap :p
+**ALL** of section 6 is for now unsupported. Mainly because I don't understand much about it... I prefer to leave it untouched rather than implementing crap :p
 
 Also, section 5 has three missing keywords:
 
