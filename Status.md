@@ -1,3 +1,18 @@
+## What is supported
+
+All section 5 of the draft is supported, apart from the limitations mentioned below. This includes:
+
+* union types,
+* full dependencies,
+* "multiple extends" (ie, an array of schemas),
+* tuple/non-tuple validation for arrays,
+* $ref (but limited, see below),
+* formats (but limited, see below),
+* enums,
+* etc etc.
+
+All in all, quite a complete implementation.
+
 ## Limitations
 
 ### Currently no support at all for...
