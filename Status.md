@@ -35,7 +35,7 @@ The draft says $ref can be specified by any types of URIs. The support is limite
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
 
-**HOWEVER**: for now, <tt>$ref</tt> will only resolve JSON Path only refs on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the ref will **not** be relative to the downloaded schema as you expect and as it really should be.
+**HOWEVER**: for now, <tt>$ref</tt> will resolve "JSON Path only" (ie, the first example above) ref specifications on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the ref will **not** be relative to the downloaded schema as you expect (and as it should be).
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
