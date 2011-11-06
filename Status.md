@@ -35,7 +35,7 @@ The draft says $ref can be specified by any types of URIs. The support is limite
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
 
-**HOWEVER**: for now, <tt>$ref</tt> will resolve "JSON Path only" (ie, the first example above) ref specifications on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the ref will **not** be relative to the downloaded schema as you expect (and as it should be).
+**HOWEVER**: for now, <tt>$ref</tt> will resolve "JSON Path only" (ie, the first example above) refs on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the refs will **not** be relative to the downloaded schema as you expect (and as it should be).
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -88,5 +88,5 @@ These are two of the format specifications defined by the draft (resp. <tt>host-
 * nothing in the RFC defining hostnames say they should be fully qualified;
 * nothing in the RFC defining mail addresses say they should have a domain component.
 
-This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. As such, this implementation strictly obeys the RFCs, and "foobar" is a perfectly valid hostname -- and email as well.
+This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. And as per both RFCs, <tt>foobar</tt> is a perfectly valid hostname -- and email address.
 
