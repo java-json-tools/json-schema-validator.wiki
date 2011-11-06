@@ -6,7 +6,7 @@ All section 5 of the draft is supported, apart from the limitations mentioned be
 * full dependencies,
 * "multiple extends" (ie, an array of schemas),
 * tuple/non-tuple validation for arrays,
-* $ref (but limited, see below),
+* $ref (but limited, see below) with loop detection,
 * formats (but limited, see below),
 * enums,
 * etc etc.
