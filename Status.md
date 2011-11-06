@@ -12,19 +12,60 @@ Also, section 5 has three missing keywords:
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema). As to the two other ones, they are important schema metadata which are in the plans. Just not yet, though.
 
+### <tt>$ref</tt> limitations
+
+The draft says $ref can be specified by any types of URIs. The support is limited to URLs for now. JSON paths, however, _are_ supported, including as fragments in URL. Therefore, these will work as values to <tt>$ref</tt>:
+
+* <tt>#/some/path</tt> (a JSON Path of the currently active schema -- however see below);
+* <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
+* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
+
+**HOWEVER**: for now, <tt>$ref</tt> will only resolve JSON Path only refs on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the ref will **not** be relative to the downloaded schema as you expect and as it really should be.
+
+## What the draft doesn't say explicitly, but which is implicit, and is implemented
+
+(for some definition of "implicit")
+
+### <tt>properties</tt> and <tt>patternProperties</tt>
+
+If a property of an object instance being validated matches exactly a field defined in <tt>properties</tt>, then this property will be validated against the corresponding schema, so far so good.
+
+However, nothing says that this property should match only _this_ schema. In fact, in this case, the implementation also goes through <tt>patternProperties</tt> to see if the property happens to match a regex in there too (and see below about regexes). If <b>and only if</b> the property matches neither of them is <tt>additionalProperties</tt> considered (provided that it is not <tt>false</tt>, of course).
+
+As an example, consider this schema:
+
+```json
+{
+    "type": "object",
+    "properties": {
+        "p1": { "type": "string" }
+    },
+    "patternProperties": {
+        "p": { "minLength": 10 },
+        "1": { "format": "host-name" }
+    }
+}
+```
+
+Now, if the instance to validate contains a property named <tt>p1</tt>:
+
+* it will of course have to match the schema defined by the corresponding entry in <tt>properties</tt>;
+* but it also matches regexes <tt>p</tt> and <tt>1</tt> (again, see below), so it will have in fact to match _all three schemas_: the one defined in <tt>properties</tt> and the two schemas in <tt>patternProperties</tt>.
+
 ## Discussions about some fine points of the draft
 
-### Regex support
+### Regex support: ECMA 262, and the real definition of "matching"
 
-The draft is quite clear that regexes should conform to ECMA 262, even though it doesn't say it explicitly. This rules out java.util.regex entirely. The choice here has been to use Rhino's Javascript engine for regex support -- you can't really get any closer.
+The draft is quite clear that regexes should conform to ECMA 262. This rules out <tt>java.util.regex</tt> entirely. In fact, the only Java library able to process ECMA 262 regexes is really Rhino and its Javascript engine. This is what this API uses.
 
-Also, even though the draft only implies it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you have to anchor them! This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>, so beware. A JSON Schema implementation which doesn't act this way is broken.
+Also, even though the draft only _implies_ it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you have to anchor them! This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>, so beware. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
 ### Hostname and email validation
 
 These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The fine points:
 
-* nothing in the RFC defining hostnames say they should be fully qualified -- so, non FQDN hostnames will validate;
-* nothing in the RFC defining mail addresses say they should have a domain component either -- so, non fully qualified email addresses will validate as well.
+* nothing in the RFC defining hostnames say they should be fully qualified;
+* nothing in the RFC defining mail addresses say they should have a domain component.
 
-This implementation strictly obeys the RFCs. As the draft doesn't specify either of the two points above, the RFCs are enforced by default, and non FQDN hostnames and emails without a domain component **are** valid.
+This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. As such, this implementation strictly obeys the RFCs, and "foobar" is a perfectly valid hostname -- and email as well.
+
