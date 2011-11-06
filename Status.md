@@ -2,7 +2,7 @@
 
 All section 5 of the draft is supported, apart from the limitations mentioned below. This includes:
 
-* union types,
+* union types (in <tt>type</tt> _as well as_ in <tt>disallow),
 * full dependencies,
 * "multiple extends" (ie, an array of schemas),
 * tuple/non-tuple validation for arrays,
