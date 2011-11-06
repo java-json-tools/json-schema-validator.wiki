@@ -1,4 +1,4 @@
-## First: what is NOT supported
+## Limitations
 
 ### Currently no support at all for...
 
@@ -21,6 +21,12 @@ The draft says $ref can be specified by any types of URIs. The support is limite
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
 
 **HOWEVER**: for now, <tt>$ref</tt> will only resolve JSON Path only refs on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the ref will **not** be relative to the downloaded schema as you expect and as it really should be.
+
+### <tt>color</tt> and <tt>style</tt> format specifications
+
+These format specifications aim to validate respectively a CSS 2.1 color and style. Unfortunately, the best candidate I have found for parsing CSS, [jStyleParser](http://cssbox.sourceforge.net/jstyleparser/), is not available on maven...
+
+So, it is right now a mix of regexes and whatever information I could gather on CSS -- not much.
 
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
