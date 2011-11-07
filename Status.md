@@ -88,5 +88,20 @@ These are two of the format specifications defined by the draft (resp. <tt>host-
 * nothing in the RFCs defining hostnames says they should be fully qualified;
 * nothing in the RFCs defining mail addresses says they should have a domain component.
 
-This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. Which means that, for instance, as far as all relevant RFCs are concerned, <tt>foobar</tt> is a perfectly valid hostname -- and email address. This implementation will therefore validate them as such.
+This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. Therefore, as far as all relevant RFCs are concerned, <tt>foobar</tt> is a perfectly valid hostname -- and email address.
+
+As a workaround, you can use a combination of the appropriate <tt>format</tt> with a <tt>pattern</tt> specification. For instance:
+
+```json
+// Host names:
+{
+    "format": "host-name",
+    "pattern": "\\\\.[^.]+$"
+}
+// Email address:
+{
+    "format": "email",
+    "pattern": "@[^.]+(\\\\.[^.]+)+$"
+}
+```
 
