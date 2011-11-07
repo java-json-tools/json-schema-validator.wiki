@@ -73,6 +73,27 @@ Now, if the instance to validate contains a property named <tt>p1</tt>:
 * it will of course have to match the schema defined by the corresponding entry in <tt>properties</tt>;
 * but it also matches regexes <tt>p</tt> and <tt>1</tt> (again, see below), so it will have in fact to match _all three schemas_: the one defined in <tt>properties</tt> and the two schemas in <tt>patternProperties</tt>.
 
+### <tt>divisibleBy</tt>, <tt>exclusiveM{in,ax}imum</tt> and <tt>m{in,ax}imum</tt>
+
+Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt> is present, then <tt>minimum</tt> MUST also be present. Neither does it say that the number in <tt>divisibleBy</tt> must not be 0. However, if you have a look at [the schema](http://json-schema.org/draft-03/schema) , you see this:
+
+```json
+// divisibleBy definition:
+"divisibleBy" : {
+	"type" : "number",
+	"minimum" : 0,
+	"exclusiveMinimum" : true,
+	"default" : 1
+},
+// dependencies:
+"dependencies" : {
+	"exclusiveMinimum" : "minimum",
+	"exclusiveMaximum" : "maximum"
+},
+```
+
+Which means what it means. Those are therefore enforced at the syntax checking level.
+
 ## Discussions about some fine points of the draft
 
 ### Regex support: ECMA 262, and the real definition of "matching"
