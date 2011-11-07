@@ -77,9 +77,9 @@ Now, if the instance to validate contains a property named <tt>p1</tt>:
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
-The draft is quite clear that regexes should conform to ECMA 262. This rules out <tt>java.util.regex</tt> entirely. In fact, the only Java library able to process ECMA 262 regexes is really Rhino and its Javascript engine. This is what this API uses.
+The draft is quite clear that regexes should conform to ECMA 262. This rules out <tt>java.util.regex</tt> entirely (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that reason.
 
-Also, even though the draft only _implies_ it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you have to anchor them! This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>, so beware. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
+Also, even though the draft only _implies_ it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
 ### Hostname and email validation
 
