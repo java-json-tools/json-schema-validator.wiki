@@ -43,6 +43,10 @@ These format specifications aim to validate respectively a CSS 2.1 color and sty
 
 So, it is right now a mix of regexes and whatever information I could gather on CSS -- not much.
 
+### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
+
+In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents _that_ big, do you?
+
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
 (for some definition of "implicit")
@@ -126,3 +130,9 @@ As a workaround, you can use a combination of the appropriate <tt>format</tt> wi
 }
 ```
 
+### <tt>utc-millisec</tt> validation
+
+This is said to be the number of milliseconds since epoch. This is, in essence, a signed 32-bit integer times 1000. The implementation makes the choice to consider an instance with this format invalid if:
+
+* it is negative, or
+* its result divided by 1000 is greater than 2^31 - 1.
