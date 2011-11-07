@@ -136,3 +136,5 @@ This format specification is said to be the number of milliseconds since epoch (
 
 * it is negative, or
 * its result divided by 1000 is greater than 2^31 - 1.
+
+This may, or may not be, a problem for you, YMMV. But if you actually plan to _use_ such a formatted value in one of your programs, I think it is useful to enforce these.
