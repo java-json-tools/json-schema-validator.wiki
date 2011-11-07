@@ -4,3 +4,6 @@ This is a pure Java implementation of JSON input validation using the JSON Schem
 
 See [here](https://github.com/fge/json-schema-validator/wiki/Status) for a complete status of the implementation.
 
+## Why?
+
+Because I need it for another project of mine which will use JSON heavily... And the only existing implementations were too limited for my tastes!
