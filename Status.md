@@ -132,7 +132,7 @@ As a workaround, you can use a combination of the appropriate <tt>format</tt> wi
 
 ### <tt>utc-millisec</tt> validation
 
-This is said to be the number of milliseconds since epoch. This is, in essence, a signed 32-bit integer times 1000. The implementation makes the choice to consider an instance with this format invalid if:
+This format specification is said to be the number of milliseconds since epoch (that is, Jan 1st 1970 at 00:00 GMT). This is, in essence, a signed 32-bit integer times 1000. The implementation makes the choice to consider a numeric instance bound to this format specification invalid if:
 
 * it is negative, or
 * its result divided by 1000 is greater than 2^31 - 1.
