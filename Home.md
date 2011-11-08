@@ -4,9 +4,9 @@ This is a pure Java implementation of JSON input validation using the JSON Schem
 
 See [here](Status) for a complete status of the implementation.
 
-<b>Version 0.1 is out</b>, see [here](Version-0.1) for a list of features.
+<b>Version 0.1 is out</b>, see [here](Version 0.1) for a list of features.
 
-Next version, 0.2, has [planned features](Planned-in-0.2) already. If you want to see something in there, do not hesitate to open an issue.
+Next version, 0.2, has [planned features](Planned in 0.2) already. If you want to see something in there, do not hesitate to open an issue.
 
 ## Why?
 
