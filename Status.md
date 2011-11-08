@@ -29,13 +29,15 @@ The <tt>default</tt> keyword is likely never to be supported since this API is a
 
 ### <tt>$ref</tt> limitations
 
-The draft says $ref can be specified by any types of URIs. The support is limited to URLs for now. JSON paths, however, _are_ supported, including as fragments in URL. Therefore, these will work as values to <tt>$ref</tt>:
+The draft says $ref can be specified by any types of URIs. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON paths, or a combination of both. For instance:
 
 * <tt>#/some/path</tt> (a JSON Path of the currently active schema -- however see below);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
 
-**HOWEVER**: for now, <tt>$ref</tt> will resolve "JSON Path only" (ie, the first example above) refs on the schema which you registered when constructing your <tt>JsonValidator</tt> object (FIXME: make Javadoc accessible). This means that if you grab a schema over the Internet which contains <tt>$ref</tt> keywords in it, the refs will **not** be relative to the downloaded schema as you expect (and as it should be).
+It will also work correctly for references within downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
+
+Also note that while the draft says any URI is supported in theory, this implementation will likely never accept _all_ URIs. HTTP was a must. HTTPS will certainly get in. But other types of URIs is uncertain -- mostly because I don't see why someone would use, for instance, <tt>irc://</tt> as a URI!
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
