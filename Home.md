@@ -1,9 +1,15 @@
 ## Introduction
 
-This is a pure Java implementation of JSON input validation using the JSON Schema draft (version 3 at the moment). It uses Jackson (http://jackson.codehaus.org) as its core.
+This is a pure Java implementation of JSON input validation using the JSON Schema draft (version 3 at the moment). It uses [Jackson](http://jackson.codehaus.org) as its core.
 
-See [here](https://github.com/fge/json-schema-validator/wiki/Status) for a complete status of the implementation.
+See [here](Status) for a complete status of the implementation.
+
+<b>Version 0.1 is out</b>, see [here](Version-0.1) for a list of features.
+
+Next version, 0.2, has [planned features](Planned-in-0.2) already. If you want to see something in there, do not hesitate to open an issue.
 
 ## Why?
 
 Because I need it for another project of mine which will use JSON heavily... And the only existing implementations were too limited for my tastes!
+
+And because I think it can be useful to other people. And because it trains me in Java ;)
