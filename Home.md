@@ -6,7 +6,7 @@ See [here](Status) for a complete status of the implementation.
 
 <b>Version 0.1 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/Version-0.1) for a list of features.
 
-Next version, 0.2, has [planned features](Planned in 0.2) already. If you want to see something in there, do not hesitate to open an issue.
+Next version, 0.2, has [planned features](https://github.com/fge/json-schema-validator/wiki/Planned in 0.2) already. If you want to see something in there, do not hesitate to open an issue.
 
 ## Why?
 
