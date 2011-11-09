@@ -49,6 +49,8 @@ So, it is right now a mix of regexes and whatever information I could gather on 
 
 In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents _that_ big, do you?
 
+Numeric instances (integers and numbers) are another story, see below.
+
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
 (for some definition of "implicit")
@@ -101,6 +103,14 @@ Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt
 Which means what it means. Those are therefore enforced at the syntax checking level.
 
 ## Discussions about some fine points of the draft
+
+### Numeric instance validation
+
+This applies to integer and number JSON nodes, and therefore to the <tt>minimum</tt>, <tt>maximum</tt> and <tt>divisibleBy</tt> keywords. And especially to the latter.
+
+What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. This is why all three validators above use Java's BigDecimal for validation.
+
+On the TODO list is a way to make the validation process faster at least for numbers falling within Java's long primitive type (this is likely to represent a good number of use cases, so it is worth it). For decimal validation however, rounding has to be taken into account... And rounding precision means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and will likely be so for the foreseeable future.
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
