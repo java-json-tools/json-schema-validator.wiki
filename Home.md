@@ -2,7 +2,7 @@
 
 This is a pure Java implementation of JSON input validation using the JSON Schema draft (version 3 at the moment). It uses [Jackson](http://jackson.codehaus.org) at its core. Simply because there is no better JSON API out there.
 
-Note that the draft as it currently stands leaves room for interpretation. I try to stick to it to the best of my capacity, but in some cases I chose to derive from it a little. See [here](Status) for a discussion.
+Note that the draft as it currently stands leaves room for interpretation. I try to stick to it to the best of my capacity, but in some cases I chose to derive from it a little. See [here](https://github.com/fge/json-schema-validator/wiki/Status) for a discussion.
 
 <b>Version 0.1 is out -- but don't use it, use 0.1.1</b>, see [here](https://github.com/fge/json-schema-validator/wiki/Version-0.1) for a list of features.
 
