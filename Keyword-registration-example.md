@@ -57,7 +57,7 @@ Note that they never validate "in depth". For instance, a validator for <tt>prop
 As to the validator for the "required" keyword, it is the opposite:
 
 * in draft v3, it serves no purpose;
-* in draft v4, it takes over the role of checking whether its is in charge of checking the presence of the required children nodes.
+* in draft v4, it takes over the role of checking whether the required child nodes are there.
 
 Now, on to writing validators for the new definition of <tt>properties</tt> and <tt>required</tt>.
 
