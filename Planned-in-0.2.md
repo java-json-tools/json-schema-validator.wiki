@@ -2,6 +2,8 @@
 
 As the JSON Schema specification is just a draft, it will be a useful feature to have. It will allow for instance to test planned changes in draft v4 (where, for instance, <tt>required</tt> is no more an attribute of a schema attached to <tt>properties</tt> but a first-level keyword).
 
+<b>UPDATE:</b> Done! See [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example)
+
 ## Logging
 
 Yes, that's right: no logging at all for now...
