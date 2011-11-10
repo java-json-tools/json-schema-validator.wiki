@@ -115,7 +115,7 @@ public final class PropertiesSyntaxValidator
 
 ### Keyword validator
 
-None! Remember that keyword validators never check in depth. There is a dedicated validator named <tt>AlwaysTrueKeywordValidator</tt> which we will use for that purpose. (<b>FIXME: API may change for this in the not so distant future</b>)
+None! Remember that keyword validators never check in depth, and as explained in the introduction, there is nothing to validate for <tt>properties</tt> anymore. We therefore use a dedicated validator named <tt>AlwaysTrueKeywordValidator</tt>. (<b>FIXME: API may change for this in the not so distant future</b>)
 
 ## New validators for <tt>required</tt>
 
