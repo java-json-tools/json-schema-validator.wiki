@@ -51,6 +51,12 @@ In a schema, these enforce resp. the minimum/maximum length of a string instance
 
 Numeric instances (integers and numbers) are another story, see below.
 
+### URI support
+
+For keywords such as <tt>id</tt>, <tt>$ref</tt> or <tt>$schema</tt>, the draft only says that values should be URIs. But this is pretty vague. <tt>irc://irc.freenode.net</tt> is a perfectly valid URI, for instance, and it will never point to any valid content.
+
+So, right now, what is supported is JSON paths and HTTP URLs (yes, not HTTPS yet), or a combination of both.  Chances are high that other schemes will be supported, but I will be _highly_ reluctant to ever supporting relative URIs with a non-empty scheme specific part (<tt>a/b/c#/d/e</tt> -- relative to what?).
+
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
 (for some definition of "implicit")
