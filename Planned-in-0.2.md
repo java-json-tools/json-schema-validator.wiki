@@ -2,7 +2,7 @@
 
 As the JSON Schema specification is just a draft, it will be a useful feature to have. It will allow for instance to test planned changes in draft v4 (where, for instance, <tt>required</tt> is no more an attribute of a schema attached to <tt>properties</tt> but a first-level keyword).
 
-<b>UPDATE:</b> Done! See [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example)
+<b>DONE</b> -- see [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example)
 
 ## Logging
 
@@ -25,4 +25,8 @@ Ability to handle JSON Schemas presented as:
 
 and say we want to validate an instance against <tt>#/schema1</tt>.
 
+<b>DONE</b>
 
+## Faster numeric instance validation for <tt>long</tt>
+
+Right now, <tt>divisibleBy</tt>, <tt>minimum</tt> and <tt>maximum</tt> always use Java's <tt>BigDecimal</tt> for accuracy reasons (see also the status page). However this can be shortened to a check with <tt>long</tt> if both the instance and the value of the keywords fit within this type.
