@@ -41,7 +41,7 @@ This example illustrates how to do this with the API as it stands today.
 
 The syntax validation step ensures that the data is well-formed, so that keyword validators (see below) do not have to worry whether their data is correct -- they just grab it. There must be a syntax validator for _each and every keyword_, even if there is no matching keyword validator. This is to ensure that the schema is fully correct.
 
-A syntax validator will therefore check whether the primitive type(s) of the keyword is/are correct. In the event where the primitive type is a container node (array or object), it will potentially have to check whether the values of the node are of the correct type as well (for instance, the syntax validator for <tt>properties</tt> must check whether all values are at least objects).
+A syntax validator will therefore check whether the primitive type(s) of the keyword is/are correct. In the event where the primitive type is a container node (array or object), it will potentially have to check whether the children nodes are of the correct type as well (for instance, the syntax validator for <tt>properties</tt> will check whether all children nodes are at least objects).
 
 Syntax validation is done on demand. This means that if you have a deeply nested schema and the instance to validate never crosses certain paths in the schema, then these paths will not be validated at all. This is done on purpose (consider <tt>$ref</tt>).
 
