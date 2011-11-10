@@ -31,9 +31,9 @@ The <tt>default</tt> keyword is likely never to be supported since this API is a
 
 The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON paths, or a combination of both. For instance:
 
-* <tt>#/some/path</tt> (a JSON Path of the currently active schema -- however see below);
+* <tt>#/some/path</tt> (a JSON Path of the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
-* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the schema).
+* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the downloaded schema).
 
 It will also work correctly for references within downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
 
