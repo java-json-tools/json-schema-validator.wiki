@@ -72,7 +72,7 @@ Now, on to writing validators for the new definition of <tt>properties</tt> and 
 It only has to check the following:
 
 * whether <tt>properties</tt> is actually an object;
-* whether the values of object properties are objects themselves.
+* whether the children of this object are objects themselves.
 
 Here is the code (imports/package skipped for terseness):
 
