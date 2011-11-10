@@ -27,9 +27,9 @@ Also, section 5 has three missing keywords:
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema). As to the two other ones, they are important schema metadata which are in the plans. Just not yet, though.
 
-### <tt>$ref</tt> limitations
+### <tt>$ref</tt> limitations and URI support in general
 
-The draft says $ref can be specified by any types of URIs. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON paths, or a combination of both. For instance:
+The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON paths, or a combination of both. For instance:
 
 * <tt>#/some/path</tt> (a JSON Path of the currently active schema -- however see below);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
@@ -37,7 +37,10 @@ The draft says $ref can be specified by any types of URIs. The support is limite
 
 It will also work correctly for references within downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
 
-Also note that while the draft says any URI is supported in theory, this implementation will likely never accept _all_ URIs. HTTP was a must. HTTPS will certainly get in. But other types of URIs is uncertain -- mostly because I don't see why someone would use, for instance, <tt>irc://</tt> as a URI!
+Also note that while the draft says any URI is supported in theory, this implementation will likely never accept _all_ URIs. HTTP was a must. HTTPS will certainly get in. Some other schemes too. But consider the list below -- all are valid URIs:
+
+* <tt>irc://irc.freenode.net</tt>: this URI cannot even point to content...
+* <tt>a/b/c#/d/e</tt>: relative to _what_?
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -51,11 +54,6 @@ In a schema, these enforce resp. the minimum/maximum length of a string instance
 
 Numeric instances (integers and numbers) are another story, see below.
 
-### URI support
-
-For keywords such as <tt>id</tt>, <tt>$ref</tt> or <tt>$schema</tt>, the draft only says that values should be URIs. But this is pretty vague. <tt>irc://irc.freenode.net</tt> is a perfectly valid URI, for instance, and it will never point to any valid content.
-
-So, right now, what is supported is JSON paths and HTTP URLs (yes, not HTTPS yet), or a combination of both.  Chances are high that other schemes will be supported, but I will be _highly_ reluctant to ever supporting relative URIs with a non-empty scheme specific part (<tt>a/b/c#/d/e</tt> -- relative to what?).
 
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
