@@ -51,7 +51,7 @@ Syntax validation is done on demand. This means that if you have a deeply nested
 
 Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc). They are instantiated on demand for a given path in the instance (a JSON path, to be precise), according to the keywords appearing in the current schema.
 
-Validation is done in depth, which means, for path <tt>#/x</tt>, if subpath <tt>y</tt> is available, then <tt>#/x/y</tt> will be validated etc. This applies to container nodes, and is handled by <tt>ObjectValidator</tt> and <tt>ArrayValidator</tt> for object nodes and array nodes respectively.
+The validation process is done in depth, which means, for path <tt>#/x</tt>, if subpath <tt>y</tt> is available, then <tt>#/x/y</tt> will be validated etc. Spawning validators for subpaths only applies to container nodes, and is handled by <tt>ObjectValidator</tt> and <tt>ArrayValidator</tt> for object nodes and array nodes respectively. But for one given path, only keyword validators necessary for the current path will be instantiated.
 
 Apart from a few exceptions (keywords which require that instance validation be done with other schemas for the current path, such as <tt>extends</tt> or <tt>dependencies</tt>), keyword validators never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas, since children are at different paths. In fact, in our example, its role will change:
 
