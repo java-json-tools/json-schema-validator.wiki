@@ -136,15 +136,15 @@ This implementation strictly obeys the RFCs. The draft doesn't force hostnames o
 As a workaround, you can use a combination of the appropriate <tt>format</tt> with a <tt>pattern</tt> specification. For instance:
 
 ```json
-// Host names:
+// Host names: at least one dot in it
 {
     "format": "host-name",
-    "pattern": "\\\\.[^.]+$"
+    "pattern": "\\\\."
 }
-// Email address:
+// Email address: at least a @, followed by everything but a point one or more times, followed by a dot
 {
     "format": "email",
-    "pattern": "@[^.]+(\\\\.[^.]+)+$"
+    "pattern": "@[^.]+\\\\."
 }
 ```
 
