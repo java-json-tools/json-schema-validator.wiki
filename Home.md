@@ -8,6 +8,8 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 Next version, 0.2, has [planned features](https://github.com/fge/json-schema-validator/wiki/Planned in 0.2) already. If you want to see something in there, do not hesitate to open an issue.
 
+Future plans [here](https://github.com/fge/json-schema-validator/wiki/In the future).
+
 ## Why?
 
 Because I need it for another project of mine which will use JSON heavily... And the only existing implementations were too limited for my tastes!
