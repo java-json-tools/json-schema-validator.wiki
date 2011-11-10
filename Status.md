@@ -133,7 +133,7 @@ These are two of the format specifications defined by the draft (resp. <tt>host-
 
 This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. Therefore, as far as all relevant RFCs are concerned, <tt>foobar</tt> is a perfectly valid hostname -- and email address.
 
-As a workaround, you can use a combination of the appropriate <tt>format</tt> with a <tt>pattern</tt> specification. For instance:
+As a workaround, you can use a combination of the appropriate <tt>format</tt> with a minimalist <tt>pattern</tt> specification. For instance:
 
 ```json
 // Host names: at least one dot in it
@@ -147,6 +147,8 @@ As a workaround, you can use a combination of the appropriate <tt>format</tt> wi
     "pattern": "@[^.]+\\\\."
 }
 ```
+
+This is enough, since Java's <tt>InetAddress</tt> (for hostnames) and <tt>InternetAddress</tt> (for emails) validation will ensure that the inputs are well formed.
 
 ### <tt>utc-millisec</tt> validation
 
