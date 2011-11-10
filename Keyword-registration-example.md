@@ -74,12 +74,20 @@ It only has to check the following:
 * whether <tt>properties</tt> is actually an object;
 * whether the children of this object are objects themselves.
 
-Here is the code (imports/package skipped for terseness):
+Here is the code (imports/package skipped for terseness, but comments added for clarity):
 
 ```java
 public final class PropertiesSyntaxValidator
     extends SyntaxValidator
 {
+    // A syntax validator only takes a ValidationContext as an argument.
+    // The SyntaxValidator abstract class takes three arguments: the context,
+    // the name of the keyword to be validated and the valid types for
+    // this keyword. Here there is only one type.
+    //
+    // The SyntaxValidator abstract class will do primary type checking for you.
+    // If you want to do more type checking, it is done in .checkFurther(), which
+    // you are required to implement, even if empty.
     public PropertiesSyntaxValidator(final ValidationContext context)
     {
         super(context, "properties", NodeType.OBJECT);
@@ -88,7 +96,10 @@ public final class PropertiesSyntaxValidator
     @Override
     protected void checkFurther()
     {
-        //Check that all child elements are objects
+        // Check that all children nodes are objects.
+        // Jackson returns a lot of iterators but it's often much more
+        // practical to manipulate Collections instead: this is what
+        // CollectionUtils is for.
 
         final SortedMap<String, JsonNode> fields = CollectionUtils
             .toSortedMap(node.getFields());
@@ -101,7 +112,6 @@ public final class PropertiesSyntaxValidator
 }
 ```
 
-The basic <tt>SyntaxValidator</tt> implementation will check for you whether the keyword has the correct type (see constructor). Further, we need to check the value of children nodes: that's in <tt>checkFurther</tt>.
 
 ### Keyword validator
 
