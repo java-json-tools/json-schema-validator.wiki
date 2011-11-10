@@ -49,7 +49,7 @@ A syntax validator will therefore check whether the primitive type(s) of the key
 
 Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc).
 
-Note that apart from a few exceptions (keywords which require that validation with other schemas be done for the current path in the instance, such as <tt>extends</tt> or <tt>dependencies</tt> for instance), they never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas (this is another mechanism). In fact, in our example, its role will change:
+Note that apart from a few exceptions (keywords which require that validation with other schemas be done for the current path in the instance, such as <tt>extends</tt> or <tt>dependencies</tt>), they never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas (children are at different paths in the instance!). In fact, in our example, its role will change:
 
 * in draft v3, it is in charge of checking that the required properties are there, since <tt>required</tt> is an attribute of subschemas;
 * in draft v4, it won't have to check anything!
