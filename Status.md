@@ -148,7 +148,7 @@ As a workaround, you can use a combination of the appropriate <tt>format</tt> wi
 }
 ```
 
-This is enough, since Java's <tt>InetAddress</tt> (for hostnames) and <tt>InternetAddress</tt> (for emails) validation will ensure that the inputs are well formed.
+This is enough, since the format validators themselves will ensure that the inputs are well formed.
 
 ### <tt>utc-millisec</tt> validation
 
