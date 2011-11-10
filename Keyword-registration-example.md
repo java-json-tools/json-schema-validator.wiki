@@ -51,7 +51,7 @@ Keyword validators are the meat of validation, and they validate your documents.
 
 Note that apart from a few exceptions (keywords which require that validation with other schemas be done for the current path in the instance, such as <tt>extends</tt> or <tt>dependencies</tt>), they never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas (children are at different paths in the instance!). In fact, in our example, its role will change:
 
-* in draft v3, it is in charge of checking that the required properties are there, since <tt>required</tt> is an attribute of subschemas;
+* in draft v3, it is in charge of checking that the required properties are there, since <tt>required</tt> is an attribute of subschemas, and its validation must be done for the current path;
 * in draft v4, it won't have to check anything!
 
 As to the validator for the "required" keyword, it is the opposite:
