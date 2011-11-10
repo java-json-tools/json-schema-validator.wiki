@@ -4,8 +4,8 @@ The current JSON Schema specification is not set in stone. The current draft, v3
 
 A proposal for draft v4 is to change the meaning of the <tt>required</tt> keyword:
 
-* in draft v3, it is a property attached to a schema in <tt>properties</tt>, which means the property is required to appear for the instance to be valid;
-* in draft v4, it is now a first level keyword, and is an array containing the list of properties which must be present for the instance to validate.
+* in draft v3, it is an attribute attached to a schema in <tt>properties</tt>, which means the instance must have a property by that name to be valid;
+* in draft v4, it is a first level keyword, and is an array containing the list of properties which must be present in the instance.
 
 That is, with draft v3, you have to write:
 
@@ -43,13 +43,17 @@ The syntax validation step ensures that the data is well-formed, so that keyword
 
 A syntax validator will therefore check whether the primitive type(s) of the keyword is/are correct. In the event where the primitive type is a container node (array or object), it will potentially have to check whether the values of the node are of the correct type as well (for instance, the syntax validator for <tt>properties</tt> must check whether all values are at least objects).
 
+Syntax validation is done on demand. This means that if you have a deeply nested schema and the instance to validate never crosses certain paths in the schema, then these paths will not be validated at all. This is done on purpose (consider <tt>$ref</tt>).
+
 (note: for well-known schemas, maybe syntax validation will be skipped in some future mechanism -- that's a feature to consider).
 
 ### Keyword validators
 
-Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc).
+Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc). They are called when required for a given path in the instance (a JSON path, to be precise).
 
-Note that apart from a few exceptions (keywords which require that validation with other schemas be done for the current path in the instance, such as <tt>extends</tt> or <tt>dependencies</tt>), they never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas (children are at different paths in the instance!). In fact, in our example, its role will change:
+Validation is done in depth, which means, for path <tt>#/x</tt>, if subpath <tt>y</tt> is available, then <tt>#/x/y</tt> will be validated etc. This applies to container nodes, and is handled by <tt>ObjectValidator</tt> and <tt>ArrayValidator</tt> for object nodes and array nodes respectively.
+
+Apart from a few exceptions (keywords which require that instance validation be done with other schemas for the current path, such as <tt>extends</tt> or <tt>dependencies</tt>), keyword validators never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas, since children are at different paths. In fact, in our example, its role will change:
 
 * in draft v3, it is in charge of checking that the required properties are there, since <tt>required</tt> is an attribute of subschemas, and its validation must be done for the current path;
 * in draft v4, it won't have to check anything!
@@ -57,7 +61,7 @@ Note that apart from a few exceptions (keywords which require that validation wi
 As to the validator for the "required" keyword, it is the opposite:
 
 * in draft v3, it serves no purpose;
-* in draft v4, it takes over the role of checking whether the required child nodes are there.
+* in draft v4, it takes over the role of checking whether the required children nodes are there.
 
 Now, on to writing validators for the new definition of <tt>properties</tt> and <tt>required</tt>.
 
