@@ -29,18 +29,15 @@ The <tt>default</tt> keyword is likely never to be supported since this API is a
 
 ### <tt>$ref</tt> limitations and URI support in general
 
-The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON paths, or a combination of both. For instance:
+The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. For instance:
 
-* <tt>#/some/path</tt> (a JSON Path of the currently active schema);
+* <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
-* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a path within the downloaded schema).
+* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a pointer within the downloaded schema).
 
-It will also work correctly for references within downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
+JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
 
-Also note that while the draft says any URI is supported in theory, this implementation will likely never accept _all_ URIs. HTTP was a must. HTTPS will certainly get in. Some other schemes too. But consider the list below -- all are valid URIs:
-
-* <tt>irc://irc.freenode.net</tt>: this URI cannot even point to content...
-* <tt>a/b/c#/d/e</tt>: relative to _what_?
+See below for a more complete discussion about URIs and JSON Pointer.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -156,3 +153,34 @@ This format specification is said to be the number of milliseconds since epoch (
 * its result divided by 1000 is greater than 2^31 - 1.
 
 This may, or may not be, a problem for you, YMMV. But if you actually plan to _use_ such a formatted value in one of your programs, I think it is useful to enforce these.
+
+### [JSON Pointer](http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer-02)
+
+JSON Pointer aims at describing a unique way to address specific paths within a JSON document. It has been very carefully written to use fragments in a smart way. The next JSON Schema draft will require JSON Pointer support. For instance, this URI:
+
+<pre>
+http://json-schema.org/draft-03/schema#
+</pre>
+
+is to be separated in two parts: the non fragment part (<tt>http://json-schema.org/draft-03/schema</tt>) and the fragment part (<tt>#</tt>). And <tt>#</tt> is the JSON Pointer pointing to the root of the document. If the URI is:
+
+<pre>
+http://some.other.host/xxxx/theschema#/schema1
+</pre>
+
+then it means that the JSON schema to use is the JSON document at path <tt>#/schema1</tt> starting from the JSON document located at <tt>http://some.other.host/xxxx/theschema</tt>.
+
+The best part: it can actually address _all_ of a JSON document. For instance, the following property names are perfectly valid in a JSON document, and the JSON Pointer spec allows to address all of them:
+
+* an empty property name (yes, it _is_ valid, and it also means that <tt>#</tt> and <tt>#/</tt> are <b>NOT</b> the same path);
+* <tt>/</tt>, <tt>%</tt> and <tt>#</tt>;
+* <tt>.</tt> and <tt>..</tt> (this is why JSON Pointers are never relative);
+* a space alone, or several spaces.
+
+The implementation (as of 0.2 -- the master branch contains it already) takes this spec very literally. It supports <b>ALL</b> of JSON Pointer, and you can use it to address all possible paths in any JSON document.
+
+### URIs: locating schemas
+
+But you first have to be able to find the corresponding document... And this is why the implementation today considers a URI such as <tt>a/b/c#/d/e</tt> as <b>invalid</b>: it just does not allow to locate a schema <b>at all</b>. _Where_ is <tt>a/b/c</tt>?
+
+Maybe this limitation will be lifted one day. But right now I just don't see the use for such URIs for schema identification! They just cannot identify anything if you don't know the context...
