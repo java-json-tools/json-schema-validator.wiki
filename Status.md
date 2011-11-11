@@ -177,7 +177,7 @@ The best part: it can actually address _all_ of a JSON document. For instance, t
 * <tt>.</tt> and <tt>..</tt> (this is why JSON Pointers are never relative);
 * a space alone, or several spaces.
 
-The implementation (as of 0.2 -- the master branch contains it already) takes this spec very literally. It supports <b>ALL</b> of JSON Pointer, and you can use it to address all possible paths in any JSON document.
+The implementation (as of 0.2 -- the master branch contains it already) has very solid support for JSON Pointer, and you can use it to address all possible paths in any JSON document.
 
 ### URIs: locating schemas
 
