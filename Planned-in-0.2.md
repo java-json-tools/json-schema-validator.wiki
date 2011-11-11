@@ -1,18 +1,12 @@
-## Registering validators, and unregistering existing ones
+## Already done
+
+### Registering validators, and unregistering existing ones
 
 As the JSON Schema specification is just a draft, it will be a useful feature to have. It will allow for instance to test planned changes in draft v4 (where, for instance, <tt>required</tt> is no more an attribute of a schema attached to <tt>properties</tt> but a first-level keyword).
 
-<b>DONE</b> -- see [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example)
+Version 0.2 has the API in place to unregister and register validators for existing and/or non existing keywords. See [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example) for an example.
 
-## Logging
-
-Yes, that's right: no logging at all for now...
-
-## "Fail fast" validation
-
-Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Propose a mode which will make the validation fail at the first failing item.
-
-## "Subschema" validation
+### "Subschema" validation
 
 Ability to handle JSON Schemas presented as:
 
@@ -25,7 +19,21 @@ Ability to handle JSON Schemas presented as:
 
 and say we want to validate an instance against <tt>#/schema1</tt>.
 
-<b>DONE</b>
+### Robust [JSON Pointer](http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer-02) addressing
+
+There is a JSON Pointer implementation which <b>fully</b> obeys the draft. It handles each and every possible path: slashes in property names, empty property names, hashes in property names, etc etc. You name it, it has it.
+
+Fully tested with <tt>.equals</tt> and <tt>.hashCode()</tt>.
+
+## Planned, but not done yet
+
+### Logging
+
+Work has just started... _One_ class has logging. One.
+
+## "Fail fast" validation
+
+Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Propose a mode which will make the validation fail at the first failing item.
 
 ## Faster numeric instance validation for <tt>long</tt>
 
