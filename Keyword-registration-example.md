@@ -115,7 +115,7 @@ public final class PropertiesSyntaxValidator
 
 ### Keyword validator
 
-None! Remember that keyword validators never check in depth, and as explained in the introduction, there is nothing to validate for <tt>properties</tt> anymore. We therefore use a dedicated validator named <tt>AlwaysTrueKeywordValidator</tt>. (<b>FIXME: API may change for this in the not so distant future</b>)
+None! Remember that keyword validators never check in depth, and as explained in the introduction, there is nothing to validate for <tt>properties</tt> anymore. We can put <tt>null</tt> as an argument.
 
 ## New validators for <tt>required</tt>
 
@@ -178,7 +178,7 @@ public final class RequiredKeywordValidator
         if (required.isEmpty())
             return;
 
-        report.addMessage("missing dependencies " + required);
+        report.addMessage("required properties " + required + " are missing");
     }
 }
 ```
@@ -231,9 +231,10 @@ public final class DraftV4Example
 
         validator.unregisterValidator("properties");
         validator.unregisterValidator("required");
+        // Note that if we don't have keyword validation, we can omit the
+        // typeset as well
         validator.registerValidator("properties",
-            PropertiesSyntaxValidator.class, AlwaysTrueKeywordValidator.class,
-            NodeType.OBJECT);
+            PropertiesSyntaxValidator.class, null);
         validator.registerValidator("required",
             RequiredSyntaxValidator.class, RequiredKeywordValidator.class,
             NodeType.OBJECT);
@@ -259,7 +260,7 @@ public final class DraftV4Example
 ```
 Valid instance: true
 Valid instance: false
-#: missing dependencies [p1, p2]
+#: required properties [p1, p2] are missing
 ```
 
 It works!
