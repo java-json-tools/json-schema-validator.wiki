@@ -31,10 +31,10 @@ Fully tested with <tt>.equals</tt> and <tt>.hashCode()</tt>.
 
 Work has just started... _One_ class has logging. One.
 
-## "Fail fast" validation
+### "Fail fast" validation
 
 Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Propose a mode which will make the validation fail at the first failing item.
 
-## Faster numeric instance validation for <tt>long</tt>
+### Faster numeric instance validation for <tt>long</tt>
 
 Right now, <tt>divisibleBy</tt>, <tt>minimum</tt> and <tt>maximum</tt> always use Java's <tt>BigDecimal</tt> for accuracy reasons (see also the status page). However this can be shortened to a check with <tt>long</tt> if both the instance and the value of the keywords fit within this type.
