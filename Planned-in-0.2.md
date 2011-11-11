@@ -23,8 +23,6 @@ and say we want to validate an instance against <tt>#/schema1</tt>.
 
 There is a JSON Pointer implementation which <b>fully</b> obeys the draft. It handles each and every possible path: slashes in property names, empty property names, hashes in property names, etc etc. You name it, it has it.
 
-Fully tested with <tt>.equals</tt> and <tt>.hashCode()</tt>.
-
 ## Planned, but not done yet
 
 ### Logging
