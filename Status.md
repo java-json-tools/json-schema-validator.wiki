@@ -115,6 +115,8 @@ What happens here is that the JSON spec itself doesn't specify a range limit for
 
 On the TODO list is a way to make the validation process faster at least for numbers falling within Java's long primitive type (this is likely to represent a good number of use cases, so it is worth it). For decimal validation however, rounding has to be taken into account... And rounding precision means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
 
+<b>Please note:</b> version 0.1.1 is limited to <tt>long</tt> and <tt>double</tt> -- an oversight which I just discovered
+
 ### Regex support: ECMA 262, and the real definition of "matching"
 
 The draft is quite clear that regexes should conform to ECMA 262. This rules out <tt>java.util.regex</tt> entirely (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that reason.
