@@ -11,3 +11,7 @@ For syntax validators, it is probably easier since the instance they must valida
 ## Section 6 of the draft
 
 But first, understand that section and its implications...
+
+## Primitive-type only numeric validation
+
+Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles arbitrarily large numbers, but this may be unneeded. Make a validation feature which will allow to use primitive types <tt>long</tt> and <tt>double</tt> only.
