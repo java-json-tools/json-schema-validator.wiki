@@ -23,13 +23,13 @@ and say we want to validate an instance against <tt>#/schema1</tt>.
 
 The existing implementation handles each and every possible pointer: slashes in property names, empty property names, hashes in property names, spaces, etc etc.
 
+### URI handling for all schemes
+
+Right now only HTTP is builtin, but the API now allows to register URI handlers for any scheme you can think of.
+
+Note, however, that relative URIs for which the relative part is <b>not</b> a JSON Pointer are considered illegal by this implementation (there's no way to tell _what_ they are relative to). See also the discussion page.
+
 ## Planned, but not done yet
-
-### Better URI handling
-
-Right now only HTTP is supported, and the code is fragile. Change this completely by offering a mechanism to register mechanisms for URI retrieval, according to the scheme etc.
-
-<b>Update</b>: the mechanism now exists to register new handlers for any scheme of your choice! The mechanics are tested already, now some more tests with real validation needs to be done.
 
 ### Logging
 
