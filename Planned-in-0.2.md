@@ -25,6 +25,12 @@ There is a JSON Pointer implementation which <b>fully</b> obeys the draft. It ha
 
 ## Planned, but not done yet
 
+### Better URI handling
+
+Right now only HTTP is supported, and the code is fragile. Change this completely by offering a mechanism to register mechanisms for URI retrieval, according to the scheme etc.
+
+<b>Update</b>: the mechanism now exists to register new handlers for any scheme of your choice! The mechanics are tested already, now some more tests with real validation needs to be done.
+
 ### Logging
 
 Work has just started... _One_ class has logging. One.
@@ -36,7 +42,3 @@ Right now, validation will go as deeply as it can -- for instance it will check 
 ### Faster numeric instance validation for <tt>long</tt>
 
 Right now, <tt>divisibleBy</tt>, <tt>minimum</tt> and <tt>maximum</tt> always use Java's <tt>BigDecimal</tt> for accuracy reasons (see also the status page). However this can be shortened to a check with <tt>long</tt> if both the instance and the value of the keywords fit within this type.
-
-### Better URI handling
-
-Right now only HTTP is supported, and the code is fragile. Change this completely by offering a mechanism to register mechanisms for URI retrieval, according to the scheme etc.
