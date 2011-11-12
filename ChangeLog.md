@@ -6,6 +6,7 @@
 * Very robust [JSON Pointer](http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer-02) addressing: you can now lookup such exotic paths as <tt>#/%2f//a b</tt> in your schemas.
 * Shortcut validation of numeric instances if they fit into Java's <tt>long</tt> type.
 * Validated number instances can now be of arbitrary length/precision.
+* Uses Google's [libphonenumber](http://code.google.com/p/libphonenumber/) for phone number validation.
 
 ### Limitations
 
