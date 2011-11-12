@@ -6,6 +6,10 @@
 * Looking up JSON documents (schemas or instance to validate) from the file system, from a resource, from URLs.
 * <tt>$ref</tt> lookup (JSON Paths, HTTP and a combination of both only for now), with loop detection.
 
+## Limitations
+
+* Numeric types are limited to <tt>long</tt> or <tt>double</tt> at a maximum: this is due to using Jackson's ObjectMapper with the default deserialization configuration.
+
 ## Revisions
 
 ### 0.1.1
