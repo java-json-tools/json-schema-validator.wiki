@@ -4,21 +4,15 @@
 
 Work has just started... _One_ class has logging. One.
 
+### Reusable validators
+
+This is definitely needed. The plan it to instantiate validators only once, which will mean quite a few changes, but it will be such a speed improvement that it cannot be ignored.
+
 ## And one or more from below
 
 ### "Fail fast" validation
 
 Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Propose a mode which will make the validation fail at the first failing item.
-
-### Reusable validators
-
-This is a tough one, but it can be a HUGE time saver.
-
-The plan is to make a validator cache accessible from whatever needs it, and this means quite a lot of classes. This probably means too that implementing this will require a refactoring.
-
-Basically, to get it done, all validators must implement <tt>.equals()</tt> and <tt>.hashCode()</tt>, _and_ be reusable. Not an easy job.
-
-For syntax validators, it is probably easier since the instance they must validate is passed to them as an argument. For keyword validators, not so much: some of them currently retain their state, which means this state must be taken into account.
 
 ### Section 6 of the draft
 
