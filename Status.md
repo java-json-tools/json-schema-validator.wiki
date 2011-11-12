@@ -29,7 +29,7 @@ The <tt>default</tt> keyword is likely never to be supported since this API is a
 
 ### <tt>$ref</tt> limitations and URI support in general
 
-The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. For instance:
+The draft says <tt>$ref</tt> can be any URI. Builtin support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. For instance:
 
 * <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
@@ -38,6 +38,8 @@ The draft says <tt>$ref</tt> can be any URI. The support is limited to HTTP-only
 JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
 
 See below for a more complete discussion about URIs and JSON Pointer.
+
+<b>UPDATE</b>: in version 0.2, you will be able to register URI handlers for <b>any</b> scheme of your choice.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -184,3 +186,5 @@ The implementation (as of 0.2 -- the master branch contains it already) has very
 But you first have to be able to find the corresponding document... And this is why the implementation today considers a URI such as <tt>a/b/c#/d/e</tt> as <b>invalid</b>: it just does not allow to locate a schema <b>at all</b>. _Where_ is <tt>a/b/c</tt>?
 
 Maybe this limitation will be lifted one day. But right now I just don't see the use for such URIs for schema identification! They just cannot identify anything if you don't know the context...
+
+In short: support is there for all absolute URIs as long as you write a <tt>URIHandler</tt> for it, and JSON Pointer. Relative URIs which are not JSON Pointers are <b>not</b> supported by choice.
