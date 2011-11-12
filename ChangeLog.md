@@ -1,3 +1,16 @@
+## Version 0.2
+
+* Ability to register your own validators for new keywords or existing ones -- see [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example) for an example.
+* Ability to register handlers for arbitrary URI schemes (the only builtin scheme is still <tt>http</tt>).
+* "Subschema" validation: with a JSON document containing several schemas, you can now start validating from one JSON Pointer location in that document (example: <tt>validator.validate("#/schema1", instance)</tt>).
+* Very robust [JSON Pointer](http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer-02) addressing: you can now lookup such exotic paths as <tt>#/%2f//a b</tt> in your schemas.
+* Shortcut validation of numeric instances if they fit into Java's <tt>long</tt> type.
+* Validated number instances can now be of arbitrary length/precision.
+
+### Limitations
+
+Still no support for URIs which are relative but are not JSON Pointers...
+
 ## Version 0.1.1
 
 * Fix a nasty bug with <tt>$ref</tt>: on a JSON Pointer with mutiple path elements (ie, <tt>#/e1/e2</tt>), it would try each path from the root instead of in depth
