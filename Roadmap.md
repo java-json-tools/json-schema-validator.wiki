@@ -14,7 +14,11 @@ This is definitely needed. The plan it to instantiate validators only once, whic
 
 ### "Fail fast" validation
 
-Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Propose a mode which will make the validation fail at the first failing item.
+Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Offer a mode which will make the validation fail at the first failing item.
+
+### Instance-only validation
+
+Right now, JsonValidator validates both the schema and the instance. Offer a mode which will allow to validate only the instance (of course, if the schema is wrong, behavior will be undefined).
 
 ### Section 6 of the draft
 
