@@ -6,7 +6,7 @@ All section 5 of the draft is supported, apart from the limitations mentioned be
 * full dependencies,
 * "multiple extends" (ie, an array of schemas),
 * tuple/non-tuple validation for arrays,
-* $ref (but limited, see below) with loop detection,
+* <tt>$ref</tt> (however, see below) <b>with loop detection</b>,
 * formats (but limited, see below),
 * enums,
 * etc etc.
@@ -27,19 +27,15 @@ Also, section 5 has three missing keywords:
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema). As to the two other ones, they are important schema metadata which are in the plans. Just not yet, though.
 
-### <tt>$ref</tt> limitations and URI support in general
+### Native URI support and <tt>$ref</tt>
 
-The draft says <tt>$ref</tt> can be any URI. Builtin support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. But you can register URI handlers for <b>any</b> scheme of your choice.
-
-Natively, the support is limited to:
+The draft says <tt>$ref</tt> can be any URI. You can register URI handlers for <b>any</b> scheme. The only URI scheme supported natively is <tt>http</tt>. These are supported natively:
 
 * <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a pointer within the downloaded schema).
 
-JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
-
-See below for a more complete discussion about URIs and JSON Pointer.
+JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially). But not all relative URIs (ie, URIs without a scheme) are supported, see below.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
