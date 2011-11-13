@@ -8,6 +8,8 @@ Work has just started... _One_ class has logging. One.
 
 This is definitely needed. The plan it to instantiate validators only once, which will mean quite a few changes, but it will be such a speed improvement that it cannot be ignored.
 
+<b>Mostly done</b>. All format validators, syntax validators and keyword validators are now instantiated only once. For <tt>MatchAllValidator</tt>, it will be easy enough, but <tt>ArrayValidator</tt> and <tt>ObjectValidator</tt> might be another story...
+
 ## And one or more from below
 
 ### "Fail fast" validation
