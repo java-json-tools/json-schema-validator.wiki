@@ -29,7 +29,9 @@ The <tt>default</tt> keyword is likely never to be supported since this API is a
 
 ### <tt>$ref</tt> limitations and URI support in general
 
-The draft says <tt>$ref</tt> can be any URI. Builtin support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. For instance:
+The draft says <tt>$ref</tt> can be any URI. Builtin support is limited to HTTP-only URLs (yes, this means no HTTPS) and JSON Pointer, or a combination of both. But you can register URI handlers for <b>any</b> scheme of your choice.
+
+Natively, the support is limited to:
 
 * <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
@@ -38,8 +40,6 @@ The draft says <tt>$ref</tt> can be any URI. Builtin support is limited to HTTP-
 JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially).
 
 See below for a more complete discussion about URIs and JSON Pointer.
-
-<b>UPDATE</b>: in version 0.2, you will be able to register URI handlers for <b>any</b> scheme of your choice.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -111,15 +111,13 @@ Which means what it means. Those are therefore enforced at the syntax checking l
 
 This applies to integer and number JSON nodes, and therefore to the <tt>minimum</tt>, <tt>maximum</tt> and <tt>divisibleBy</tt> keywords. And especially to the latter.
 
-What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. This is why all three validators above use Java's BigDecimal for validation. <i>(However, please note that Javascript limits itself to 64-bit IEEE 754 floating point numbers -- but JSON may have Javascript in its acronym, it doesn't mean it is limited to Javascript. Consider [MongoDB](http://www.mongodb.org/), for example)</i>
+What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. Although Javascript limits itself to 64-bit IEEE 754 floating point numbers, and although JSON has Javascript in its acronym (recall: JSON means <i>JavaScript Object Notation</i>), it doesn't mean JSON is used only with JavaScript. Consider [MongoDB](http://www.mongodb.org/), for example.
 
-On the TODO list is a way to make the validation process faster at least for numbers falling within Java's long primitive type (this is likely to represent a good number of use cases, so it is worth it). For decimal validation however, rounding has to be taken into account... And rounding precision means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
-
-<b>Please note:</b> version 0.1.1 is limited to <tt>long</tt> and <tt>double</tt> -- an oversight which I just discovered
+Therefore, the implementation chooses to use Java's BigDecimal for numeric instance validation, and falls back to <tt>long</tt> if both the schema keyword value <i>and</i> the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
-The draft is quite clear that regexes should conform to ECMA 262. This rules out <tt>java.util.regex</tt> entirely (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that reason.
+The draft is quite clear that regexes should conform to ECMA 262. <b>This rules out <tt>java.util.regex</tt> entirely</b> (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that very reason (and, again, I don't like inaccuracy).
 
 Also, even though the draft only _implies_ it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
@@ -181,12 +179,12 @@ The best part: it can actually address _all_ of a JSON document. For instance, t
 * <tt>.</tt> and <tt>..</tt> (this is why JSON Pointers are never relative);
 * a space alone, or several spaces.
 
-The implementation (as of 0.2 -- the master branch contains it already) has very solid support for JSON Pointer, and you can use it to address all possible paths in any JSON document.
+The implementation has very solid support for JSON Pointer, and you can use it to address all possible paths in any JSON document. (although it is really only used to address pointers into schemas currently, the implementation is also used to display pointers in validation reports)
 
-### URIs: locating schemas
+### Relative URIs
 
 But you first have to be able to find the corresponding document... And this is why the implementation today considers a URI such as <tt>a/b/c#/d/e</tt> as <b>invalid</b>: it just does not allow to locate a schema <b>at all</b>. _Where_ is <tt>a/b/c</tt>?
 
 Maybe this limitation will be lifted one day. But right now I just don't see the use for such URIs for schema identification! They just cannot identify anything if you don't know the context...
 
-In short: support is there for all absolute URIs as long as you write a <tt>URIHandler</tt> for it, and JSON Pointer. Relative URIs which are not JSON Pointers are <b>not</b> supported by choice.
+In short: support is there for all absolute URIs as long as you write a <tt>URIHandler</tt> for it, and JSON Pointer. Relative URIs which are <b>not</b> JSON Pointers are <b>not</b> supported.
