@@ -1,3 +1,7 @@
+## Version 0.2.1
+
+* Fix a bug with <tt>uniqueItems</tt> validation: when the keyword was seen, its value was always assumed to be true. 
+
 ## Version 0.2
 
 * Ability to register your own validators for new keywords or existing ones -- see [here](https://github.com/fge/json-schema-validator/wiki/Keyword%20registration%20example) for an example.
