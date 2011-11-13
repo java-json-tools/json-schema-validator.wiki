@@ -45,10 +45,9 @@ So, it is right now a mix of regexes and whatever information I could gather on 
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
-In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents _that_ big, do you?
+In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
 
 Numeric instances (integers and numbers) are another story, see below.
-
 
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
