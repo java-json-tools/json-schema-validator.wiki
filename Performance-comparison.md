@@ -2,7 +2,7 @@
 
 [This document](https://www.googleapis.com/discovery/v1/apis/plus/v1/rest) serves as the base. Under JSON Pointer <tt>#/schemas</tt>, it contains 8 schemas.
 
-The program validates these 8 schemas 500 times in a loop.
+The program validates these 8 schemas 500 times in a loop. It prints the time elapsed for initialization and then each 20 iterations.
 
 ### Version 0.2.1
 
