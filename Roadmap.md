@@ -4,11 +4,13 @@
 
 This is definitely needed. The plan it to instantiate validators only once, which will mean quite a few changes, but it will be such a speed improvement that it cannot be ignored.
 
-<b>DONE</b>, for both syntax validation and instance validation -- and the results are impressive: a more than 10 times performance boost compared to 0.2.1 with the test performance program now included.
+<b>DONE</b>, for both syntax validation and instance validation -- and the results are impressive: a more than 25 times performance boost compared to 0.2.1 with the test performance program now included. See [here](https://github.com/fge/json-schema-validator/wiki/Performance-comparison).
 
 ### "Fail fast" validation
 
 Right now, validation will go as deeply as it can -- for instance it will check all items of an array even if the first one fails validation. Offer a mode which will make the validation fail at the first failing item.
+
+<b>DONE</b>
 
 ## And one or more from below
 
