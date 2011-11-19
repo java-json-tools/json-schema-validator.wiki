@@ -18,6 +18,10 @@ Javascript is limited, by its specification, to operate on 64bit IEEE 754 number
 
 Even though it is not out yet, some features of draft v4 are already known: implement them
 
+### Account for <tt>$schema</tt>
+
+This is very important, since in theory we can have schemas which will obey different versions of the draft. Switch validators etc when this keyword is encountered.
+
 ## And one or more from below
 
 ### Section 6 of the draft
