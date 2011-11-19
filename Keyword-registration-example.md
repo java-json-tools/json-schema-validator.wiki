@@ -252,10 +252,17 @@ public final class DraftV4Example
 
         final JsonValidator validator = new JsonValidator(schema);
 
+        //
+        // It is necessary to unregister keywords before re-registering them.
+        // Otherwise, an IllegalArgumentException is thrown.
+        //
         validator.unregisterValidator("properties");
         validator.unregisterValidator("required");
-        // Note that if we don't have keyword validation, we can omit the
-        // typeset as well
+        
+        //
+        // Note that you MUST provide the type of nodes handled by this keyword,
+        // even if you don't provide a KeywordValidator: this is for caching reasons.
+        //
         validator.registerValidator("properties",
             new PropertiesSyntaxValidator(), null, NodeType.OBJECT);
         validator.registerValidator("required",
