@@ -10,10 +10,6 @@ Right now, JsonValidator validates both the schema and the instance. Offer a mod
 
 <b>DONE</b>
 
-### "Double only" floating numeric instance validation
-
-Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles numbers with an arbitrarily large precision by default, but this may be unneeded. Make a validation feature which will limit itself <tt>double</tt> only (at the cost of loss of precision for <tt>divisibleBy</tt>, of course...).
-
 ### Experimental draft v4 support
 
 Even though it is not out yet, some features of draft v4 are already known: implement them
@@ -35,3 +31,9 @@ Right now the whole instance is read in memory before proceeding -- not a smart 
 ### Format validators registration
 
 The <tt>format</tt> keyword theoretically allows users to register their own formats. Allow that.
+
+### "Double only" floating numeric instance validation
+
+Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles numbers with an arbitrarily large precision by default, but this may be unneeded. Make a validation feature which will limit itself <tt>double</tt> only (at the cost of loss of precision for <tt>divisibleBy</tt>, of course...).
+
+(<i>I frankly hesitate to do this one: what would be the gain after all? If you use floating point numbers, chances are high you need the precision offered currently...</i>)
