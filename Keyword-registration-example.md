@@ -1,8 +1,4 @@
-## THIS PAGE IS OBSOLETE AND NEEDS UPDATING
-
-Sorry for that.
-
-## Purpose
+## Example: extending the implementation for draft v4's <tt>required</tt> keyword
 
 The current JSON Schema specification is not set in stone. The current draft, v3, is bound to change.
 
@@ -47,17 +43,15 @@ The syntax validation step ensures that the data is well-formed, so that keyword
 
 A syntax validator will therefore check whether the primitive type(s) of the keyword is/are correct. In the event where the primitive type is a container node (array or object), it will potentially have to check whether the children nodes are of the correct type as well (for instance, the syntax validator for <tt>properties</tt> will check whether all children nodes are at least objects).
 
-Syntax validation is done on demand. This means that if you have a deeply nested schema and the instance to validate never crosses certain paths in the schema, then these paths will not be validated at all. This is done on purpose (consider <tt>$ref</tt>).
-
-(note: for well-known schemas, maybe syntax validation will be skipped in some future mechanism -- that's a feature to consider).
+Syntax validation is only done at the current depth of the schema. This means that if you have a deeply nested schema and the instance to validate never crosses certain paths in the schema, then these paths will not be validated at all. This is done on purpose (consider <tt>$ref</tt>). Already validated schemas are cached so that they need not be verified a second time -- that is, if you don't register new keywords in between.
 
 ### Keyword validators
 
-Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc). They are instantiated on demand for a given path in the instance (a JSON path, to be precise), according to the keywords appearing in the current schema.
+Keyword validators are the meat of validation, and they validate your documents. They must be registered for the type of JSON nodes they validate (integers, strings, objects, arrays, etc). They are instantiated only once, and combined together into more complete validators.
 
-The validation process is done in depth, which means, for path <tt>#/x</tt>, if subpath <tt>y</tt> is available, then <tt>#/x/y</tt> will be validated etc. Spawning validators for subpaths only applies to container nodes, and is handled by <tt>ObjectValidator</tt> and <tt>ArrayValidator</tt> for object nodes and array nodes respectively. But for one given path, only keyword validators necessary for the current path will be instantiated.
+The validation process is done in depth, which means, for path <tt>#/x</tt>, if subpath <tt>y</tt> is available, then <tt>#/x/y</tt> will be validated etc. Spawning validators for subpaths only applies to container nodes, and is handled by <tt>ObjectValidator</tt> and <tt>ArrayValidator</tt> for object nodes and array nodes respectively. But for one given path, only keyword validators necessary for the current path will be used (typically in a <tt>MatchAllValidator</tt>.
 
-Apart from a few exceptions (keywords which require that instance validation be done with other schemas for the current path, such as <tt>extends</tt> or <tt>dependencies</tt>), keyword validators never validate "in depth". For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas, since children are at different paths. In fact, in our example, its role will change:
+Apart from a few exceptions (keywords which require that instance validation be done with other schemas for the current path, such as <tt>extends</tt> or <tt>dependencies</tt>), keyword validators never validate in depth. For instance, a validator for <tt>properties</tt> will not have to check whether the children of the object node match the schemas, since children are at different paths. In fact, in our example, its role will change:
 
 * in draft v3, it is in charge of checking that the required properties are there, since <tt>required</tt> is an attribute of subschemas, and its validation must be done for the current path;
 * in draft v4, it won't have to check anything!
@@ -84,34 +78,36 @@ Here is the code (imports/package skipped for terseness, but comments added for 
 public final class PropertiesSyntaxValidator
     extends SyntaxValidator
 {
-    // A syntax validator only takes a ValidationContext as an argument.
-    // The SyntaxValidator abstract class takes three arguments: the context,
-    // the name of the keyword to be validated and the valid types for
-    // this keyword. Here there is only one type.
     //
-    // The SyntaxValidator abstract class will do primary type checking for you.
-    // If you want to do more type checking, it is done in .checkFurther(), which
-    // you are required to implement, even if empty.
-    public PropertiesSyntaxValidator(final ValidationContext context)
+    // When extending SyntaxValidator, the arguments you need to pass to the constructor are:
+    //
+    // * the name of the keyword you validate,
+    // * the node type(s) this keyword must be for validation to pass.
+    //
+    // If, when validating a schema, a property by that name is found but is not of one of the
+    // given types, validation will fail, and checkFurther() below will never be called.
+    //
+    public PropertiesSyntaxValidator()
     {
-        super(context, "properties", NodeType.OBJECT);
+        super("properties", NodeType.OBJECT);
     }
 
     @Override
-    protected void checkFurther()
+    protected void checkFurther(final JsonNode schema,
+        final ValidationReport report)
+        throws JsonValidationFailureException
     {
-        // Check that all children nodes are objects.
-        // Jackson returns a lot of iterators but it's often much more
-        // practical to manipulate Collections instead: this is what
-        // CollectionUtils is for.
+        // Here, we only need to check that all child elements are objects
+
+        final JsonNode node = schema.get(keyword);
 
         final SortedMap<String, JsonNode> fields = CollectionUtils
             .toSortedMap(node.getFields());
 
         for (final Map.Entry<String, JsonNode> entry: fields.entrySet())
             if (!entry.getValue().isObject())
-                report.addMessage(String.format("value for property %s is "
-                    + "not an object", entry.getKey()));
+                report.fail(String.format("value for property %s is not an "
+                    + "object", entry.getKey()));
     }
 }
 ```
@@ -131,22 +127,26 @@ In the new definition of this keyword, <tt>required</tt> is an array. What's mor
 public final class RequiredSyntaxValidator
     extends SyntaxValidator
 {
-    public RequiredSyntaxValidator(final ValidationContext context)
+    public RequiredSyntaxValidator()
     {
-        super(context, "required", NodeType.ARRAY);
+        super("required", NodeType.ARRAY);
     }
 
     @Override
-    protected void checkFurther()
+    protected void checkFurther(final JsonNode schema,
+        final ValidationReport report)
+        throws JsonValidationFailureException
     {
+        final JsonNode node = schema.get(keyword);
+
         int i = -1;
 
         for (final JsonNode element: node) {
             i++;
             if (element.isTextual())
                 continue;
-            report.addMessage(String.format("array element %d is not a "
-                + "property name", i));
+            report.fail(String.format("array element %d is not a property name",
+                i));
         }
     }
 }
@@ -160,17 +160,35 @@ Here, <tt>required</tt> takes over the role of <tt>properties</tt>. The code for
 public final class RequiredKeywordValidator
     extends SimpleKeywordValidator
 {
-    public RequiredKeywordValidator(final ValidationContext context,
-        final JsonNode instance)
+    //
+    // Extending SimpleKeywordValidator only requires that you provide the name
+    // of the keyword as an argument to its constructor.
+    //
+    public RequiredKeywordValidator()
     {
-        super(context, instance);
+        super("required");
     }
 
     @Override
-    protected void validateInstance()
+    public ValidationReport validate(final ValidationContext context,
+        final JsonNode instance)
+        throws JsonValidationFailureException
     {
+        //
+        // Here is how you create a report and access the currently active schema
+        //
+        final ValidationReport report = context.createReport();
+        final JsonNode schema = context.getSchemaNode();
+
         final SortedSet<String> required = new TreeSet<String>();
 
+        //
+        // Here we get a list of required properties, then collect the list of
+        // field names in the instance, remove them all from the required properties
+        // list: if the remaining list is empty, we are good. Otherwise the
+        // validation is a failure, so report it as such by using the appropriate
+        // method from the ValidationReport object.
+        //
         for (final JsonNode element: schema.get("required"))
             required.add(element.getTextValue());
 
@@ -179,11 +197,12 @@ public final class RequiredKeywordValidator
 
         required.removeAll(instanceFields);
 
-        if (required.isEmpty())
-            return;
+        if (!required.isEmpty())
+            report.fail("required properties " + required + " are missing");
 
-        report.addMessage("required properties " + required + " are missing");
+        return report;
     }
+}
 }
 ```
 
@@ -238,9 +257,9 @@ public final class DraftV4Example
         // Note that if we don't have keyword validation, we can omit the
         // typeset as well
         validator.registerValidator("properties",
-            PropertiesSyntaxValidator.class, null);
+            new PropertiesSyntaxValidator(), null, NodeType.OBJECT);
         validator.registerValidator("required",
-            RequiredSyntaxValidator.class, RequiredKeywordValidator.class,
+            new RequiredSyntaxValidator(), new RequiredKeywordValidator(),
             NodeType.OBJECT);
 
         ValidationReport report;
