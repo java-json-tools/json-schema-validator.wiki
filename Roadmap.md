@@ -10,9 +10,9 @@ Right now, JsonValidator validates both the schema and the instance. Offer a mod
 
 <b>DONE</b>
 
-### Primitive-type only numeric validation
+### "Double only" floating numeric instance validation
 
-Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles arbitrarily large numbers, but this may be unneeded. Make a validation feature which will allow to use primitive types <tt>long</tt> and <tt>double</tt> only.
+Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles numbers with an arbitrarily large precision by default, but this may be unneeded. Make a validation feature which will limit itself <tt>double</tt> only (at the cost of loss of precision for <tt>divisibleBy</tt>, of course...).
 
 ### Experimental draft v4 support
 
