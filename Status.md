@@ -100,6 +100,10 @@ Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt
 
 Which means what it means. Those are therefore enforced at the syntax checking level.
 
+### <tt>$ref</tt> syntax checking
+
+The draft doesn't say it, and in fact, the schema itself doesn't enforce it, but it is obvious that <tt>$ref</tt> doesn't make any sense in combination with other keywords. Therefore, this implementation makes the choice of considering invalid schemas with <tt>$ref</tt> and at least another keyword in it.
+
 ## Discussions about some fine points of the draft
 
 ### Numeric instance validation
