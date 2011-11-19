@@ -8,6 +8,8 @@ Provide some base schemas to avoid looking over the Web for them, among them the
 
 Right now, JsonValidator validates both the schema and the instance. Offer a mode which will allow to validate only the instance (of course, if the schema is wrong, behavior will be undefined).
 
+<b>DONE</b>
+
 ### Primitive-type only numeric validation
 
 Javascript is limited, by its specification, to operate on 64bit IEEE 754 numbers. The implementation handles arbitrarily large numbers, but this may be unneeded. Make a validation feature which will allow to use primitive types <tt>long</tt> and <tt>double</tt> only.
