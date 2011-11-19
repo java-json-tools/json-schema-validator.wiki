@@ -1,3 +1,7 @@
+## THIS PAGE IS OBSOLETE AND NEEDS UPDATING
+
+Sorry for that.
+
 ## Purpose
 
 The current JSON Schema specification is not set in stone. The current draft, v3, is bound to change.
