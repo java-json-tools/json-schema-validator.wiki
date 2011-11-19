@@ -1,3 +1,8 @@
+## Version 0.3
+
+* <b>A 25 times performance improvement</b> thanks to validator caching and other improvements -- see [here](https://github.com/fge/json-schema-validator/wiki/Performance%20comparison) for an example.
+* Ability to operate a fail-fast validation, that is a validation which will fail on the first failed item validation.
+
 ## Version 0.2.1
 
 * Fix a bug with <tt>uniqueItems</tt> validation: when the keyword was seen, its value was always assumed to be true. 
