@@ -20,7 +20,7 @@ Even though it is not out yet, some features of draft v4 are already known: impl
 
 This is very important, since in theory we can have schemas which will obey different versions of the draft. Switch validators etc when this keyword is encountered.
 
-<b>IN PROGRESS</b>
+<b>DONE</b>, and tested. But it could be optimized.
 
 ## And one or more from below
 
