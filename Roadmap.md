@@ -14,9 +14,13 @@ Right now, JsonValidator validates both the schema and the instance. Offer a mod
 
 Even though it is not out yet, some features of draft v4 are already known: implement them
 
+<b>NEARLY THERE</b>: all known new keywords are implemented, but not plugged in yet
+
 ### Account for <tt>$schema</tt>
 
 This is very important, since in theory we can have schemas which will obey different versions of the draft. Switch validators etc when this keyword is encountered.
+
+<b>IN PROGRESS</b>
 
 ## And one or more from below
 
