@@ -18,6 +18,14 @@ This is very important, since in theory we can have schemas which will obey diff
 
 <b>DONE</b>
 
+### Ability to set the default schema version when no <tt>$schema</tt> is found
+
+For now, it is draft v3 always. Some people may not want that.
+
+### Ability to register validators against a specific schema version
+
+For now, it is draft v3 always. Some people may not want that.
+
 ## And one or more from below
 
 ### Section 6 of the draft
