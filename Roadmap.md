@@ -22,9 +22,11 @@ This is very important, since in theory we can have schemas which will obey diff
 
 For now, it is draft v3 always. Some people may not want that.
 
+<b>DONE</b>
+
 ### Ability to register validators against a specific schema version
 
-For now, it is draft v3 always. Some people may not want that.
+For now, it is linked to the default version. Some people may not want that.
 
 ## And one or more from below
 
