@@ -1,5 +1,7 @@
 ## In 0.4
 
+<b>FEATURE FREEZE</b>, all items below are done
+
 ### Instance-only validation
 
 Right now, JsonValidator validates both the schema and the instance. Offer a mode which will allow to validate only the instance (of course, if the schema is wrong, behavior will be undefined).
@@ -27,6 +29,8 @@ For now, it is draft v3 always. Some people may not want that.
 ### Ability to register validators against a specific schema version
 
 For now, it is linked to the default version. Some people may not want that.
+
+<b>DONE</b>
 
 ## And one or more from below
 
