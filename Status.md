@@ -94,7 +94,18 @@ Which means what it means. Those are therefore enforced at the syntax checking l
 
 ### <tt>$ref</tt> syntax checking
 
-The draft doesn't say it, and in fact, the schema itself doesn't enforce it, but it is obvious that <tt>$ref</tt> doesn't make any sense in combination with other keywords. Therefore, this implementation makes the choice of considering invalid schemas with <tt>$ref</tt> and at least another keyword in it.
+The draft doesn't say it, and in fact, the schema itself doesn't enforce it, but it is obvious that <tt>$ref</tt> doesn't make any sense in combination with other keywords. This implementation makes the choice of considering schemas with <tt>$ref</tt> and at least another keyword in it as invalid, with one exception for draft v3 schemas. Consider this:
+
+```json
+    "properties": {
+        "p": {
+            "$ref": "something",
+            "required": true
+        }
+    }
+```
+
+This is the only exception to the rule.
 
 ## Discussions about some fine points of the draft
 
