@@ -1,3 +1,12 @@
+## Version 0.4
+
+* More performance tweaks, but that's not the most important...
+* Instance-only validation mode: you can now skip schema syntax check and make the validation process assume all your schemas are valid. Use it at your own risk!
+* Experimental draft v4 support: support for the new definition of the <tt>required</tt> keyword, and also <tt>minProperties</tt> and <tt>maxProperties</tt>.
+* Account for <tt>$schema</tt>: if this property is found in a schema, then the implementation automatically switches schemas -- the URI for draft v4 is assumed to be <tt>http://json-schema.org/draft-04/schema#</tt>.
+* Ability to change the default schema version: it is draft v3 by default, but it is possible to change it to draft v4 instead.
+* Ability to register keywords to override a specific schema version.
+
 ## Version 0.3
 
 * <b>A 25 times performance improvement</b> thanks to validator caching and other improvements -- see [here](https://github.com/fge/json-schema-validator/wiki/Performance%20comparison) for an example.
