@@ -17,7 +17,7 @@ All in all, quite a complete implementation.
 
 ### Currently no support at all for...
 
-The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema). As to the two other ones, they are important schema metadata which are in the plans. Just not yet, though.
+The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema).
 
 ### Native URI support and <tt>$ref</tt>
 
