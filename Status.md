@@ -35,6 +35,8 @@ These format specifications aim to validate respectively a CSS 2.1 color and sty
 
 So, it is right now a mix of regexes and whatever information I could gather on CSS -- not much.
 
+<b>UPDATE</b>: on master, CSS color validation is now complete. Style, not yet. An issue is that the <tt>format</tt> keyword is scheduled for removal (reappearance?), which means it may have to be split from the core.
+
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
 In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
