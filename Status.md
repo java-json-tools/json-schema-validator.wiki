@@ -17,9 +17,14 @@ All in all, quite a complete implementation.
 
 ### Currently no support at all for...
 
-The <tt>default</tt> keyword is likely never to be supported since this API is about validation only (unless, that is, I decide on doing JSON Patch along with JSON Schema).
+The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
 
-### Native URI support and <tt>$ref</tt>
+<b>However</b>:
+
+* you <i>can</i> validate against schemas containing these keywords -- by default, they will be acknowledged for but ignored;
+* if you disable schema validation altogether (do it at your own risks!), you can even insert arbitrary keywords into the mix. But you do so at your own risk!
+
+### URI support and <tt>$ref</tt>
 
 The draft says <tt>$ref</tt> can be any URI. You can register URI handlers for <b>any</b> scheme. The only URI scheme supported natively is <tt>http</tt>. These are supported natively:
 
@@ -39,7 +44,7 @@ So, it is right now a mix of regexes and whatever information I could gather on 
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
-In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
+In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger. <i>(note: this will also turn out to be an "issue" with <tt>m{in,ax}Properties</tt> when draft v4 is out there -- but draft v4 has other problems, see below)</i>
 
 Numeric instances (integers and numbers) are another story, see below.
 
@@ -192,3 +197,20 @@ But you first have to be able to find the corresponding document... And this is 
 Maybe this limitation will be lifted one day. But right now I just don't see the use for such URIs for schema identification! They just cannot identify anything if you don't know the context...
 
 In short: support is there for all absolute URIs as long as you write a <tt>URIHandler</tt> for it, and JSON Pointer. Relative URIs which are <b>not</b> JSON Pointers are <b>not</b> supported.
+
+## draftv4: disappearance of <tt>integer</tt>
+
+As the draftv4 proposal currently stands (it is available on github: see [here](https://github.com/kriszyp/json-schema.git)), the <tt>integer</tt> "type" disappears, and it is replaced with:
+
+<pre>
+"type": "number",
+"divisibleBy": 1
+</pre>
+
+<b>This is a personal opinion</b>, but here goes: this change makes <b>no sense at all</b>. Why:
+
+* integer data is more common in JSON today than decimal data;
+* recognizing a numeric instance is now slower, since you have to do _two tests_ to see if it is an integer;
+* unless your language has an API which supports decimal numbers with arbitrary precision (_and the JSON API you use supports this as well_), you can wrongly validate invalid data.
+
+This is why I currently make the choice not to support this aspect of draft v4 at all, and hope that its writers see the light and revert that misguided change.
