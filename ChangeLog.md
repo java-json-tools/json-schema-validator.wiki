@@ -1,3 +1,7 @@
+## Version 0.4.1
+
+* Fix subschema validation issue: addressing a subschema would behave as a ref lookup, and as such you could not validate twice since the second validation would wrongly detect a ref loop error (issue #4).
+
 ## Version 0.4
 
 * More performance tweaks, but that's not the most important...
