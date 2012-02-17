@@ -1,6 +1,7 @@
 ## Version 0.4.1
 
 * Fix subschema validation issue: addressing a subschema would behave as a ref lookup, and as such you could not validate twice since the second validation would wrongly detect a ref loop error (issue #4).
+* Fix a discrepancy in <tt>JsonPointer</tt> between <tt>.equals()</tt> and <tt>.hashCode()</tt>: while elements used in both functions were related to each other in any case, they were not the same. This has the added, though invisible, benefit, of a faster <tt>.hashCode()</tt>.
 
 ## Version 0.4
 
