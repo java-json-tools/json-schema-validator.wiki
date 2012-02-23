@@ -52,6 +52,10 @@ Numeric instances (integers and numbers) are another story, see below.
 
 (for some definition of "implicit")
 
+### Unknown keywords in schemas
+
+Unknown keywords in schemas raised an error with versions 0.4.x and below. However, they are now ignored -- but logged anyway at the warning level.
+
 ### <tt>properties</tt> and <tt>patternProperties</tt>
 
 If a property of an object instance being validated matches exactly a field defined in <tt>properties</tt>, then this property will be validated against the corresponding schema, so far so good.
@@ -113,6 +117,17 @@ The draft doesn't say it, and in fact, the schema itself doesn't enforce it, but
 ```
 
 This is the only exception to the rule.
+
+<b>UPDATE:</b> this is no longer true in <tt>master</tt> (it is true, however, for 0.4.x); after a discussion, it appears that the above reasoning is misled. When <tt>$ref</tt> is present, it should be considered by itself alone and other keywords ignored. However, one point remains to be cleared. Consider the following schema:
+
+```json
+    {
+        "$ref": "something",
+        "required": "no, sir"
+    }
+```
+
+The value of the <tt>required</tt> keyword is clearly illegal. However, should the _schema_ be considered illegal?
 
 ## Discussions about some fine points of the draft
 
