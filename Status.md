@@ -19,10 +19,7 @@ All in all, quite a complete implementation.
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
 
-<b>However</b>:
-
-* you <i>can</i> validate against schemas containing these keywords -- by default, they will be acknowledged for but ignored;
-* if you disable schema validation altogether (do it at your own risks!), you can even insert arbitrary keywords into the mix. But you do so at your own risk!
+<b>However</b>, you <i>can</i> validate against schemas containing these keywords -- and even arbitrary keywords not part of the JSON Schema spec. They will be ignored, however. (this is not the case with 0.4.x, where unknown keywords raise a schema validation error -- this is a limitation of this version).
 
 ### URI support and <tt>$ref</tt>
 
@@ -102,32 +99,6 @@ Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt
 ```
 
 Which means what it means. Those are therefore enforced at the syntax checking level.
-
-### <tt>$ref</tt> syntax checking
-
-The draft doesn't say it, and in fact, the schema itself doesn't enforce it, but it is obvious that <tt>$ref</tt> doesn't make any sense in combination with other keywords. This implementation makes the choice of considering schemas with <tt>$ref</tt> and at least another keyword in it as invalid, with one exception for draft v3 schemas. Consider this:
-
-```json
-    "properties": {
-        "p": {
-            "$ref": "something",
-            "required": true
-        }
-    }
-```
-
-This is the only exception to the rule.
-
-<b>UPDATE:</b> this is no longer true in <tt>master</tt> (it is true, however, for 0.4.x); after a discussion, it appears that the above reasoning is misled. When <tt>$ref</tt> is present, it should be considered by itself alone and other keywords ignored. However, one point remains to be cleared. Consider the following schema:
-
-```json
-    {
-        "$ref": "something",
-        "required": "no, sir"
-    }
-```
-
-The value of the <tt>required</tt> keyword is clearly illegal. However, should the _schema_ be considered illegal?
 
 ## Discussions about some fine points of the draft
 
