@@ -33,11 +33,7 @@ JSON Pointer-only references will also work correctly for downloaded schemas (th
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
-These format specifications aim to validate respectively a CSS 2.1 color and style. Unfortunately, the best candidate I have found for parsing CSS, [jStyleParser](http://cssbox.sourceforge.net/jstyleparser/), is not available on maven...
-
-So, it is right now a mix of regexes and whatever information I could gather on CSS -- not much.
-
-<b>UPDATE</b>: on master, CSS color validation is now complete. Style, not yet. An issue is that the <tt>format</tt> keyword is scheduled for removal (reappearance?), which means it may have to be split from the core.
+These format specifications aim to validate respectively a CSS 2.1 color and style. In O.4.x, they are a mix of regexes and whatever information I could gather on CSS -- not much. On master (and in 0.5.x), the situation is already much better, but at the expense of a _lot_ more dependencies, hence the current plan to split <tt>format</tt> support into its own package.
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
