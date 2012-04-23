@@ -129,7 +129,7 @@ As a workaround, you can use a combination of the appropriate <tt>format</tt> wi
     "format": "host-name",
     "pattern": "\\\\."
 }
-// Email address: at least a @, followed by everything but a point one or more times, followed by a dot
+// Email address: at least a @, followed by everything but a dot one or more times, followed by a dot
 {
     "format": "email",
     "pattern": "@[^.]+\\\\."
