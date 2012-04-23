@@ -15,21 +15,24 @@ All in all, quite a complete implementation.
 
 ## Limitations
 
+
 ### Currently no support at all for...
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
 
-<b>However</b>, you <i>can</i> validate against schemas containing these keywords -- and even arbitrary keywords not part of the JSON Schema spec. They will be ignored, however. (this is not the case with 0.4.x, where unknown keywords raise a schema validation error -- this is a limitation of this version).
+<b>However</b>, you <i>can</i> validate against schemas containing these keywords -- and even arbitrary keywords not part of the JSON Schema spec. They will be ignored, however. (this is not the case with 0.4.x, where unknown keywords raise a schema validation error -- which it is wrong about).
 
 ### URI support and <tt>$ref</tt>
 
-The draft says <tt>$ref</tt> can be any URI. You can register URI handlers for <b>any</b> scheme. The only URI scheme supported natively is <tt>http</tt>. These are supported natively:
+There is a severe limitation with the current stable version (0.4.x) and master as well: relative URIs, such as <tt>a/b/c#/d/e</tt>, are currently not supported. This is being actively worked on.
+
+What works are URIs like the following:
 
 * <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
 * <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
 * <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a pointer within the downloaded schema).
 
-JSON Pointer-only references will also work correctly for downloaded schemas (the refs will then be relative to that schema, not the schema you registered initially). But not all relative URIs (ie, URIs without a scheme) are supported, see below.
+The API allows you to register any protocol support for document retrieval. Only basic HTTP support (not even HTTPS) is provided natively.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -150,10 +153,6 @@ This may, or may not be, a problem for you, YMMV. But if you actually plan to _u
 ### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
 
 JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the / was "URI-escaped"), but the master branch has switched to the latest draft, which only requires that ^ and / be escaped (by ^) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
-
-### Relative URIs
-
-This is a severe limitations with the current stable version (0.4.x) and master as well: relative URIs, such as <tt>a/b/c#/d/e</tt>, are currently not supported. This is being actively worked on.
 
 ## draftv4: disappearance of <tt>integer</tt>
 
