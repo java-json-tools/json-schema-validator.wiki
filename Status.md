@@ -170,4 +170,4 @@ As the draftv4 proposal currently stands (it is available on github: see [here](
 * recognizing a numeric instance is now slower, since you have to do _two tests_ to see if it is an integer;
 * unless your language has an API which supports decimal numbers with arbitrary precision (_and the JSON API you use supports this as well_), you can wrongly validate invalid data.
 
-This is why I currently make the choice not to support this aspect of draft v4 at all, and hope that its writers see the light and revert that misguided change.
+This is why I currently make the choice not to support this aspect of draft v4 at all, and hope that this misguided change get reverted.
