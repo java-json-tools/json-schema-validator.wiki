@@ -147,38 +147,13 @@ This format specification is said to be the number of milliseconds since epoch (
 
 This may, or may not be, a problem for you, YMMV. But if you actually plan to _use_ such a formatted value in one of your programs, I think it is useful to enforce these.
 
-### [JSON Pointer](http://tools.ietf.org/html/draft-pbryan-zyp-json-pointer-02)
+### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
 
-JSON Pointer aims at describing a unique way to address specific paths within a JSON document. It has been very carefully written to use fragments in a smart way. The next JSON Schema draft will require JSON Pointer support. For instance, this URI:
-
-<pre>
-http://json-schema.org/draft-03/schema#
-</pre>
-
-is to be separated in two parts: the non fragment part (<tt>http://json-schema.org/draft-03/schema</tt>) and the fragment part (<tt>#</tt>). And <tt>#</tt> is the JSON Pointer pointing to the root of the document. If the URI is:
-
-<pre>
-http://some.other.host/xxxx/theschema#/schema1
-</pre>
-
-then it means that the JSON schema to use is the JSON document at path <tt>#/schema1</tt> starting from the JSON document located at <tt>http://some.other.host/xxxx/theschema</tt>.
-
-The best part: it can actually address _all_ of a JSON document. For instance, the following property names are perfectly valid in a JSON document, and the JSON Pointer spec allows to address all of them:
-
-* an empty property name (yes, it _is_ valid, and it also means that <tt>#</tt> and <tt>#/</tt> are <b>NOT</b> the same path);
-* <tt>/</tt>, <tt>%</tt> and <tt>#</tt>;
-* <tt>.</tt> and <tt>..</tt> (this is why JSON Pointers are never relative);
-* a space alone, or several spaces.
-
-The implementation has very solid support for JSON Pointer, and you can use it to address all possible paths in any JSON document. (although it is really only used to address pointers into schemas currently, the implementation is also used to display pointers in validation reports)
+JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the / was "URI-escaped"), but the master branch has switched to the latest draft, which only requires that ^ and / be escaped (by ^) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
 
 ### Relative URIs
 
-But you first have to be able to find the corresponding document... And this is why the implementation today considers a URI such as <tt>a/b/c#/d/e</tt> as <b>invalid</b>: it just does not allow to locate a schema <b>at all</b>. _Where_ is <tt>a/b/c</tt>?
-
-Maybe this limitation will be lifted one day. But right now I just don't see the use for such URIs for schema identification! They just cannot identify anything if you don't know the context...
-
-In short: support is there for all absolute URIs as long as you write a <tt>URIHandler</tt> for it, and JSON Pointer. Relative URIs which are <b>not</b> JSON Pointers are <b>not</b> supported.
+This is a severe limitations with the current stable version (0.4.x) and master as well: relative URIs, such as <tt>a/b/c#/d/e</tt>, are currently not supported. This is being actively worked on.
 
 ## draftv4: disappearance of <tt>integer</tt>
 
