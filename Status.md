@@ -152,7 +152,7 @@ This may, or may not be, a problem for you, YMMV. But if you actually plan to _u
 
 ### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
 
-JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the / was "URI-escaped"), but the master branch has switched to the latest draft, which only requires that ^ and / be escaped (by ^) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
+JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the <tt>/</tt> was "URI-escaped" within reference tokens), but the master branch is switching to the latest draft, which only requires that <tt>^</tt> and <tt>/</tt> be escaped (by <tt>^</tt>) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
 
 ## draftv4: disappearance of <tt>integer</tt>
 
