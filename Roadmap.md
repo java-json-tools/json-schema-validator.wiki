@@ -17,6 +17,8 @@ Two reasons for that:
 * it is optional in draft v3, and it will more than likely be gone from draft v4 entirely;
 * this sole keyword's Maven-dictated dependencies account for more than 70% of the total project size -- ouch.
 
+<b>IN PROGRESS</b>: code separation is done and works fine, but Maven gets in the way...
+
 ## And one or more from below
 
 ### Full draft v4 support
