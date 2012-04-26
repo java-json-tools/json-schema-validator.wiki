@@ -20,7 +20,10 @@ All in all, quite a complete implementation.
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
 
-<b>However</b>, you <i>can</i> validate against schemas containing these keywords -- and even arbitrary keywords not part of the JSON Schema spec. They will be ignored, however. (this is not the case with 0.4.x, where unknown keywords raise a schema validation error -- which it is wrong about).
+<b>However</b>, please note that versions 0.4.x and the next-to-come 0.5 have a fundamental behavior difference:
+
+* with 0.4.x, all unknown keywords raised an error;
+* with 0.5, they will be ignored (they won't even be logged -- FIXME: maybe this is not ideal)
 
 ### URI support and <tt>$ref</tt>
 
