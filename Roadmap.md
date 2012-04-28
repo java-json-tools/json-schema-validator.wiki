@@ -1,5 +1,11 @@
 ## In 0.5
 
+### Switch to Gradle -- but still provide Maven artifacts
+
+I have inadvertently fallen prey to a well known Maven limitation, which is more than irritating: a child project's pom.xml file cannot reliably require its parent. Ugh.
+
+This is just too serious an issue to ignore. Maven is too convoluted in general, but this particular misfeature calls for a modern build system to take its place. It will very probably be Gradle.
+
 ### <tt>$ref</tt> support rewrite
 
 <tt>$ref</tt> only works for a few cases, try and generalize it more. Also handle correctly <tt>$ref</tt> in the presence of other keywords.
