@@ -1,3 +1,12 @@
+## Version 0.5.0beta1
+
+This is the first iteration of a complete rewrite.
+
+* <b>Validators are now thread-safe</b>, at least to the best of my knowledge.
+* Validation is more than twice faster than with 0.4.x.
+* <tt>$ref</tt> support is now complete, including <tt>id</tt> lookup.
+* JSON Pointer now obeys the newer draft.
+
 ## Version 0.4.1
 
 * Fix subschema validation issue: addressing a subschema would behave as a ref lookup, and as such you could not validate twice since the second validation would wrongly detect a ref loop error (issue #4).
