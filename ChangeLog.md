@@ -6,7 +6,7 @@ This is the first iteration of a complete rewrite.
 * Validation is more than twice faster than with 0.4.x.
 * <tt>$ref</tt> support is now complete, including <tt>id</tt> lookup.
 * JSON Pointer now obeys the newer draft.
-* Known bug: <tt>id</tt> lookup can wrongly return wannabe schemas in <tt>enum</tt>, for instance -- such object instances should not be considered.
+* Known bug: <tt>id</tt> lookup can wrongly return wannabe schemas in <tt>enum</tt>, for instance -- such object instances should not be considered. In the same vein, a schema with two identical <tt>id</tt> fields is... Well... Awkward to begin with, but the current implementation will grab the first one it finds, and you cannot reliably tell which.
 
 ## Version 0.4.1
 
