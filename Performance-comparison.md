@@ -67,3 +67,36 @@ END -- time in ms: 7438
 </pre>
 
 Yes, that's right: a <b>more than 25 times improvement</b>!
+
+### Version 0.5.x
+
+<pre>
+Iteration 0 (in 225 ms)
+Iteration 20 (in 572 ms)
+Iteration 40 (in 806 ms)
+Iteration 60 (in 1088 ms)
+Iteration 80 (in 1167 ms)
+Iteration 100 (in 1241 ms)
+Iteration 120 (in 1341 ms)
+Iteration 140 (in 1415 ms)
+Iteration 160 (in 1490 ms)
+Iteration 180 (in 1572 ms)
+Iteration 200 (in 1721 ms)
+Iteration 220 (in 1796 ms)
+Iteration 240 (in 1870 ms)
+Iteration 260 (in 1943 ms)
+Iteration 280 (in 2015 ms)
+Iteration 300 (in 2093 ms)
+Iteration 320 (in 2256 ms)
+Iteration 340 (in 2347 ms)
+Iteration 360 (in 2418 ms)
+Iteration 380 (in 2492 ms)
+Iteration 400 (in 2564 ms)
+Iteration 420 (in 2637 ms)
+Iteration 440 (in 2710 ms)
+Iteration 460 (in 2782 ms)
+Iteration 480 (in 2854 ms)
+END -- time in ms: 2924
+</pre>
+
+Yup, more than twice faster than 0.3.x or 0.4.x.
