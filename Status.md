@@ -1,12 +1,16 @@
+## Note
+
+This page mentions the status of the latest version.
+
 ## What is supported
 
 All section 5 of the draft is supported, apart from the limitations mentioned below. This includes:
 
 * union types (in <tt>type</tt> _as well as_ in <tt>disallow</tt>),
-* full dependencies,
+* full dependencies (ie, property dependencies as well as schema dependencies),
 * "multiple extends" (ie, an array of schemas),
 * tuple/non-tuple validation for arrays,
-* <tt>$ref</tt> (however, see below) <b>with loop detection</b>,
+* <tt>$ref</tt> <b>with loop detection</b>,
 * formats (but limited, see below),
 * enums,
 * etc etc.
@@ -15,31 +19,32 @@ All in all, quite a complete implementation.
 
 ## Limitations
 
-
 ### Currently no support at all for...
 
 The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
 
-<b>However</b>, please note that versions 0.4.x and the next-to-come 0.5 have a fundamental behavior difference:
-
-* with 0.4.x, all unknown keywords raised an error;
-* with 0.5, they will be ignored (they won't even be logged -- FIXME: maybe this is not ideal)
-
 ### URI support and <tt>$ref</tt>
 
-There is a severe limitation with the current stable version (0.4.x) and master as well: relative URIs, such as <tt>a/b/c#/d/e</tt>, are currently not supported. This is being actively worked on.
+Only HTTP is supported currently as a protocol for absolute URIs (this is a regression from 0.4.x which will be fixed). There are also a few restrictions:
 
-What works are URIs like the following:
+* A schema locator cannot have a non empty fragment part; ie, if your schema reads as:
 
-* <tt>#/some/path</tt> (a JSON Pointer applying to the currently active schema);
-* <tt>http://some.location/path/to/schema</tt> (a schema accessible on the Internet);
-* <tt>http://some.location/path/to/schema#/path/into/schema</tt> (same as above, but specifying a pointer within the downloaded schema).
+```json
+{
+    "id": "http://some.site/some.json#foo",
+    "whatever": "else"
+}
+```
 
-The API allows you to register any protocol support for document retrieval. Only basic HTTP support (not even HTTPS) is provided natively.
+the implementation considers this schema as invalid because of the <tt>#foo</tt> fragment. Note that this only pertains to "parent" schemas, not subschemas.
+
+* IDs of subschemas can only be fragments, and what is more, JSON Pointers are forbidden.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
-These format specifications aim to validate respectively a CSS 2.1 color and style. In O.4.x, they are a mix of regexes and whatever information I could gather on CSS -- not much. On master (and in 0.5.x), the situation is already much better, but at the expense of a _lot_ more dependencies, hence the current plan to split <tt>format</tt> support into its own package.
+These format specifications aim to validate respectively a CSS 2.1 color and style. The color validation is pretty complete, the only problem being the number of dependencies pulled in just because of that particular format specifier: parboiled and its dependencies.
+
+As for <tt>style</tt>, it is an ugly mix of regexes, which is more than likely to approve of invalid inputs... But who uses that anyway?
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
@@ -53,7 +58,7 @@ Numeric instances (integers and numbers) are another story, see below.
 
 ### Unknown keywords in schemas
 
-Unknown keywords in schemas raised an error with versions 0.4.x and below. However, they are now ignored -- but logged anyway at the warning level.
+Unknown keywords in schemas are purely and simply ignored. Beware of spelling mistakes!
 
 ### <tt>properties</tt> and <tt>patternProperties</tt>
 
