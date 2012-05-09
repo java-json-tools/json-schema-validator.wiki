@@ -40,3 +40,7 @@ Two reasons for that:
 ### Streaming validation
 
 Right now the whole instance is read in memory before proceeding -- not a smart move if you want to validate really big stuff. Try and stream the process instead.
+
+### SMILE/BSON support
+
+To be considered... SMILE is a "binary JSON" format, BSON is MongoDB's own JSON representation.
