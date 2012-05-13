@@ -2,7 +2,8 @@
 
 * Fix an embarrassing bug with numeric instance validation: Jackson's <tt>.canConvertToLong()</tt> will also return true for decimal values which integral part fits into a long, but we always want a BigDecimal for decimal values. That'll teach me not to read the Javadoc completely...
 * Improve testing.
-* Dependencies update, except for TestNG (my IDE doesn't handle TestNG 6.4+ :( )
+* Dependencies update, except for TestNG (my IDE doesn't handle TestNG 6.4+...)
+
 ## Version 0.5.0beta1
 
 This is the first iteration of a complete rewrite.
