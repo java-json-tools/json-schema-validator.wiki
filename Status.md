@@ -38,13 +38,11 @@ Only HTTP is supported currently as a protocol for absolute URIs (this is a regr
 
 the implementation considers this schema as invalid because of the <tt>#foo</tt> fragment. Note that this only pertains to "parent" schemas, not subschemas.
 
-* IDs of subschemas can only be fragments, and what is more, JSON Pointers are forbidden.
+* if a subschema has an <tt>id</tt> member, it can only be a fragment; and what is more, JSON Pointers are not allowed.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
-These format specifications aim to validate respectively a CSS 2.1 color and style. The color validation is pretty complete, the only problem being the number of dependencies pulled in just because of that particular format specifier: parboiled and its dependencies.
-
-As for <tt>style</tt>, it is an ugly mix of regexes, which is more than likely to approve of invalid inputs... But who uses that anyway?
+These format specifications aim to validate respectively a CSS 2.1 color and style. While they were both supported (to a certain extent) in the first version, they are now unsupported. Nobody uses them.
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
