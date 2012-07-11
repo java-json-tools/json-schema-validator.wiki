@@ -1,3 +1,14 @@
+## Version 0.5.0beta3
+
+* A bucketload of API changes, Javadoc's overview.html updated accordingly; API not stabilized yet.
+* A lot more syntax/validation tests.
+* The <tt>utc-millisec</tt> format specifier didn't validate decimal numeric instances even though it should: fixed.
+* Remove support for <tt>color</tt> and <tt>style</tt> format specifiers, pom.xml dependency pruning (and update).
+* Some more Javadoc, still incomplete.
+* Syntax validation for <tt>type</tt> and <tt>disallow</tt> keywords missed the fact that array elements (if the value is an array) had to be unique: fixed.
+* In schemas, an <tt>id</tt> with a non normalized URI is considered illegal.
+* Fix issue #7: the validation context now carries information about the current schema's URI (even if empty), allowing <tt>$ref</tt> resolution to also work in such a case.
+
 ## Version 0.5.0beta2
 
 * Fix an embarrassing bug with numeric instance validation: Jackson's <tt>.canConvertToLong()</tt> will also return true for decimal values which integral part fits into a long, but we always want a BigDecimal for decimal values. That'll teach me not to read the Javadoc completely...
