@@ -159,20 +159,3 @@ This may, or may not be, a problem for you, YMMV. But if you actually plan to _u
 ### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
 
 JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the <tt>/</tt> was "URI-escaped" within reference tokens), but the master branch is switching to the latest draft, which only requires that <tt>^</tt> and <tt>/</tt> be escaped (by <tt>^</tt>) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
-
-## draftv4: disappearance of <tt>integer</tt>
-
-As the draftv4 proposal currently stands (it is available on github: see [here](https://github.com/kriszyp/json-schema.git)), the <tt>integer</tt> "type" disappears, and it is replaced with:
-
-<pre>
-"type": "number",
-"divisibleBy": 1
-</pre>
-
-<b>This is a personal opinion</b>, but here goes: this change makes <b>no sense at all</b>. Why:
-
-* integer data is more common in JSON today than decimal data;
-* recognizing a numeric instance is now slower, since you have to do _two tests_ to see if it is an integer;
-* unless your language has an API which supports decimal numbers with arbitrary precision (_and the JSON API you use supports this as well_), you can wrongly validate invalid data.
-
-This is why I currently make the choice not to support this aspect of draft v4 at all, and hope that this misguided change get reverted.
