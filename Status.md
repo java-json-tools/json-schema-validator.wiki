@@ -1,10 +1,12 @@
 ## Note
 
-This page mentions the status of the latest version.
+This page mentions the status of the latest version -- ie, O.5.x
+
+<b>IMPORTANT NOTE</b>: the "end user" API is still a work in progress. Suggestions welcome.
 
 ## What is supported
 
-All section 5 of the draft is supported, apart from the limitations mentioned below. This includes:
+All section 5 of the draft is supported, apart from the limitations mentioned below. Supported features include:
 
 * union types (in <tt>type</tt> _as well as_ in <tt>disallow</tt>),
 * full dependencies (ie, property dependencies as well as schema dependencies),
@@ -21,28 +23,28 @@ All in all, quite a complete implementation.
 
 ### Currently no support at all for...
 
-The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> will be happily ignored.
+The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> is happily ignored.
+
+### Strict JSON input required
+
+Even though Jackson has the ability to parse many a malformed JSON document, this project chooses to ask Jackson to obey the specification to the letter (which is the default anyway -- use Jackson, I tell you).
+
+This means, for instance, that:
+
+* no comments are allowed,
+* strings must be surrounded by double quotes and escaped correctly,
+* numeric instances must not be surrounded by double quotes (these are strings, not numbers),
+* etc etc
 
 ### URI support and <tt>$ref</tt>
 
-Only HTTP is supported currently as a protocol for absolute URIs (this is a regression from 0.4.x which will be fixed). There are also a few restrictions:
+Only HTTP is supported natively as a protocol for absolute URIs. While the internal API is there to register processors for other schemes than "http", the public API is not there yet.
 
-* A schema locator cannot have a non empty fragment part; ie, if your schema reads as:
-
-```json
-{
-    "id": "http://some.site/some.json#foo",
-    "whatever": "else"
-}
-```
-
-the implementation considers this schema as invalid because of the <tt>#foo</tt> fragment. Note that this only pertains to "parent" schemas, not subschemas.
-
-* if a subschema has an <tt>id</tt> member, it can only be a fragment; and what is more, JSON Pointers are not allowed.
+Other than that, the current implementation supports absolute and relative ref lookups, and can handle ref /loops and dead-end URIs.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
-These format specifications aim to validate respectively a CSS 2.1 color and style. While they were both supported (to a certain extent) in the first version, they are now unsupported. Nobody uses them.
+These format specifications aim to validate respectively a CSS 2.1 color and style. It has been supported in the past (0.4.x) to a certain extent, but support for these has been dropped. Nobody uses them.
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
@@ -113,7 +115,7 @@ This applies to integer and number JSON nodes, and therefore to the <tt>minimum<
 
 What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. Although Javascript limits itself to 64-bit IEEE 754 floating point numbers, and although JSON has Javascript in its acronym (recall: JSON means <i>JavaScript Object Notation</i>), it doesn't mean JSON is used only with JavaScript. Consider [MongoDB](http://www.mongodb.org/), for example.
 
-Therefore, the implementation chooses to use Java's BigDecimal for numeric instance validation, and falls back to <tt>long</tt> if both the schema keyword value <i>and</i> the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
+Therefore, the implementation chooses to use Java's <tt>BigDecimal</tt> for numeric instance validation, and falls back to <tt>long</tt> if both the schema keyword value <i>and</i> the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
@@ -124,6 +126,7 @@ Also, even though the draft only _implies_ it (and as the Javadoc points out in 
 ### Hostname and email validation
 
 These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The fine points:
+
 
 * nothing in the RFCs defining hostnames says they should be fully qualified;
 * nothing in the RFCs defining mail addresses says they should have a domain component.
