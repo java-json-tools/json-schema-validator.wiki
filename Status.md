@@ -48,7 +48,7 @@ These format specifications aim to validate respectively a CSS 2.1 color and sty
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
-In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. The implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is... 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger. <i>(note: this will also turn out to be an "issue" with <tt>m{in,ax}Properties</tt> when draft v4 is out there -- but draft v4 has other problems, see below)</i>
+In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. This project is Java, as such the implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger. <i>(note: this will also turn out to be an "issue" with <tt>m{in,ax}Properties</tt> when draft v4 is out there -- but draft v4 has other problems, see below)</i>
 
 Numeric instances (integers and numbers) are another story, see below.
 
@@ -115,17 +115,17 @@ This applies to integer and number JSON nodes, and therefore to the <tt>minimum<
 
 What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. Although Javascript limits itself to 64-bit IEEE 754 floating point numbers, and although JSON has Javascript in its acronym (recall: JSON means <i>JavaScript Object Notation</i>), it doesn't mean JSON is used only with JavaScript. Consider [MongoDB](http://www.mongodb.org/), for example.
 
-Therefore, the implementation chooses to use Java's <tt>BigDecimal</tt> for numeric instance validation, and falls back to <tt>long</tt> if both the schema keyword value <i>and</i> the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
+Therefore, the implementation chooses to use Java's <tt>BigDecimal</tt> for numeric instance validation, and falls back to <tt>long</tt> if <i>and only if</i> both the schema keyword value and the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
 The draft is quite clear that regexes should conform to ECMA 262. <b>This rules out <tt>java.util.regex</tt> entirely</b> (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that very reason (and, again, I don't like inaccuracy).
 
-Also, even though the draft only _implies_ it (and as the Javadoc points out in several places), please note that **the definition of matching is the real one, not the "Java one"**: a regex can match _anywhere_ in the input! So, remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
+Also, even though the draft only implies it, please note that **a regex can match anywhere in the input**. Remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
 ### Hostname and email validation
 
-These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). While, stricto sensu, hostnames and emails MAY have no domain part at all, this implementation chooses to require that they have one. This is is contradiction with the relevant RFCs, but is more in line with user expectations.
+These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). While, stricto sensu, hostnames and emails MAY have no domain part at all, this implementation chooses to require that they have one. This is in contradiction with the relevant RFCs, but is more in line with user expectations.
 
 ### <tt>utc-millisec</tt> validation
 
