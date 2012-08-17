@@ -1,6 +1,6 @@
 ## Note
 
-This page mentions the status of the latest version -- ie, O.5.x
+This page mentions the status of the latest version -- ie, 0.5.0beta
 
 <b>IMPORTANT NOTE</b>: the "end user" API is still a work in progress. Suggestions welcome.
 
