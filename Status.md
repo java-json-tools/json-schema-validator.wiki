@@ -125,30 +125,7 @@ Also, even though the draft only _implies_ it (and as the Javadoc points out in 
 
 ### Hostname and email validation
 
-These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The fine points:
-
-
-* nothing in the RFCs defining hostnames says they should be fully qualified;
-* nothing in the RFCs defining mail addresses says they should have a domain component.
-
-This implementation strictly obeys the RFCs. The draft doesn't force hostnames or emails to be fully qualified/have a domain part. Therefore, as far as all relevant RFCs are concerned, <tt>foobar</tt> is a perfectly valid hostname -- and email address.
-
-As a workaround, you can use a combination of the appropriate <tt>format</tt> with a minimalist <tt>pattern</tt> specification. For instance:
-
-```json
-// Host names: at least one dot in it
-{
-    "format": "host-name",
-    "pattern": "\\\\."
-}
-// Email address: at least a @, followed by everything but a dot one or more times, followed by a dot
-{
-    "format": "email",
-    "pattern": "@[^.]+\\\\."
-}
-```
-
-This is enough, since the format validators themselves will ensure that the inputs are well formed.
+These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). While, stricto sensu, hostnames and emails MAY have no domain part at all, this implementation chooses to require that they have one. This is is contradiction with the relevant RFCs, but is more in line with user expectations.
 
 ### <tt>utc-millisec</tt> validation
 
