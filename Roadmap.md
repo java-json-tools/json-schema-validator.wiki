@@ -22,24 +22,11 @@ To be reintroduced:
 
 Draft v4 support is a next step but not just yet: there is still a lot of strife going on about what must really go in. I'll probably take the plunge and submit a draft for discussion.
 
+### Stabilize user API
+
+This is a given, but I am not there yet...
+
 ## And one or more from below
-
-### Switch to Gradle -- but still provide Maven artifacts
-
-While attempting to complete the item below, I have inadvertently fallen prey to a well known Maven limitation, which is more than irritating: a child project's pom.xml file cannot reliably require its parent. Ugh.
-
-This is just too serious an issue to ignore. Maven is too convoluted in general, in the sense that you have to act _their_ way and cannot act _your_ way in the build process, but this particular misfeature calls for a modern build system to take its place. It will very probably be Gradle.
-
-### Oust "format" keyword support to a separate package
-
-Two reasons for that:
-
-* it is optional in draft v3, and it will more than likely be gone from draft v4 entirely;
-* this sole keyword's Maven-dictated dependencies account for more than 70% of the total project size -- ouch.
-
-### Streaming validation
-
-Right now the whole instance is read in memory before proceeding -- not a smart move if you want to validate really big stuff. Try and stream the process instead.
 
 ### SMILE/BSON support
 
