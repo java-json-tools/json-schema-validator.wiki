@@ -4,7 +4,7 @@
 
 <tt>$ref</tt> only works for a few cases, try and generalize it more. Also handle correctly <tt>$ref</tt> in the presence of other keywords.
 
-<b>DONE</b>, albeit with a few (common sense) limitations.
+<b>DONE</b>
 
 ### Thread-safe validators
 
