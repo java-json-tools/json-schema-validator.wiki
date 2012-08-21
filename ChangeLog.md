@@ -1,3 +1,17 @@
+## Version 0.5.0beta4
+
+* User API is now stable: javadoc explains it all. Features:
+    * can register one's own schemas;
+    * can register/unregister keywords;
+    * can register downloaders for arbitraty URI schemes (still only http natively).
+* Full Javadoc (even for private members).
+* Fix potential bug with character comparison arithmetics by using Guava's <tt>CharMatcher</tt>.
+* New custom format specifier, <tt>date-time-ms</tt>: this is an ISO 8601 date augmented with millisecond precision (by Corey Sciuto).
+* URIs (in <tt>$ref</tt> or <tt>id</tt>) are now normalized behind the scene: prior to that, a non normalized URI threw an exception (issue #14).
+* Attempting to register a schema with a non absolute id triggered an Exception: the schema container returned is now anonymous.
+* <b>FUNCTIONAL CHANGE</b>: <tt>email</tt> and <tt>host-name</tt> format validators now require that both have a domain part (this breaks draft conformance, but is more in line with user expectations).
+
+
 ## Version 0.5.0beta3
 
 * A bucketload of API changes, Javadoc's overview.html updated accordingly; API not stabilized yet.
