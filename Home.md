@@ -6,7 +6,7 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 0.5.0beta3 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for a list of features.
+<b>Version 0.5.0beta4 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for a list of features.
 
 Features planned for 0.5.0beta3, and the future, [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
 
