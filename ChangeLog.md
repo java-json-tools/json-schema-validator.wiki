@@ -1,3 +1,13 @@
+## Version 0.5.0beta5
+
+aka "brown paper bag release" :/ This release fixes two embarrassing bugs.
+    
+* Malformed <tt>id</tt> fields would never make it out of SchemaContainer constructors, now they do: they can be caught by syntax validation.
+* <tt>$ref</tt> loop detection was broken: restored.
+* Javadoc fixes (missing links etc).
+* Be more informative when failing to downloading from an URI: put the culprit URI in error messages (issue #15).
+* Make the project license more visible: full text was in but not referenced, add reference to it in <tt>README.markdown</tt> (issue #17).
+
 ## Version 0.5.0beta4
 
 * User API is now stable: javadoc explains it all. Features:
