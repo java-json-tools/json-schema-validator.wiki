@@ -1,5 +1,24 @@
 ## In 0.5
 
+### Add namespace support
+
+Add the ability to assign a namespace to a <tt>JsonSchemaFactory</tt> (via its builder); this URI MUST be absolute.
+
+It can allow to, for instance, get content from an URI using a relative URI:
+
+```java
+
+final URI ns = URI.create("file:///some/where/on/disk");
+
+final JSONSchemaFactory factory = new JSONSChemaFactory.Builder()
+    .setNameSpace(ns).build();
+
+// Now you can do (should probably allow a String as an input):
+
+final SchemaContainer container = factory.get(URI.create("../x/y"));
+
+```
+
 ### Re-introduce missing features from 0.4.x, but not all
 
 To be reintroduced:
