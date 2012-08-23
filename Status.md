@@ -21,26 +21,24 @@ All in all, quite a complete implementation.
 
 ## Limitations
 
-### Currently no support at all for...
+### Unsupported keywords
 
-The <tt>default</tt> keyword is likely never to be supported since this API is about validation only. Similarly, <tt>description</tt> is happily ignored.
+The <tt>default</tt> keyword is not supported and will probably never be. Same goes for <tt>links</tt>. These two, and others (like, for instance, "description"), are happily ignored.
 
 ### Strict JSON input required
 
-Even though Jackson has the ability to parse many a malformed JSON document, this project chooses to ask Jackson to obey the specification to the letter (which is the default anyway -- use Jackson, I tell you).
+Even though Jackson has the ability to parse many a malformed JSON document, this project chooses to ask Jackson to obey the specification to the letter (which is the default behavior anyway).
 
 This means, for instance, that:
 
 * no comments are allowed,
 * strings must be surrounded by double quotes and escaped correctly,
-* numeric instances must not be surrounded by double quotes (these are strings, not numbers),
+* numeric/boolean instances must not be surrounded by double quotes (these are strings, not numbers),
 * etc etc
 
-### URI support and <tt>$ref</tt>
+### URI "downloading"
 
-Only HTTP is supported natively as a protocol for absolute URIs. While the internal API is there to register processors for other schemes than "http", the public API is not there yet.
-
-Other than that, the current implementation supports absolute and relative ref lookups, and can handle ref /loops and dead-end URIs.
+The only natively supported scheme is currently <tt>http</tt>. The API makes it easy to extend this, though.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -48,7 +46,7 @@ These format specifications aim to validate respectively a CSS 2.1 color and sty
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
-In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. This project is Java, as such the implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger. <i>(note: this will also turn out to be an "issue" with <tt>m{in,ax}Properties</tt> when draft v4 is out there -- but draft v4 has other problems, see below)</i>
+In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. This project is Java, as such the implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
 
 Numeric instances (integers and numbers) are another story, see below.
 
@@ -58,7 +56,7 @@ Numeric instances (integers and numbers) are another story, see below.
 
 ### Unknown keywords in schemas
 
-Unknown keywords in schemas are purely and simply ignored. Beware of spelling mistakes!
+Unknown keywords in schemas are purely and simply ignored. <b>Beware of spelling mistakes</b>!
 
 ### <tt>properties</tt> and <tt>patternProperties</tt>
 
@@ -83,8 +81,10 @@ As an example, consider this schema:
 
 Now, if the instance to validate contains a property named <tt>p1</tt>:
 
-* it will of course have to match the schema defined by the corresponding entry in <tt>properties</tt>;
-* but it also matches regexes <tt>p</tt> and <tt>1</tt> (again, see below), so it will have in fact to match _all three schemas_: the one defined in <tt>properties</tt> and the two schemas in <tt>patternProperties</tt>.
+* it will of course have to validate against the schema defined by the corresponding entry in <tt>properties</tt>;
+* but <tt>p1</tt> is also matched by both regexes <tt>p</tt> and <tt>1</tt> in <tt>patternProperties</tt>, so it will also have to validate the two corresponding schemas.
+
+That makes three schemas which a property <tt>p1</tt> must validate against.
 
 ### <tt>divisibleBy</tt>, <tt>exclusiveM{in,ax}imum</tt> and <tt>m{in,ax}imum</tt>
 
@@ -139,3 +139,4 @@ This may, or may not be, a problem for you, YMMV. But if you actually plan to _u
 ### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
 
 JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the <tt>/</tt> was "URI-escaped" within reference tokens), but the master branch is switching to the latest draft, which only requires that <tt>^</tt> and <tt>/</tt> be escaped (by <tt>^</tt>) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
+``
