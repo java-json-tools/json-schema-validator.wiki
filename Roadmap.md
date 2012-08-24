@@ -2,22 +2,15 @@
 
 ### Add namespace support
 
-Add the ability to assign a namespace to a <tt>JsonSchemaFactory</tt> (via its builder); this URI MUST be absolute.
+Add the ability to assign a namespace to a <tt>JsonSchemaFactory</tt> (via its builder): this would allow to retrieve schemas with relative URIs if need be. The schema registry would still only ever accept absolute URIs.
 
-It can allow to, for instance, get content from an URI using a relative URI:
+<b>DONE</b>
 
-```java
+### Add schema URI "redirections"
 
-final URI ns = URI.create("file:///some/where/on/disk");
+That is, allow to tell a schema factory that retrieving a particular URI would silently be redirected to another locator.
 
-final JSONSchemaFactory factory = new JSONSChemaFactory.Builder()
-    .setNameSpace(ns).build();
-
-// Now you can do (should probably allow a String as an input):
-
-final SchemaContainer container = factory.get(URI.create("../x/y"));
-
-```
+That would allow for instance to retrieve schemas bundled by the library, such as the main draft v3 schema, via its URL and have it silently redirected to fetch it from a local resource instead.
 
 ### Re-introduce missing features from 0.4.x, but not all
 
