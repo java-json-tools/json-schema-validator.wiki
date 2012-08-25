@@ -30,6 +30,8 @@ That is, allow to tell a schema factory that retrieving a particular URI would s
 
 That would allow for instance to retrieve schemas bundled by the library, such as the main draft v3 schema, via its URL and have it silently redirected to fetch it from a local resource instead.
 
+<b>ALMOST DONE</b>: internal API is implemented and tested, it now needs to be exposed and tested.
+
 ## And for the future...
 
 ### Android support
