@@ -1,8 +1,6 @@
 ## Note
 
-This page mentions the status of the latest version -- ie, 0.5.0beta
-
-<b>IMPORTANT NOTE</b>: the "end user" API is still a work in progress. Suggestions welcome.
+This page mentions the status of the latest version -- ie, 0.5.2.
 
 ## What is supported
 
@@ -17,28 +15,30 @@ All section 5 of the draft is supported, apart from the limitations mentioned be
 * enums,
 * etc etc.
 
-All in all, quite a complete implementation.
-
 ## Limitations
 
 ### Unsupported keywords
 
-The <tt>default</tt> keyword is not supported and will probably never be. Same goes for <tt>links</tt>. These two, and others (like, for instance, "description"), are happily ignored.
+The <tt>default</tt> keyword is not supported and will probably never be. Same goes for <tt>links</tt>. These two, and others (like, for instance, <tt>description</tt>), are happily ignored.
 
 ### Strict JSON input required
 
-Even though Jackson has the ability to parse many a malformed JSON document, this project chooses to ask Jackson to obey the specification to the letter (which is the default behavior anyway).
-
-This means, for instance, that:
+Even though Jackson has the ability to parse many a malformed JSON document, this project asks Jackson to obey the specification to the letter (which is the default behavior anyway):
 
 * no comments are allowed,
-* strings must be surrounded by double quotes and escaped correctly,
-* numeric/boolean instances must not be surrounded by double quotes (these are strings, not numbers),
+* strings must be surrounded by double quotes, not single quotes,
+* there is no type inference: <tt>"true"</tt> is a JSON String, not JSON boolean <tt>true</tt> -- same for numeric instance validations,
 * etc etc
 
-### URI "downloading"
+### URI dereferencing
 
-The only natively supported scheme is currently <tt>http</tt>. The API makes it easy to extend this, though.
+The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt>. The API makes it easy to extend this, though.
+
+There are three other important points:
+
+* If you register a schema which has an <tt>id</tt> field, then this id will be considered as this schema's URI if and only if it is absolute, <b>and</b> it has no fragment or an empty fragment. Any other id will be discarded and the schema will be considered to be "homeless" (that is, its id is <tt>#</tt>).
+* Any attempt to dereference a relative URI, if it cannot be resolved to an absolute URI, will throw an exception. You can work around that by specifying a default namespace to resolve against.
+* If, during the process of <tt>$ref</tt> resolution, a schema is successfully downloaded via a URI, this schema's <tt>id</tt> field, if any, will be _discarded_.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
 
@@ -135,8 +135,3 @@ This format specification is said to be the number of milliseconds since epoch (
 * its result divided by 1000 is greater than 2^31 - 1.
 
 This may, or may not be, a problem for you, YMMV. But if you actually plan to _use_ such a formatted value in one of your programs, I think it is useful to enforce these.
-
-### [JSON Pointer](http://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-01)
-
-JSON Pointer aims at describing a unique way to address specific "paths" (for lack of a better word) within a JSON document. 0.4.x supports an old version of the draft (in which the <tt>/</tt> was "URI-escaped" within reference tokens), but the master branch is switching to the latest draft, which only requires that <tt>^</tt> and <tt>/</tt> be escaped (by <tt>^</tt>) _within reference tokens_. This makes JSON Pointers unambiguous, and this is a _huge_ win for the specification.
-``
