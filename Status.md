@@ -25,10 +25,9 @@ The <tt>default</tt> keyword is not supported and will probably never be. Same g
 
 Even though Jackson has the ability to parse many a malformed JSON document, this project asks Jackson to obey the specification to the letter (which is the default behavior anyway):
 
-* no comments are allowed,
-* strings must be surrounded by double quotes, not single quotes,
-* there is no type inference: <tt>"true"</tt> is a JSON String, not JSON boolean <tt>true</tt> -- same for numeric instance validations,
-* etc etc
+* no comments are allowed;
+* strings must be surrounded by double quotes, not single quotes;
+* there is no type inference: <tt>"true"</tt> is a JSON String, not JSON boolean <tt>true</tt>; <tt>"42"</tt> is a string, but <tt>42</tt> is an integer; <tt>"null"</tt> is... You get the picture.
 
 ### URI dereferencing
 
