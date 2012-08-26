@@ -3,7 +3,7 @@
 * Ability to override existing keywords; in this case, all previous existing
   syntax checkers/keyword validators will be overriden.
 * Ability to unregister existing keywords.
-* Natively supported URI schemes now include <tt>file</tt>, <tt>ftp</tt> and </tt>jar</tt> along with
+* Natively supported URI schemes now include <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> along with
   <tt>http</tt>.
 * Ability to unregister downloaders for existing schemes.
 * Ability to add a default URI namespace for JSON Reference resolution: if a
