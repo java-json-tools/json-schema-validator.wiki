@@ -1,3 +1,7 @@
+## Version 0.5.2
+
+* A 40%+ performance improvement thanks to a rewritten internal validation process.
+
 ## Version 0.5.1
 
 * JsonSchema was not really thread safe, fix.
