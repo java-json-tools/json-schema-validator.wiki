@@ -1,3 +1,19 @@
+## Version 0.5.0
+
+* Ability to override existing keywords; in this case, all previous existing
+  syntax checkers/keyword validators will be overriden.
+* Ability to unregister existing keywords.
+* Natively supported URI schemes now include "file", "ftp" and "jar" along with
+  "http".
+* Ability to unregister downloaders for existing schemes.
+* Ability to add a default URI namespace for JSON Reference resolution: if a
+  JSON Reference is relative, and the current schema does not have an absolute
+  id, references will resolve against the defined namespace.
+* Ability to set URI redirections: this allows to silently redirect potentially
+  unreachable Internet resources to locally available mirrors.
+* JSON Pointer now complies to draft v3 (was draft v1).
+* Lots of JavaDoc improvements.
+
 ## Version 0.5.0beta5
 
 aka "brown paper bag release" :/ This release fixes two embarrassing bugs.
