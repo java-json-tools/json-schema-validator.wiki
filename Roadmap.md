@@ -16,21 +16,9 @@ Make a structured (JSON based?) validation message class containing all the nece
 
 Current versions choose to adopt the users' point of view: emails and hostnames should have a domain part. However, there is no requirement at all in the relevant RFCs that either have one. Introduce the ability to restore RFC compliance.
 
-## In 0.5.0
+## In 0.5.x: bug fixes only
 
-### Add namespace support
-
-Add the ability to assign a namespace to a <tt>JsonSchemaFactory</tt> (via its builder): this would allow to retrieve schemas with relative URIs if need be. The schema registry would still only ever accept absolute URIs.
-
-<b>DONE</b>
-
-### Add schema URI "redirections"
-
-That is, allow to tell a schema factory that retrieving a particular URI would silently be redirected to another locator.
-
-That would allow for instance to retrieve schemas bundled by the library, such as the main draft v3 schema, via its URL and have it silently redirected to fetch it from a local resource instead.
-
-<b>DONE</b>
+All features have been implemented, and the user API is stable.
 
 ## And for the future...
 
