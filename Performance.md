@@ -4,7 +4,7 @@
 
 The program validates these 8 schemas 500 times in a loop. It prints the time elapsed for initialization and then each 20 iterations.
 
-This is the result with the current HEAD:
+This is the result with 0.5.2:
 
 <pre>
 Iteration 0 (in 199 ms)
