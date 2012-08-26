@@ -38,7 +38,7 @@ There are other important points to consider:
 * If you register a schema which has an <tt>id</tt> field, then this id will be considered as this schema's URI if and only if it is absolute, <b>and</b> it has no fragment or an empty fragment. Any other id will be discarded and the schema will be considered to be "homeless" (that is, its id is <tt>#</tt>).
 * Any attempt to dereference a relative URI, if it cannot be resolved to an absolute URI, will throw an exception. You can work around that by specifying a default namespace to resolve against.
 * If, during the process of <tt>$ref</tt> resolution, a schema is successfully downloaded via a URI, this schema's <tt>id</tt> field, if any, will be _discarded_.
-* Fetching of external resources can of course fail, but (with resources available over the network in particular) <b>it can also hang</b>. The implementation can do nothing against anal retentive firewalls which would block FTP or whatever.
+* Fetching of external resources can of course fail, but (with resources available over the network in particular) <b>it can also hang</b>. The implementation can do nothing against that. Be sure to only support the schemes you know will actually work -- or register all your schemas in advance.
 * URI resources are cached at runtime and <b>never</b> discarded until your application shuts down. This may, or may not, be a problem to you. But this means that, for instance, you will not be able to rely on external, dynamically generated validators.
 
 ### <tt>color</tt> and <tt>style</tt> format specifications
