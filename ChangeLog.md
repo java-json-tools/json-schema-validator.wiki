@@ -1,3 +1,9 @@
+## Version 0.5.1
+
+* JsonSchema was not really thread safe, fix.
+* Remove one unneeded class.
+* Add parallel validation testing.
+
 ## Version 0.5.0
 
 * Ability to override existing keywords; in this case, all previous existing
