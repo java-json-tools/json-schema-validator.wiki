@@ -19,7 +19,14 @@ All section 5 of the draft is supported, apart from the limitations mentioned be
 
 ### Unsupported keywords
 
-The <tt>default</tt> keyword is not supported and will probably never be. Same goes for <tt>links</tt>. These two, and others (like, for instance, <tt>description</tt>), are happily ignored.
+First, a recall: this library is about validation <b>only</b>. As such, all keywords not related to validation per se are not supported. These include:
+
+* <tt>default</tt>,
+* <tt>links</tt>,
+* <tt>description</tt>,
+* <tt>name</tt>.
+
+One _actual_ validation keyword which is not supported yet is <tt>$schema</tt>. Right now, this library only does draft v3.
 
 ### Strict JSON input required
 
