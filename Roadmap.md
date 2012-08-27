@@ -12,6 +12,8 @@ Right now, they are poor, to say the least.
 
 Make a structured (JSON based?) validation message class containing all the necessary information.
 
+<b>IN PROGRESS</b>. There is now a generic object for validation messages allowing to put any kind of information, and with separate validation domains (ref resolution, syntax, validation, and even unknown). What needs to be figured out is an API for the user to build its custom reports. Maybe there just shouldn't be one and we let the user do whatever he wants...
+
 ### Strict RFC compliance mode for <tt>host-name</tt> and <tt>email</tt> format specifiers
 
 Current versions choose to adopt the users' point of view: emails and hostnames should have a domain part. However, there is no requirement at all in the relevant RFCs that either have one. Introduce the ability to restore RFC compliance.
