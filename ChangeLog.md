@@ -1,3 +1,7 @@
+## Version 0.5.4
+
+* Syntax validation stress testing for 0.6.x showed that <tt>RhinoHelper</tt> was not thread safe... Fix that.
+
 ## Version 0.5.3
 
 * Fix <tt>divisibleBy</tt> syntax checking: it was only tested that its value was not 0, however the schema requires that it be strictly greater than 0. Add test.
