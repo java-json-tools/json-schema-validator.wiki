@@ -1,3 +1,7 @@
+## Version 0.5.3
+
+* Fix <tt>divisibleBy</tt> syntax checking: it was only tested that its value was not 0, however the schema requires that it be strictly greater than 0. Add test.
+
 ## Version 0.5.2
 
 * A 40%+ performance improvement thanks to a rewritten internal validation process.
