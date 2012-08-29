@@ -45,3 +45,17 @@ Now, you can of course add further information to the message, and are in fact s
 * any other object, or a collection of any object.
 
 In the latter case, the appended information will be that object's <tt>.toString()</tt> result, or a JSON Array consisting of each of the underlying object's <tt>.toString()</tt> result. You can see where this is going: if you want to add your own object(s) into a validation report, it had better implement <tt>.toString()</tt> ;)
+
+## JSON representation of one message
+
+An example tells more than a thousand words:
+
+```json
+    {
+        "domain": "validation",
+        "keyword": "minimum",
+        "message": "number is lower than the required minimum",
+        "minimum": 0,
+        "found": -1
+    }
+```
