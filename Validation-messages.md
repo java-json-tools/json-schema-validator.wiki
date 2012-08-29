@@ -11,10 +11,11 @@ This page exists for two reasons:
 
 ## Overview
 
-There are two classes implied:
+There are three classes implied:
 
 * <tt>ValidationReport</tt>: as its name says;
-* and <tt>ValidationMessage</tt>, an individual message of a validation report.
+* <tt>ValidationMessage</tt>, an individual message of a validation report;
+* <tt>ValidationDomain</tt>: what validation domain does this message apply to (see below).
 
 For the recall, a <tt>ValidationReport</tt> is what you get out of a single instance validation using a <tt>JsonSchema</tt> instance. Prior to this development, all messages you put into a validation report were plain strings (and not very informative as that). But now, all this has changed.
 
@@ -34,7 +35,7 @@ A message has three fields which <b>must</b> be set:
 * <b>The associated keyword</b>. This is a justification for the above, basically: for instance, you have a schema with a <tt>dependencies</tt> keyword; if there is a syntax error for that keyword in your schema, the domain will be syntax validation; if an instance fails to validate against an existing <tt>dependencies</tt> keyword entry, the domain will be instance validation.
 * <b>The associated message</b>. Of course, you want to explicitly tell why this message was there in the first place, right?
 
-So, there. The validation domain is set by the builder constructor, you don't have a choice. You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
+So, there. The validation domain is set by the builder constructor, you don't have a choice (the argument is a <tt>ValidationDomain</tt> enum value). You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
 
 ## Further information
 
