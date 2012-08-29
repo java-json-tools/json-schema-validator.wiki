@@ -59,3 +59,32 @@ An example tells more than a thousand words:
         "found": -1
     }
 ```
+
+The three required fields, <tt>domain</tt>, <tt>keyword</tt> and <tt>message</tt>, are all there. The message is further adorned with information specific to that keyword/validation domain.
+
+## Current JSON Schema for one validation message
+
+Well, this is JSON Schema after all, right? You should be able to validate that message. So, just in case:
+
+```json
+    {
+        "type": "object",
+        "properties": {
+            "domain": {
+                "enum": [ "$ref resolving", "syntax", "validation", "unknown" ],
+                "required": true
+            },
+            "keyword": {
+                "type": "string",
+                "required": true
+            },
+            "message": {
+                "type": "string",
+                "required": true
+            }
+        },
+        "additionalProperties": {
+            "disallow": [ "array", "object" ]
+        }
+    }
+```
