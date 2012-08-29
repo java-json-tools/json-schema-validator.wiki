@@ -1,0 +1,47 @@
+# Introduction
+
+## Purpose
+
+This page describes the current status of the validation message "API" as it currently stands in the implementation.
+
+This page exists for two reasons:
+
+* the API is there, but there is no Javadoc for it;
+* I ask for ideas.
+
+## Overview
+
+There are two classes implied:
+
+* <tt>ValidationReport</tt>: as its name says;
+* and <tt>ValidationMessage</tt>, an individual message of a validation report.
+
+For the recall, a <tt>ValidationReport</tt> is what you get out of a single instance validation using a <tt>JsonSchema</tt> instance. Prior to this development, all messages you put into a validation report were plain strings (and not very informative as that). But now, all this has changed.
+
+<b>NOTE</b> to existing users: the <tt>.getMessages()</tt> method still exists, and still returns a list of strings; but they are _much_ more verbose than before.
+
+<b>NOTE</b> to existing keyword implementors: read below, you <b>cannot</b> just stuff a plain string into a report anymore.
+
+# Anatomy of a validation message
+
+As mentioned above, the class used for this is <tt>ValidationMessage</tt>. You cannot instantiate one directly but have to use its builtin builder class (yeah, I am probably overusing this pattern).
+
+## Mandatory fields
+
+A message has three fields which <b>must</b> be set:
+
+* <b>The validation domain</b>. Four validation domains are defined: ref resolving, syntax validation, instance validation and unknown. It is of course discouraged to use the latter -- and the first of them is only really useful for <tt>$ref</tt>, but it is a critical part which deserved its own domain.
+* <b>The associated keyword</b>. This is a justification for the above, basically: for instance, you have a schema with a <tt>dependencies</tt> keyword; if there is a syntax error for that keyword in your schema, the domain will be syntax validation; if an instance fails to validate against an existing <tt>dependencies</tt> keyword entry, the domain will be instance validation.
+* <b>The associated message</b>. Of course, you want to explicitly tell why this message was there in the first place, right?
+
+So, there. The validation domain is set by the builder constructor, you don't have a choice. You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
+
+## Further information
+
+Now, you can of course add further information to the message, and are in fact strongly advised to do so. For this, the method to use (on the builder, always) is <tt>.addInfo()</tt>. Its first argument is always a String. The second argument can be, in order of preference:
+
+* a <tt>JsonNode</tt>,
+* an <tt>int</tt>,
+* any other object, or a collection of any object.
+
+In the latter case, the appended information will be that object's <tt>.toString()</tt> result, or a JSON Array consisting of each of the underlying object's <tt>.toString()</tt> result. You can see where this is going: if you want to add your own object(s) into a validation report, it had better implement <tt>.toString()</tt> ;)
