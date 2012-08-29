@@ -83,9 +83,8 @@ Well, this is JSON Schema after all, right? You should be able to validate that 
                 "type": "string",
                 "required": true
             }
-        },
-        "additionalProperties": {
-            "disallow": [ "array", "object" ]
         }
     }
 ```
+
+A word of caution: yes, apart from the three defined properties, you can add as many keywords as you want, with as complex a JSON document as you want. But think of your users, they probably will not thank you if you add a 3+ level deep object as a keyword value ;)
