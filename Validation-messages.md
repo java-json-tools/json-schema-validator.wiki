@@ -132,10 +132,11 @@ Here is the implementation of the <tt>.validate()</tt> method for the <tt>proper
 
 # Current JSON Schema for one validation message
 
-Well, this is JSON Schema after all, right? You should be able to validate that message. So, just in case:
+Well, this is JSON Schema after all, right? You should be able to validate messages too. Here goes:
 
 ```json
     {
+        "description": "schema for a ValidationMessage's JSON representation",
         "type": "object",
         "properties": {
             "domain": {
