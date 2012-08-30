@@ -37,7 +37,7 @@ A message has three fields which <b>must</b> be set:
 
 So, there. The validation domain is set by the builder constructor, you don't have a choice (the argument is a <tt>ValidationDomain</tt> enum value). You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
 
-## Further information
+## Adding further information
 
 Now, you can of course add further information to the message, and are in fact strongly advised to do so. For this, the method to use (on the builder, always) is <tt>.addInfo()</tt>. Its first argument is always a String. The second argument can be, in order of preference:
 
@@ -88,3 +88,61 @@ Well, this is JSON Schema after all, right? You should be able to validate that 
 ```
 
 A word of caution: yes, apart from the three defined properties, you can add as many keys to the object as you want, with as complex a (valid) JSON value you want. But think of your users, they probably will not thank you if you put a 3+ level deep object as a value ;)
+
+# API
+
+## Reporting errors in sytax checkers
+
+The prototype of the <tt>.checkSyntax()</tt> method has changed:
+
+* before: <tt>void checkSyntax(final List&lt;String&gt; messages, final JsonNode schema);</tt>;
+* now: <tt>void checkSyntax(final ValidationMessage.Builder msg, final List&lt;ValidationMessage&gt; messages, final JsonNode schema);</tt>
+
+The provided <tt>ValidationMessage.Builder</tt> will have its validation domain (syntax) and keyword already filled for you. All you need to do is set the message, and add further information if need be.
+
+In fact, more often than not you'll inherit from <tt>SimpleSyntaxChecker</tt> and will have to implement <tt>checkValue()</tt> instead which has exactly the same prototype (by the time you reach this method, you are guaranteed that the type of the keyword value is correct -- see the javadoc for more details). Here is the current implementation of <tt>checkValue()</tt> for the <tt>divisibleBy</tt> syntax checker:
+
+```java
+    @Override
+    void checkValue(final ValidationMessage.Builder msg,
+        final List<ValidationMessage> messages, final JsonNode schema)
+    {
+        final JsonNode node = schema.get(keyword);
+
+        if (node.decimalValue().compareTo(ZERO) > 0)
+            return;
+
+        msg.setMessage("divisibleBy is not strictly greater than 0")
+            .addInfo("value", node);
+
+        messages.add(msg.build());
+    }
+```
+
+## Reporting errors in keyword validators
+
+The prototype of the validating method has not changed. However, as mentioned above, you cannot add plain strings to a <tt>ValidationReport</tt> anymore.
+
+There is a utility method called <tt>newMsg()</tt> which will return a pre-filled <tt>ValidationMessage.Builder</tt> for you, with the domain (instance validation) and keyword. If you need to report errors, you will then call this <tt>newMsg()</tt> method and fill your information before adding the message to the report.
+
+Here is the implementation of the <tt>.validate()</tt> method for the <tt>properties</tt> keyword:
+
+```java
+    @Override
+    public void validate(final ValidationContext context,
+        final ValidationReport report, final JsonNode instance)
+    {
+        final Set<String> fields = JacksonUtils.fieldNames(instance);
+
+        if (fields.containsAll(required))
+            return;
+
+        final Set<String> missing = Sets.newTreeSet(required);
+        missing.removeAll(fields);
+
+        final ValidationMessage.Builder msg = newMsg()
+            .addInfo("required", required).addInfo("missing", missing)
+            .setMessage("required property(ies) not found");
+        report.addMessage(msg.build());
+    }
+```
