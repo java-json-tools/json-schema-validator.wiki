@@ -47,9 +47,15 @@ Now, you can of course add further information to the message, and are in fact s
 
 In the latter case, the appended information will be that object's <tt>.toString()</tt> result, or a JSON Array consisting of each of the underlying object's <tt>.toString()</tt> result. You can see where this is going: if you want to add your own object(s) into a validation report, it had better implement <tt>.toString()</tt> ;)
 
-## JSON representation of one message
+# User API
 
-An example tells more than a thousand words:
+## Legacy: getting hold of all messages as plain strings
+
+<tt>ValidationReport</tt>'s <tt>.getMessages()</tt> method is still there and still returns a <tt>List&lt;String&gt;</tt>. The difference there is that individual messages have now much more information (each message is the result of <tt>ValidationMessage</tt>'s <tt>.toString()</tt>).
+
+## New: getting hold of all messages as JSON
+
+There is a new method which you may prefer: <tt>.asJsonNode()</tt>. This will return a single JSON Object, where keys are JSON Pointers into the instance, and values are arrays of messages. Here is an example of an individual message reporting an instance validation failure for <tt>minimum</tt>:
 
 ```json
     {
@@ -60,34 +66,6 @@ An example tells more than a thousand words:
         "found": -1
     }
 ```
-
-The three required fields, <tt>domain</tt>, <tt>keyword</tt> and <tt>message</tt>, are all there. The message is further adorned with information specific to that keyword/validation domain.
-
-## Current JSON Schema for one validation message
-
-Well, this is JSON Schema after all, right? You should be able to validate that message. So, just in case:
-
-```json
-    {
-        "type": "object",
-        "properties": {
-            "domain": {
-                "enum": [ "$ref resolving", "syntax", "validation", "unknown" ],
-                "required": true
-            },
-            "keyword": {
-                "type": "string",
-                "required": true
-            },
-            "message": {
-                "type": "string",
-                "required": true
-            }
-        }
-    }
-```
-
-A word of caution: yes, apart from the three defined properties, you can add as many keys to the object as you want, with as complex a (valid) JSON value you want. But think of your users, they probably will not thank you if you put a 3+ level deep object as a value ;)
 
 # API
 
@@ -146,3 +124,30 @@ Here is the implementation of the <tt>.validate()</tt> method for the <tt>proper
         report.addMessage(msg.build());
     }
 ```
+
+# Current JSON Schema for one validation message
+
+Well, this is JSON Schema after all, right? You should be able to validate that message. So, just in case:
+
+```json
+    {
+        "type": "object",
+        "properties": {
+            "domain": {
+                "enum": [ "$ref resolving", "syntax", "validation", "unknown" ],
+                "required": true
+            },
+            "keyword": {
+                "type": "string",
+                "required": true
+            },
+            "message": {
+                "type": "string",
+                "required": true
+            }
+        }
+    }
+```
+
+A word of caution: yes, apart from the three defined properties, you can add as many keys to the object as you want, with as complex a (valid) JSON value you want. But think of your users, they probably will not thank you if you put a 3+ level deep object as a value ;)
+
