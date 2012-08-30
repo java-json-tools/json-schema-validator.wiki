@@ -2,22 +2,19 @@
 
 ## Purpose
 
-This page describes the current status of the validation message "API" as it currently stands in the implementation.
+It is sometimes necessary to do more with JSON Schema validation than just validating whether an instance is valid. One may want, for instance, to collect the list of error messages and present them to the user.
 
-This page exists for two reasons:
+Up until now, this API could not do that. This is being addressed by this development, which is scheduled for version 0.6. This development chooses JSON itself as the medium of choice for message retrieval.
 
-* the API is there, but there is no Javadoc for it;
-* I ask for ideas.
+This page describes the current status of the validation message API. Right now, this is the only reference document as Javadoc for this API is still missing.
 
 ## Overview
 
 There are three classes implied:
 
-* <tt>ValidationReport</tt>: as its name says;
+* <tt>ValidationReport</tt>: the result of one instance validation;
 * <tt>ValidationMessage</tt>, an individual message of a validation report;
 * <tt>ValidationDomain</tt>: what validation domain does this message apply to (see below).
-
-For the recall, a <tt>ValidationReport</tt> is what you get out of a single instance validation using a <tt>JsonSchema</tt> instance. Prior to this development, all messages you added into a validation report were plain strings (and not very informative as that). Now, however,you cannot do that anymore and _need_ to use <tt>ValidationMessage</tt> instances.
 
 # Using the <tt>ValidationMessage</tt> class
 
@@ -28,10 +25,10 @@ Like a few other classes in this API, you cannot instantiate one directly but ha
 A message has three fields which <b>must</b> be set:
 
 * <b>The validation domain</b>. Four validation domains are defined: ref resolving, syntax validation, instance validation and unknown. It is of course discouraged to use the latter -- and the first of them is only really useful for <tt>$ref</tt>, but it is a critical part which deserved its own domain.
-* <b>The associated keyword</b>. This is a justification for the above, basically: for instance, you have a schema with a <tt>dependencies</tt> keyword; if there is a syntax error for that keyword in your schema, the domain will be syntax validation; if an instance fails to validate against an existing <tt>dependencies</tt> keyword entry, the domain will be instance validation.
-* <b>The associated message</b>. Of course, you want to explicitly tell why this message was there in the first place, right?
+* <b>The associated keyword</b>. The associated schema keyword. In some rare situations, it will be set to <tt>N/A</tt>.
+* <b>The associated message</b>. This should inform the user of the nature of the validation failure.
 
-So, there. The validation domain is set by the builder constructor, you don't have a choice (the argument is a <tt>ValidationDomain</tt> enum value). You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
+The validation domain is set by the builder constructor (the argument is a <tt>ValidationDomain</tt> enum value). You set the associated keyword using <tt>.setKeyword()</tt> and the message using <tt>.setMessage()</tt>. <b>Any missing required field will yield a <tt>NullPointerException</tt> when you try to <tt>.build()</tt> the message!</b>
 
 ## Adding further information
 
