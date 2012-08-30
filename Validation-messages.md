@@ -67,7 +67,11 @@ There is a new method which you may prefer: <tt>.asJsonNode()</tt>. This will re
     }
 ```
 
-# API
+## More?
+
+Here is one point for which I'd appreciate feedback ;)
+
+# Developer API
 
 ## Reporting errors in sytax checkers
 
@@ -148,6 +152,3 @@ Well, this is JSON Schema after all, right? You should be able to validate that 
         }
     }
 ```
-
-A word of caution: yes, apart from the three defined properties, you can add as many keys to the object as you want, with as complex a (valid) JSON value you want. But think of your users, they probably will not thank you if you put a 3+ level deep object as a value ;)
-
