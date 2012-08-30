@@ -17,15 +17,11 @@ There are three classes implied:
 * <tt>ValidationMessage</tt>, an individual message of a validation report;
 * <tt>ValidationDomain</tt>: what validation domain does this message apply to (see below).
 
-For the recall, a <tt>ValidationReport</tt> is what you get out of a single instance validation using a <tt>JsonSchema</tt> instance. Prior to this development, all messages you put into a validation report were plain strings (and not very informative as that). But now, all this has changed.
+For the recall, a <tt>ValidationReport</tt> is what you get out of a single instance validation using a <tt>JsonSchema</tt> instance. Prior to this development, all messages you added into a validation report were plain strings (and not very informative as that). Now, however,you cannot do that anymore and _need_ to use <tt>ValidationMessage</tt> instances.
 
-<b>NOTE</b> to existing users: the <tt>.getMessages()</tt> method still exists, and still returns a list of strings; but they are _much_ more verbose than before.
+# Using the <tt>ValidationMessage</tt> class
 
-<b>NOTE</b> to existing keyword implementors: read below, you <b>cannot</b> just stuff a plain string into a report anymore.
-
-# Anatomy of a validation message
-
-As mentioned above, the class used for this is <tt>ValidationMessage</tt>. You cannot instantiate one directly but have to use its builtin builder class (yeah, I am probably overusing this pattern).
+Like a few other classes in this API, you cannot instantiate one directly but have to use its builtin <tt>Builder</tt> class (yeah, I am probably overusing this pattern). All methods mentioned below are <tt>Builder</tt> methods. Use <tt>.build()</tt> to actually build the message (see examples in the next section).
 
 ## Mandatory fields
 
@@ -39,13 +35,15 @@ So, there. The validation domain is set by the builder constructor, you don't ha
 
 ## Adding further information
 
-Now, you can of course add further information to the message, and are in fact strongly advised to do so. For this, the method to use (on the builder, always) is <tt>.addInfo()</tt>. Its first argument is always a String. The second argument can be, in order of preference:
+If you wish to add further information to a validation message, you will use <tt>.addInfo()</tt>. Its first argument is always a String. The second argument can be, in order of preference:
 
 * a <tt>JsonNode</tt>,
 * an <tt>int</tt>,
 * any other object, or a collection of any object.
 
-In the latter case, the appended information will be that object's <tt>.toString()</tt> result, or a JSON Array consisting of each of the underlying object's <tt>.toString()</tt> result. You can see where this is going: if you want to add your own object(s) into a validation report, it had better implement <tt>.toString()</tt> ;)
+In the latter case, the appended information will be that object's <tt>.toString()</tt> result (one element), or a JSON Array consisting of each of the underlying objects' <tt>.toString()</tt> result (a collection).
+
+You can see where this is going: if you want to add your own object(s) into a validation report, it had better implement <tt>.toString()</tt> ;)
 
 # User API
 
@@ -80,7 +78,7 @@ The prototype of the <tt>.checkSyntax()</tt> method has changed:
 * before: <tt>void checkSyntax(final List&lt;String&gt; messages, final JsonNode schema);</tt>;
 * now: <tt>void checkSyntax(final ValidationMessage.Builder msg, final List&lt;ValidationMessage&gt; messages, final JsonNode schema);</tt>
 
-The provided <tt>ValidationMessage.Builder</tt> will have its validation domain (syntax) and keyword already filled for you. All you need to do is set the message, and add further information if need be.
+The provided <tt>ValidationMessage.Builder</tt> will have its validation domain (syntax) and keyword already filled for you. All you need to do is set the message, add further information if need be, and add the builder's <tt>.build()</tt> result into the report.
 
 In fact, more often than not you'll inherit from <tt>SimpleSyntaxChecker</tt> and will have to implement <tt>checkValue()</tt> instead which has exactly the same prototype (by the time you reach this method, you are guaranteed that the type of the keyword value is correct -- see the javadoc for more details). Here is the current implementation of <tt>checkValue()</tt> for the <tt>divisibleBy</tt> syntax checker:
 
@@ -119,15 +117,18 @@ Here is the implementation of the <tt>.validate()</tt> method for the <tt>proper
         if (fields.containsAll(required))
             return;
 
+        final Set<String> requiredSorted = Sets.newTreeSet(required);
         final Set<String> missing = Sets.newTreeSet(required);
         missing.removeAll(fields);
 
         final ValidationMessage.Builder msg = newMsg()
-            .addInfo("required", required).addInfo("missing", missing)
+            .addInfo("required", requiredSorted).addInfo("missing", missing)
             .setMessage("required property(ies) not found");
         report.addMessage(msg.build());
     }
 ```
+
+(you will have noted the use of <tt>Sets.newTreeSet()</tt> above: this is simply to make properties appear in alphabetical order, which is more readable in a report)
 
 # Current JSON Schema for one validation message
 
