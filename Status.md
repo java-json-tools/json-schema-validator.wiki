@@ -38,7 +38,7 @@ Even though Jackson has the ability to parse many a malformed JSON document, thi
 
 ### URI dereferencing
 
-The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt>. The API makes it easy to extend this, though.
+The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (these are all the schemes natively sypported by Java's <tt>URL</tt> class, save for <tt>https</tt>). The API makes it easy to extend this, though. Rhere is also a custom scheme named <tt>resource</tt>, to access a Java resource.
 
 There are other important points to consider:
 
@@ -131,9 +131,11 @@ The draft is quite clear that regexes should conform to ECMA 262. <b>This rules 
 
 Also, even though the draft only implies it, please note that **a regex can match anywhere in the input**. Remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
-### Hostname and email validation
+### Hostname and email validation: not RFC conformant by default
 
-These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). While, stricto sensu, hostnames and emails MAY have no domain part at all, this implementation chooses to require that they have one. This is in contradiction with the relevant RFCs, but is more in line with user expectations.
+These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The respective associated RFCs do <b>NOT</b> require that hostnames and emails have a domain part at all, however this implementation chooses to require that they have one by default.
+
+You can choose to get back to strict RFC conformance by using the appropriate validation feature (aptly named <tt>STRICT_RFC_CONFORMANCE</tt>). See the Javadoc for more details.
 
 ### <tt>utc-millisec</tt> validation
 
