@@ -1,3 +1,13 @@
+# Current version
+
+## 0.6.0
+
+* New messaging API: see [here](https://github.com/fge/json-schema-validator/wiki/Validation-messages) for details.
+* Support for the <tt>resource</tt> scheme has been added (a Java resource, for instance: <tt>resource:/my/schema.json</tt>.
+* New validation feature for strict RFC conformance: this allows the <tt>host-name</tt> and <tt>email</tt> format specifiers to validate strictly against RFCs, which do not mandate a domain part.
+
+# 0.5.x
+
 ## Version 0.5.5
 
 * Relative <tt>$ref</tt> resolving sometimes picked the wrong context: it was due to the schema context being pushed where it shouldn't have been. Cure by only pushing/popping it in the one place where it needs to be.
@@ -86,17 +96,3 @@ This is the first iteration of a complete rewrite.
 * <tt>$ref</tt> support is now complete, including <tt>id</tt> lookup.
 * JSON Pointer now obeys the newer draft.
 * Known bug: <tt>id</tt> lookup can wrongly return wannabe schemas in <tt>enum</tt>, for instance -- such object instances should not be considered. In the same vein, a schema with two identical <tt>id</tt> fields is... Well... Awkward to begin with, but the current implementation will grab the first one it finds, and you cannot reliably tell which.
-
-## Version 0.4.1
-
-* Fix subschema validation issue: addressing a subschema would behave as a ref lookup, and as such you could not validate twice since the second validation would wrongly detect a ref loop error (issue #4).
-* Fix a discrepancy in <tt>JsonPointer</tt> between <tt>.equals()</tt> and <tt>.hashCode()</tt>: while elements used in both functions were related to each other in any case, they were not the same. This has the added, though invisible, benefit, of a faster <tt>.hashCode()</tt>.
-
-## Version 0.4
-
-* More performance tweaks, but that's not the most important...
-* Instance-only validation mode: you can now skip schema syntax check and make the validation process assume all your schemas are valid. Use it at your own risk!
-* Experimental draft v4 support: support for the new definition of the <tt>required</tt> keyword, and also <tt>minProperties</tt> and <tt>maxProperties</tt>.
-* Account for <tt>$schema</tt>: if this property is found in a schema, then the implementation automatically switches schemas -- the URI for draft v4 is assumed to be <tt>http://json-schema.org/draft-04/schema#</tt>.
-* Ability to change the default schema version: it is draft v3 by default, but it is possible to change it to draft v4 instead.
-* Ability to register keywords to override a specific schema version.
