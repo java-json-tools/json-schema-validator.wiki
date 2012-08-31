@@ -6,11 +6,11 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 0.5.4 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
+<b>Version 0.6.0 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
 
 0.5.x will now only see maintenance releases.
 
-Features planned for 0.6, and the future, [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
+Features planned for the future, [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
 
 ## Why?
 
