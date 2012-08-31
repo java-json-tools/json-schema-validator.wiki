@@ -1,3 +1,7 @@
+## Version 0.5.5
+
+* Relative <tt>$ref</tt> resolving sometimes picked the wrong context: it was due to the schema context being pushed where it shouldn't have been. Cure by only pushing/popping it in the one place where it needs to be.
+
 ## Version 0.5.4
 
 * Syntax validation stress testing for 0.6.x showed that <tt>RhinoHelper</tt> was not thread safe... Fix that.
