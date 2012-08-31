@@ -30,9 +30,9 @@ All features have been implemented, and the user API is stable.
 
 Android is a platform with many potential uses for such a library. Check compatibility, and see the cost to make the library fully compatible.
 
-### SMILE/BSON support
+### Accepting input from other JSON libraries
 
-To be considered... SMILE is a "binary JSON" format, BSON is MongoDB's own JSON representation.
+Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but there are plenty others. Design an interface of some sort so that people can transform their existing JSON data to <tt>JsonNode</tt>.
 
 ### Untangle the <tt>type</tt>/<tt>disallow</tt>/<tt>extends</tt>/<tt>dependencies</tt> mess
 
