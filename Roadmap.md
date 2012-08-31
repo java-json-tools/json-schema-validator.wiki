@@ -20,10 +20,6 @@ Current versions choose to adopt the users' point of view: emails and hostnames 
 
 <b>DONE</b>
 
-## In 0.5.x: bug fixes only
-
-All features have been implemented, and the user API is stable.
-
 ## And for the future...
 
 ### Android support
@@ -33,6 +29,14 @@ Android is a platform with many potential uses for such a library. Check compati
 ### Accepting input from other JSON libraries
 
 Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but there are plenty others. Design an interface of some sort so that people can transform their existing JSON data to <tt>JsonNode</tt>.
+
+Probably required for the first item...
+
+### Make some errors fatal
+
+Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but the semantics of <tt>disallow</tt>, and the current implementation for that matter, may let this pass silently.
+
+Try and make that a (controllable?) fatal error.
 
 ### Untangle the <tt>type</tt>/<tt>disallow</tt>/<tt>extends</tt>/<tt>dependencies</tt> mess
 
