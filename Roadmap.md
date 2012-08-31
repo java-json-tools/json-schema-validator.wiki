@@ -4,22 +4,6 @@
 
 This would allow to separate the package cleanly. Formats defined by the draft but which nobody would use anyway could be ousted to a separate project entirely.
 
-## In 0.6
-
-### Better error messages
-
-Right now, they are poor, to say the least.
-
-Make a structured (JSON based?) validation message class containing all the necessary information.
-
-<b>DONE</b>
-
-### Strict RFC compliance mode for <tt>host-name</tt> and <tt>email</tt> format specifiers
-
-Current versions choose to adopt the users' point of view: emails and hostnames should have a domain part. However, there is no requirement at all in the relevant RFCs that either have one. Introduce the ability to restore RFC compliance.
-
-<b>DONE</b>
-
 ## And for the future...
 
 ### Android support
