@@ -38,7 +38,7 @@ Even though Jackson has the ability to parse many a malformed JSON document, thi
 
 ### URI dereferencing
 
-The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (these are all the schemes natively sypported by Java's <tt>URL</tt> class, save for <tt>https</tt>). The API makes it easy to extend this, though. Rhere is also a custom scheme named <tt>resource</tt>, to access a Java resource.
+The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (these are all the schemes natively sypported by Java's <tt>URL</tt> class, save for <tt>https</tt>). The API makes it easy to extend this, though. There is also a custom scheme named <tt>resource</tt>, to access a Java resource.
 
 There are other important points to consider:
 
