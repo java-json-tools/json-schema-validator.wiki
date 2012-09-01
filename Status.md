@@ -1,6 +1,6 @@
 ## Note
 
-This page mentions the status of the latest version -- ie, 0.5.2.
+This page mentions the status of the latest version -- ie, master.
 
 ## What is supported
 
@@ -11,7 +11,7 @@ All section 5 of the draft is supported, apart from the limitations mentioned be
 * "multiple extends" (ie, an array of schemas),
 * tuple/non-tuple validation for arrays,
 * <tt>$ref</tt> <b>with loop detection</b>,
-* formats (but limited, see below),
+* formats (however, see below),
 * enums,
 * etc etc.
 
@@ -30,33 +30,45 @@ One _actual_ validation keyword which is not supported yet is <tt>$schema</tt>. 
 
 ### Strict JSON input required
 
-Even though Jackson has the ability to parse many a malformed JSON document, this project asks Jackson to obey the specification to the letter (which is the default behavior anyway):
+Even though Jackson has the ability to parse many malformed JSON documents, this project asks Jackson to obey the specification to the letter (which is the default behavior anyway):
 
 * no comments are allowed;
 * strings must be surrounded by double quotes, not single quotes;
 * there is no type inference: <tt>"true"</tt> is a JSON String, not JSON boolean <tt>true</tt>; <tt>"42"</tt> is a string, but <tt>42</tt> is an integer; <tt>"null"</tt> is... You get the picture.
 
+There is one element differing from the default Jackson behavior: it is asked to use <tt>BigDecimal</tt> to store decimal numbers instead of <tt>double</tt>. This is on purpose, see below.
+
 ### URI dereferencing
 
-The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (these are all the schemes natively sypported by Java's <tt>URL</tt> class, save for <tt>https</tt>). The API makes it easy to extend this, though. There is also a custom scheme named <tt>resource</tt>, to access a Java resource.
+The only natively supported schemes are <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (these are all the schemes natively sypported by Java's <tt>URL</tt> class, save for <tt>https</tt>). The API makes it easy to extend this, though. There is also a custom scheme named <tt>resource</tt> as well, to access a Java resource.
 
 There are other important points to consider:
 
-* If you register a schema which has an <tt>id</tt> field, then this id will be considered as this schema's URI if and only if it is absolute, <b>and</b> it has no fragment or an empty fragment. Any other id will be discarded and the schema will be considered to be "homeless" (that is, its id is <tt>#</tt>).
+* If you register a schema which has an <tt>id</tt> field, then this id will be considered as this schema's URI <b>if and only if it is absolute, and has no fragment or an empty fragment</b>. Any <tt>id</tt> field found which does not obey these requirements will be <b>discarded</b> and the schema will be considered to be "rootless" (that is, its id is <tt>#</tt>).
 * Any attempt to dereference a relative URI, if it cannot be resolved to an absolute URI, will fail. You can, however, add a root namespace (for instance, you have a set of schemas on the filesystem which reference one another).
-* If, during the process of <tt>$ref</tt> resolution, a schema is successfully downloaded via a URI, this schema's <tt>id</tt> field, if any, will be _discarded_.
+* If, during the process of <tt>$ref</tt> resolution, a schema is successfully downloaded via a URI, this schema's <tt>id</tt> field, if any, will be <b>discarded</b>.
 * Fetching of external resources can of course fail, but (with resources available over the network in particular) <b>it can also hang</b>. The implementation can do nothing against that. Be sure to only support the schemes you know will actually work -- or register all your schemas in advance.
-* URI resources are cached at runtime and <b>never</b> discarded until your application shuts down. This may, or may not, be a problem to you. But this means that, for instance, you will not be able to rely on external, dynamically generated validators.
+* URI schema resources are cached at runtime and <b>never</b> discarded until your application shuts down. This may, or may not, be a problem to you. But this means that, for instance, you will not be able to rely on external, dynamically generated validators.
 
-### <tt>color</tt> and <tt>style</tt> format specifications
+### <tt>format</tt>
 
-These format specifications aim to validate respectively a CSS 2.1 color and style. It has been supported in the past (0.4.x) to a certain extent, but support for these has been dropped. Nobody uses them.
+This package only contains a limited set of format specifiers. Those are:
+
+* <tt>date-time</tt>;
+* <tt>email</tt>;
+* <tt>host-name</tt>;
+* <tt>ip-address</tt>;
+* <tt>ipv6</tt>;
+* <tt>regex</tt>;
+* and, finally, and probably the most important: <tt>uri</tt>.
+
+All other format specifiers (except for <tt>color</tt> and <tt>style</tt>), plus a few other ones which are not in the specification, are in a separate project:
+
+https://github.com/json-schema/json-schema-formats
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 
 In a schema, these enforce resp. the minimum/maximum length of a string instance, and the minimum/maximum number of items of an array instance. This project is Java, as such the implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
-
-Numeric instances (integers and numbers) are another story, see below.
 
 ## What the draft doesn't say explicitly, but which is implicit, and is implemented
 
@@ -94,7 +106,7 @@ Now, if the instance to validate contains a property named <tt>p1</tt>:
 
 That makes three schemas which a property <tt>p1</tt> must validate against.
 
-### <tt>divisibleBy</tt>, <tt>exclusiveM{in,ax}imum</tt> and <tt>m{in,ax}imum</tt>
+### <tt>divisibleBy</tt>, <tt>exclusiveM{in,ax}imum</tt> <tt>m{in,ax}imum</tt>
 
 Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt> is present, then <tt>minimum</tt> MUST also be present. Neither does it say that the number in <tt>divisibleBy</tt> must not be 0. However, if you have a look at [the schema](http://json-schema.org/draft-03/schema) , you see this:
 
@@ -121,9 +133,9 @@ Which means what it means. Those are therefore enforced at the syntax checking l
 
 This applies to integer and number JSON nodes, and therefore to the <tt>minimum</tt>, <tt>maximum</tt> and <tt>divisibleBy</tt> keywords. And especially to the latter.
 
-What happens here is that the JSON spec itself doesn't specify a range limit for numeric instances, and neither does the JSON Schema draft. These three keywords therefore theoretically apply to arbitrarily large numbers and/or numbers with an arbitrarily large precision. Although Javascript limits itself to 64-bit IEEE 754 floating point numbers, and although JSON has Javascript in its acronym (recall: JSON means <i>JavaScript Object Notation</i>), it doesn't mean JSON is used only with JavaScript. Consider [MongoDB](http://www.mongodb.org/), for example.
+The first thing to know is that the JSON spec itself <b>does not specify a limit on the precision or scale of numeric instances, and neither does the JSON Schema draft</b> (regardless of the fact that JavaScript limits itself to IEEE 745 floating point numbers -- JSON is not JavaScript).
 
-Therefore, the implementation chooses to use Java's <tt>BigDecimal</tt> for numeric instance validation, and falls back to <tt>long</tt> if <i>and only if</i> both the schema keyword value and the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
+For this reason, the implementation chooses to use Java's <tt>BigDecimal</tt> for numeric instance validation, and falls back to <tt>long</tt> if <i>and only if</i> both the schema keyword value and the instance value fit into this type. For decimal validation however, rounding has to be taken into account... And rounding means rounding errors, which means inaccuracies, which means wreaking havoc to the <tt>divisibleBy</tt> check in particular. I don't like inaccuracy, so, for decimal numbers, BigDecimal it is and it will likely remain so for the foreseeable future.
 
 ### Regex support: ECMA 262, and the real definition of "matching"
 
@@ -136,12 +148,3 @@ Also, even though the draft only implies it, please note that **a regex can matc
 These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The respective associated RFCs do <b>NOT</b> require that hostnames and emails have a domain part at all, however this implementation chooses to require that they have one by default.
 
 You can choose to get back to strict RFC conformance by using the appropriate validation feature (aptly named <tt>STRICT_RFC_CONFORMANCE</tt>). See the Javadoc for more details.
-
-### <tt>utc-millisec</tt> validation
-
-This format specification is said to be the number of milliseconds since epoch (that is, Jan 1st 1970 at 00:00 GMT). This is, in essence, a signed 32-bit integer times 1000. The implementation makes the choice to consider a numeric instance bound to this format specification invalid if:
-
-* it is negative, or
-* its result divided by 1000 is greater than 2^31 - 1.
-
-This may, or may not be, a problem for you, YMMV. But if you actually plan to _use_ such a formatted value in one of your programs, I think it is useful to enforce these.
