@@ -2,7 +2,7 @@
 
 ## 0.6.0
 
-* New messaging API: see [here](https://github.com/fge/json-schema-validator/wiki/Validation-messages) for details.
+* New messaging API: see [here](https://github.com/json-schema/json-schema-validator/wiki/Validation-messages) for details.
 * Support for the <tt>resource</tt> scheme has been added (a Java resource, for instance: <tt>resource:/my/schema.json</tt>.
 * New validation feature for strict RFC conformance: this allows the <tt>host-name</tt> and <tt>email</tt> format specifiers to validate strictly against RFCs, which do not mandate a domain part.
 

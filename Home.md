@@ -2,15 +2,15 @@
 
 This is a pure Java implementation of the validation aspect of the JSON Schema Internet draft (version 3 at the moment). It uses [Jackson](http://jackson.codehaus.org) at its core. Simply because there is no better Java JSON API out there. Really. If you don't use Jackson, you don't use JSON in Java correctly. I'm not joking.
 
-Note that the draft as it currently stands leaves room for interpretation. I try to stick to it to the best of my capacity, but in some cases I chose to derive from it a little. See [here](https://github.com/fge/json-schema-validator/wiki/Status) for a discussion.
+Note that the draft as it currently stands leaves room for interpretation. I try to stick to it to the best of my capacity, but in some cases I chose to derive from it a little. See [here](https://github.com/json-schema/json-schema-validator/wiki/Status) for a discussion.
 
 ## Versions
 
-<b>Version 0.6.0 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
+<b>Version 0.6.0 is out</b>, see [here](https://github.com/json-schema/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
 
 0.5.x will now only see maintenance releases.
 
-Features planned for the future, [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
+Features planned for the future, [here](https://github.com/json-schema/json-schema-validator/wiki/Roadmap).
 
 ## Why?
 
