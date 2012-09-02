@@ -64,7 +64,7 @@ This package only contains a limited set of format specifiers. Those are:
 
 All other format specifiers (except for <tt>color</tt> and <tt>style</tt>), plus a few other ones which are not in the specification, are in a separate project:
 
-https://github.com/json-schema/json-schema-formats
+https://github.com/fge/json-schema-formats
 
 ### Limits on <tt>m{in,ax}Length</tt> and <tt>m{in,ax}Items</tt>
 

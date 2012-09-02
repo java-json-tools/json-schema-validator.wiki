@@ -5,7 +5,7 @@
 * Performance improvements.
 * Javadoc updates.
 * Ability to register format specifiers.
-* Some format specifiers split into a separate package: [json-schema-formats](https://github.com/json-schema/json-schema-formats).
+* Some format specifiers split into a separate package: [json-schema-formats](https://github.com/fge/json-schema-formats).
 
 # Old version, still supported
 
@@ -15,6 +15,6 @@
 
 ## 0.6.0
 
-* New messaging API: see [here](https://github.com/json-schema/json-schema-validator/wiki/Validation-messages) for details.
+* New messaging API: see [here](https://github.com/fge/json-schema-validator/wiki/Validation-messages) for details.
 * Support for the <tt>resource</tt> scheme has been added (a Java resource, for instance: <tt>resource:/my/schema.json</tt>.
 * New validation feature for strict RFC conformance: this allows the <tt>host-name</tt> and <tt>email</tt> format specifiers to validate strictly against RFCs, which do not mandate a domain part.
