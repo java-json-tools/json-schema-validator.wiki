@@ -1,5 +1,9 @@
 # Current version
 
+## 0.6.1
+
+* Fix relative URI resolutions when within a <tt>jar</tt> URI. Jar URIs are sick to begin with.
+
 ## 0.6.0
 
 * New messaging API: see [here](https://github.com/json-schema/json-schema-validator/wiki/Validation-messages) for details.
@@ -7,6 +11,10 @@
 * New validation feature for strict RFC conformance: this allows the <tt>host-name</tt> and <tt>email</tt> format specifiers to validate strictly against RFCs, which do not mandate a domain part.
 
 # 0.5.x
+
+## 0.5.6
+
+* Fix relative URI resolutions when within a <tt>jar</tt> URI. Jar URIs are sick to begin with.
 
 ## Version 0.5.5
 
