@@ -6,16 +6,16 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 0.6.1 is out</b>, see [here](https://github.com/json-schema/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
+<b>Version 1.0 is out</b>, see [here](https://github.com/json-schema/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
 
-0.5.x will now only see maintenance releases. Latest release is <b>0.5.6</b>.
+0.6.x will now only see maintenance releases. Latest release is <b>0.6.1</b>.
 
-Features planned for the future, [here](https://github.com/json-schema/json-schema-validator/wiki/Roadmap).
+<b>Older versions are not supported anymore</b>.
+
+Features planned for 1.1.x: [here](https://github.com/json-schema/json-schema-validator/wiki/Roadmap).
 
 ## Why?
 
 Firstly, because I needed it for another project of mine which used JSON heavily, and the existing implementations at the time didn't fit the bill: either they were performing poorly, or they didn't obey the spec in some critical ways which were essential to me (mostly numeric instance validation -- I needed them to be accurate).
 
 When I got my implementation to a functional state, I couldn't help but notice that my own implementation was not only performing better than any other implementation out there, but was also implementing the spec in a more complete manner. As of today, this is still the case.
-
-As an added bonus, this is the only JSON Schema implementation to be fully thread safe.
