@@ -6,9 +6,9 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 0.6.0 is out</b>, see [here](https://github.com/json-schema/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
+<b>Version 0.6.1 is out</b>, see [here](https://github.com/json-schema/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
 
-0.5.x will now only see maintenance releases.
+0.5.x will now only see maintenance releases. Latest release is <b>0.5.6</b>.
 
 Features planned for the future, [here](https://github.com/json-schema/json-schema-validator/wiki/Roadmap).
 
