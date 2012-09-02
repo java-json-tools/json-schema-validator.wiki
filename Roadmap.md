@@ -1,18 +1,18 @@
 ## In 1.1
 
-### Make ref resolution failure fatal
+### Make ref resolution failure fatal (done)
 
 Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but <tt>disallow</tt>, as the implementation currently processes it, lets this pass silently.
-
-## Candidate features
-
-Not necessarily in order!
 
 ### Nicer user API
 
 Right now, the user API is rather messy, with plenty of methods named <tt>*Schema()</tt>, not all of which actually return a <tt>JsonSchema</tt> instance.
 
 Find better names.
+
+## Candidate features
+
+Not necessarily in order!
 
 ### Android support
 
