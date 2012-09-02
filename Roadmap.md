@@ -1,6 +1,8 @@
 ## In 1.1
 
-Not decided yet...
+### Make ref resolution failure fatal
+
+Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but <tt>disallow</tt>, as the implementation currently processes it, lets this pass silently.
 
 ## Candidate features
 
@@ -21,12 +23,6 @@ Android is a platform with many potential uses for such a library. Check compati
 Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but there are plenty others. Design an interface of some sort so that people can transform their existing JSON data to <tt>JsonNode</tt>.
 
 Probably required for Android support...
-
-### Make some errors fatal
-
-Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but the semantics of <tt>disallow</tt>, and the current implementation for that matter, may let this pass silently.
-
-Try and make that a (controllable?) fatal error.
 
 ### Untangle the <tt>type</tt>/<tt>disallow</tt>/<tt>extends</tt>/<tt>dependencies</tt> mess
 
