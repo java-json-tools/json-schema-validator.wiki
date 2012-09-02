@@ -129,6 +129,10 @@ Which means what it means. Those are therefore enforced at the syntax checking l
 
 ## Discussions about some fine points of the draft
 
+### Ref resolution failure is a fatal error -- even in <tt>disallow</tt>
+
+This is an implementation choice. The draft does not say anything about what should happen in the event of a JSON Reference resolution failure: in this implementation, any reference resolution failure is considered a fatal error, and validation stops immediately (and fails).
+
 ### Numeric instance validation
 
 This applies to integer and number JSON nodes, and therefore to the <tt>minimum</tt>, <tt>maximum</tt> and <tt>divisibleBy</tt> keywords. And especially to the latter.
