@@ -14,6 +14,14 @@ Find better names, make it easier to get hold of a schema.
 
 Not necessarily in order!
 
+### Include <tt>name</tt> and <tt>description</tt> in error messages
+
+(see also "Improving performance of <tt>SchemaNode</tt>")
+
+When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>name</tt> and <tt>description</tt>, but right now these are completely ignored.
+
+Try and insert them?
+
 ### Android support
 
 Android is a platform with many potential uses for such a library. Check compatibility, and see the cost to make the library fully compatible.
