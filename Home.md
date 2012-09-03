@@ -6,7 +6,7 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 1.0 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
+<b>Version 1.0.1 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
 
 0.6.x will now only see maintenance releases. Latest release is <b>0.6.1</b>.
 
