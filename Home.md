@@ -6,16 +6,10 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-<b>Version 1.0.1 is out</b>, see [here](https://github.com/fge/json-schema-validator/wiki/ChangeLog) for the ChangeLog.
-
-0.6.x will now only see maintenance releases. Latest release is <b>0.6.1</b>.
+* development version: <b>1.1.0</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.devel), [Javadoc](https://fge.github.com/json-schema-validator/devel));
+* stable version: <b>1.0.1</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.stable), [Javadoc](https://fge.github.com/json-schema-validator/stable));
+* old version: <b>0.6.1</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.old).
 
 <b>Older versions are not supported anymore</b>.
 
-Features planned for 1.1.x: [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
-
-## Why?
-
-Firstly, because I needed it for another project of mine which used JSON heavily, and the existing implementations at the time didn't fit the bill: either they were performing poorly, or they didn't obey the spec in some critical ways which were essential to me (mostly numeric instance validation -- I needed them to be accurate).
-
-When I got my implementation to a functional state, I couldn't help but notice that my own implementation was not only performing better than any other implementation out there, but was also implementing the spec in a more complete manner. As of today, this is still the case.
+Features planned for the next stable version, and their status: [here](https://github.com/fge/json-schema-validator/wiki/Roadmap).
