@@ -4,11 +4,11 @@
 
 Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but <tt>disallow</tt>, as the implementation currently processes it, lets this pass silently.
 
-### Nicer user API
+### Nicer user API (in progress)
 
 Right now, the user API is rather messy, with plenty of methods named <tt>*Schema()</tt>, not all of which actually return a <tt>JsonSchema</tt> instance.
 
-Find better names.
+Find better names, make it easier to get hold of a schema.
 
 ## Candidate features
 
