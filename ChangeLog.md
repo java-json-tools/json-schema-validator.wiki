@@ -1,4 +1,8 @@
-# Current version
+# Current stable version
+
+## 1.0.1
+
+* Potential security issue: <tt>JacksonUtils.emptySchema</tt> returned a mutable, single instance of an empty <tt>ObjectNode</tt>. But that instance was mutable... Create a custom immutable one instead.
 
 ## 1.0
 
