@@ -1,3 +1,7 @@
+## 1.0.2
+
+* Fix incorrect array element schema calculation: a missing <tt>items</tt> keyword is equivalent to an empty schema which must be picked up for each index, but the implementation picked up the value of <tt>additionalItems</tt> instead. It now correctly returns an empty schema, as required.
+
 ## 1.0.1
 
 * Potential security issue: <tt>JacksonUtils.emptySchema()</tt> returned a mutable, single instance of an empty <tt>ObjectNode</tt>. But that instance was mutable... Create a custom immutable one instead.
