@@ -43,3 +43,11 @@ This potentially requires a complete change of the internals. Also, there is the
 Try and find a way to uniquely identify a node spawned from a schema using two strings: the locator of the container schema, and the path of that node into said schema. The difficulty comes from the fact that schema nodes spawned by object and array validation may not actually be proper paths into the schema.
 
 When that info is available, it could be added into the validation message information as well.
+
+### Make URIs from various Java objects
+
+The main problem: exceptions vary. For instance, <tt>File</tt>'s <tt>.getCanonicalFile().toURI()</tt> throws an <tt>IOException</tt>, but <tt>URL</tt>'s <tt>.toURI()</tt> throws a <tt>URISyntaxException</tt>. All exceptions would need to be wrapped, and it should also be ensured that no unchecked exceptions are thrown.
+
+Also, define "sources". Files and URLs are two obvious candidates. Strings? InputStreams?
+
+Last but not least: how can this integrate nicely and transparently?
