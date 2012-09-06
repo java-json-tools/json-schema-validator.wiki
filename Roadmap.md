@@ -49,3 +49,7 @@ The main problem: exceptions vary. For instance, <tt>File</tt>'s <tt>.getCanonic
 Also, define "sources". Files and URLs are two obvious candidates. Strings? InputStreams?
 
 Last but not least: how can this integrate nicely and transparently?
+
+### Add a <tt>main</tt>?
+
+Could be nice... That would mean creating a manifest (obviously) and also find a way to create a "complete" jar, ie a jar including all dependencies. TODO: check whether licenses get in the way.
