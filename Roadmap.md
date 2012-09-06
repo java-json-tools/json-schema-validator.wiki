@@ -12,7 +12,7 @@ Find better names, make it easier to get hold of a schema.
 
 ### Improving performance of <tt>SchemaNode</tt>
 
-Try and find a way to uniquely identify a node spawned from a schema using two strings: the locator of the container schema, and the path of that node into said schema. The difficulty comes from the fact that schema nodes spawned by object and array validation may not actually be proper paths into the schema.
+Try and find a way to uniquely identify a node spawned from a schema using two strings: the locator of the container schema, and the path of that node into said schema. The difficulty comes from the fact that schema nodes spawned by object and array validation may not actually be proper paths into the schema. And there is of course the difficulty that any JSON String is a valid member name, _and_ that the JSON Pointer spec is not official yet (which means that the definition of an illegal reference token will vary).
 
 When that info is available, it could be added into the validation message information as well.
 
