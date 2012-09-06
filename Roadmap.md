@@ -44,7 +44,7 @@ Try and find a way to uniquely identify a node spawned from a schema using two s
 
 When that info is available, it could be added into the validation message information as well.
 
-### Make URIs from various Java objects
+### Make URIs from various sources
 
 The main problem: exceptions vary. For instance, <tt>File</tt>'s <tt>.getCanonicalFile().toURI()</tt> throws an <tt>IOException</tt>, but <tt>URL</tt>'s <tt>.toURI()</tt> throws a <tt>URISyntaxException</tt>. All exceptions would need to be wrapped, and it should also be ensured that no unchecked exceptions are thrown.
 
