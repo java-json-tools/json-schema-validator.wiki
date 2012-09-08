@@ -1,3 +1,7 @@
+## 1.0.3
+
+* Fix incorrect path reporting in object children validation: an object with members, say, <tt>a</tt> and <tt>b</tt> would generate report messages with JSON Pointer <tt>/a</tt>, <tt>/a/b</tt> etc.
+
 ## 1.0.2
 
 * Fix incorrect array element schema calculation: a missing <tt>items</tt> keyword is equivalent to an empty schema which must be picked up for each index, but the implementation picked up the value of <tt>additionalItems</tt> instead. It now correctly returns an empty schema, as required.
