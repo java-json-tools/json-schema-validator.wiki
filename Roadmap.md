@@ -10,12 +10,6 @@ Right now, the user API is rather messy, with plenty of methods named <tt>*Schem
 
 Find better names, make it easier to get hold of a schema.
 
-### "Validation only" mode
-
-Stop at first validation failure, even non fatal; no messages are collected.
-
-Useful if you are only interested in whether your JSON is valid and don't care about what errors crept in.
-
 ## Candidate features
 
 Not necessarily in order!
@@ -53,3 +47,12 @@ Last but not least: how can this integrate nicely and transparently?
 ### Add a <tt>main</tt>?
 
 Could be nice... That would mean creating a manifest (obviously) and also find a way to create a "complete" jar, ie a jar including all dependencies. TODO: check whether licenses get in the way.
+
+
+### "Validation only" mode
+
+Stop at first validation failure, even non fatal; no messages are collected.
+
+Useful if you are only interested in whether your JSON is valid and don't care about what errors crept in.
+
+The problem: <tt>disallow</tt>.
