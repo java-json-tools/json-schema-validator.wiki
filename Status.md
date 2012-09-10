@@ -111,18 +111,19 @@ That makes three schemas which a property <tt>p1</tt> must validate against.
 Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt> is present, then <tt>minimum</tt> MUST also be present. Neither does it say that the number in <tt>divisibleBy</tt> must not be 0. However, if you have a look at [the schema](http://json-schema.org/draft-03/schema) , you see this:
 
 ```json
-// divisibleBy definition:
-"divisibleBy" : {
-	"type" : "number",
-	"minimum" : 0,
-	"exclusiveMinimum" : true,
-	"default" : 1
-},
-// dependencies:
-"dependencies" : {
-	"exclusiveMinimum" : "minimum",
-	"exclusiveMaximum" : "maximum"
-},
+{
+    "divisibleBy": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "default": 1
+    },
+    "dependencies": {
+        "exclusiveMinimum": "minimum",
+        "exclusiveMaximum": "maximum"
+    },
+    "etc": "etc"
+}
 ```
 
 Which means what it means. Those are therefore enforced at the syntax checking level.
