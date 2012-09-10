@@ -1,3 +1,7 @@
+## 1.0.4
+
+* Fix stupid bug in syntax validation: it would not correctly detect that a JSON document was not an object, and therefore could not be a schema at all.
+
 ## 1.0.3
 
 * Fix incorrect path reporting in object children validation: an object with members, say, <tt>a</tt> and <tt>b</tt> would generate report messages with JSON Pointer <tt>/a</tt>, <tt>/a/b</tt> etc.
