@@ -1,3 +1,9 @@
+## 1.1.3
+
+* Fix syntax validation not detecting that a JSON input is not an object :/
+* Discard early validators which have "no choice" but to succeed for the following keywords: <tt>additionalItems</tt>, <tt>additionalProperties</tt>, <tt>properties</tt>, <tt>type</tt>.
+* Add syntax checking/keyword validation support for <tt>minProperties</tt> and <tt>maxProperties</tt>.
+
 ## 1.1.2
 
 * Developer class renaming:
