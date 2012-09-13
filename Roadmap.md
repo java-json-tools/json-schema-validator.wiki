@@ -10,11 +10,9 @@ Right now, the user API is rather messy, with plenty of methods named <tt>*Schem
 
 Find better names, make it easier to get hold of a schema.
 
-### Untangle the <tt>type</tt>/<tt>disallow</tt>/<tt>extends</tt>/<tt>dependencies</tt> mess
+### Rework JSON Reference support
 
-These 4 keywords can potentially spawn other validators from within themselves. The draft is written like this... Try and find a more generic way to spawn validators: array and object validation in general also spawn validators.
-
-This potentially requires a complete change of the internals. Also, there is the difficuly that we want to keep the "keyword validators built by reflection" feature, which is _the_ accelerating feature of this library.
+There are too many back-and-forths between URIs and JSON References, and issue #20 is proof that JSON Reference support is inconsistent across the code.
 
 ## Candidate features
 
