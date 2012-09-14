@@ -1,18 +1,6 @@
-## In 1.1
+## In 1.3
 
-### Make ref resolution failure fatal (done)
-
-Example: in <tt>disallow</tt>, an unreachable <tt>$ref</tt> is encountered. This is normally an error, but <tt>disallow</tt>, as the implementation currently processes it, lets this pass silently.
-
-### Nicer user API (done)
-
-Right now, the user API is rather messy, with plenty of methods named <tt>*Schema()</tt>, not all of which actually return a <tt>JsonSchema</tt> instance.
-
-Find better names, make it easier to get hold of a schema.
-
-### Rework JSON Reference support (done)
-
-There are too many back-and-forths between URIs and JSON References, and issue #20 is proof that JSON Reference support is inconsistent across the code.
+Not decided yet... Suggestions welcome!
 
 ## Candidate features
 
@@ -33,6 +21,8 @@ Android is a platform with many potential uses for such a library. Check compati
 Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but there are plenty others. Design an interface of some sort so that people can transform their existing JSON data to <tt>JsonNode</tt>.
 
 Probably required for Android support...
+
+_(There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, _with tests_, and it works quite well -- I fail to see how I would integrate that however)_
 
 ### Make URIs from various sources
 
