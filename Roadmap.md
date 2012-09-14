@@ -22,7 +22,7 @@ Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but 
 
 Probably required for Android support...
 
-_(There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, _with tests_, and it works quite well -- I fail to see how I would integrate that however)_
+_(There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however)_
 
 ### Make URIs from various sources
 
