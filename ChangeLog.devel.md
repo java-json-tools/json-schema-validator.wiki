@@ -1,3 +1,11 @@
+## 1.1.4
+
+Probably the last 1.1.x release before 1.2.0.
+
+* Rework <tt>JsonRef</tt>. This fixes bugs #19, #20.
+* Rename <tt>FormatSpecifier</tt> to <tt>FormatAttribute</tt>.
+* Javadoc updates. In particular, mention the <tt>id</tt> conundrum, and why this implementation chooses to ignore section 5.27.
+
 ## 1.1.3
 
 * Fix syntax validation not detecting that a JSON input is not an object :/
