@@ -10,7 +10,7 @@ Right now, the user API is rather messy, with plenty of methods named <tt>*Schem
 
 Find better names, make it easier to get hold of a schema.
 
-### Rework JSON Reference support (in progress)
+### Rework JSON Reference support (done)
 
 There are too many back-and-forths between URIs and JSON References, and issue #20 is proof that JSON Reference support is inconsistent across the code.
 
