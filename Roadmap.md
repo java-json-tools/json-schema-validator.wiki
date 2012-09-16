@@ -2,7 +2,7 @@
 
 ### Rework `id` support
 
-Support both canonical addressing and inner schema addressing, via a feature.
+Support both canonical addressing and inner schema addressing, via a feature. Or an addressing mode?
 
 ## Candidate features
 
