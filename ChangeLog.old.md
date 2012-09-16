@@ -1,3 +1,7 @@
+## 1.0.5
+
+* Brown paper bag bug: format attributes were manipulated correctly, but didn't make it into schema instances :/
+
 ## 1.0.4
 
 * Fix stupid bug in syntax validation: it would not correctly detect that a JSON document was not an object, and therefore could not be a schema at all.
