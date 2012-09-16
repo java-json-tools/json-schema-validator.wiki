@@ -1,6 +1,6 @@
 ## In 1.3
 
-### Rework `id` support
+### Rework `id` support (in progress)
 
 Support both canonical addressing and inner schema addressing, via a feature. Or an addressing mode?
 
