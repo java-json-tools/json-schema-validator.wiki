@@ -1,6 +1,8 @@
 ## In 1.3
 
-Not decided yet... Suggestions welcome!
+### Rework `id` support
+
+Support both canonical addressing and inner schema addressing, via a feature.
 
 ## Candidate features
 
