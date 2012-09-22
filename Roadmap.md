@@ -4,7 +4,7 @@
 
 Support both canonical addressing and inner schema addressing, via a feature. Or an addressing mode?
 
-<b>Mostly done</b>: an addressing mode has been chosen instead, and it can be used to tell a registry to look up `id` first in schemas. For this, `SchemaContainer` has become an abstract class and one of its implementations does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is container within it.
+<b>Mostly done</b>: an addressing mode has been chosen instead, and it can be used to tell a registry to look up `id` first in schemas. For this, `SchemaContainer` has become an abstract class and one of its implementations does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is contained within it. More tests are needed, though.
 
 ## Candidate features
 
