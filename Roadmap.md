@@ -1,14 +1,16 @@
 ## In 1.3
 
-### Rework `id` support (in progress)
+### Rework `id` support
 
 Support both canonical addressing and inner schema addressing, via a feature. Or an addressing mode?
+
+<b>Mostly done</b>: an addressing mode has been chosen instead, and it can be used to tell a registry to look up `id` first in schemas. For this, `SchemaContainer` has become an abstract class and one of its implementations does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is container within it.
 
 ## Candidate features
 
 Not necessarily in order!
 
-### Include <tt>name</tt> and <tt>description</tt> in error messages
+### Include <tt>title</tt> and <tt>description</tt> in error messages
 
 When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>name</tt> and <tt>description</tt>, but right now these are completely ignored.
 
