@@ -1,3 +1,7 @@
+## 1.0.6
+
+* Don't bother to validate children instance if the container instance is invalid: it only helps produce confusing reports, and it is a bug anyway.
+
 ## 1.0.5
 
 * Brown paper bag bug: format attributes were manipulated correctly, but didn't make it into schema instances :/
