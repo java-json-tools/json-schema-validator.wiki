@@ -12,13 +12,17 @@ Not necessarily in order!
 
 ### Include <tt>title</tt> and <tt>description</tt> in error messages
 
-When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>name</tt> and <tt>description</tt>, but right now these are completely ignored.
+When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>title</tt> and <tt>description</tt>, but right now these are completely ignored.
 
-Try and insert them?
+On the other hand, since the implementation is purely server side, this feature may be done without. And the problem would then be to transmit these informations down the path (in `ValidationContext`?), and insert them in messages.
+
+Waiting impatiently for the next iteration of Jackson to make it with `ObjectNode`'s `.equals()` allowing for extension!
 
 ### Android support
 
 Android is a platform with many potential uses for such a library. Check compatibility, and see the cost to make the library fully compatible.
+
+<i>It appears that it is already compatible, save for potential differences in delicate parts of the JDK, such as `BigDecimal`. Jackson and Guava both work for Android and those are the only two dependencies of the core package.</i>
 
 ### Accepting input from other JSON libraries
 
@@ -26,7 +30,7 @@ Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but 
 
 Probably required for Android support...
 
-_(There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however)_
+_There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however_
 
 ### Make URIs from various sources
 
