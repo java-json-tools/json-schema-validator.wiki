@@ -6,6 +6,14 @@ Support both canonical addressing and inner schema addressing, via a feature. Or
 
 <b>Mostly done</b>: an addressing mode has been chosen instead, and it can be used to tell a registry to look up `id` first in schemas. For this, `SchemaContainer` has become an abstract class and one of its implementations does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is contained within it. More tests are needed, though.
 
+### Figure out what RFCs really say about hostnames/emails
+
+RFC 3522 seems to require that emails have a domain part. RFC 1034 is unclear as to whether this is the case for hostnames.
+
+The current state of affairs is therefore rather messy, and it is unclear whether I do the right thing. Sort it out and get back in line with what is really expected. The first guess is that both format specifiers should require a domain part by default. It makes sense ultimately, and this is what users will probably expect in the long run.
+
+Of course, when it comes to host names, we DO NOT want to perform hostname lookups. If the underlying OS relies on a network service which happens to be poorly responsive, we are doomed.
+
 ## Candidate features
 
 Not necessarily in order!
@@ -15,8 +23,6 @@ Not necessarily in order!
 When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>title</tt> and <tt>description</tt>, but right now these are completely ignored (except at the syntax checking level).
 
 On the other hand, since the implementation is purely server side, this feature may be done without. And the problem would then be to transmit these informations down the path (in `ValidationContext`?), and insert them in messages.
-
-Waiting impatiently for the next iteration of Jackson to make it with `ObjectNode`'s `.equals()` allowing for extension!
 
 ### Android support
 
@@ -43,7 +49,6 @@ Last but not least: how can this integrate nicely and transparently?
 ### Add a <tt>main</tt>?
 
 Could be nice... That would mean creating a manifest (obviously) and also find a way to create a "complete" jar, ie a jar including all dependencies. TODO: check whether licenses get in the way.
-
 
 ### "Validation only" mode
 
