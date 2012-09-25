@@ -14,6 +14,10 @@ The current state of affairs is therefore rather messy, and it is unclear whethe
 
 Of course, when it comes to host names, we DO NOT want to perform hostname lookups. If the underlying OS relies on a network service which happens to be poorly responsive, we are doomed.
 
+### Conform to JSON numeric value equality
+
+This leaves a _very_ bad state in the mouth, but I lost: 1.0 is an integer, and 0.3e2 is equal to 3. Change all code so that this be taken into account correctly.
+
 ## Candidate features
 
 Not necessarily in order!
