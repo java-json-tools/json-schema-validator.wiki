@@ -14,13 +14,31 @@ The current state of affairs is therefore rather messy, and it is unclear whethe
 
 Of course, when it comes to host names, we DO NOT want to perform hostname lookups. If the underlying OS relies on a network service which happens to be poorly responsive, we are doomed.
 
-### Conform to JSON numeric value equality
+### Recursive schema validation
 
-This leaves a _very_ bad state in the mouth, but I lost: 1.0 is an integer, and 0.3e2 is equal to 3. Change all code so that this be taken into account correctly.
+Right now, only the "current level" of the schema is checked. That is, with:
+
+```json
+{
+    "properties": {
+        "p": { "type": "string" }
+    }
+}
+```
+
+when starting from the root, only the correctness of `properties` is checked, but the schema for `p` is not.
+
+Validating all of the schema at once instead unfortunately requires quite a lot of changes.
 
 ## Candidate features
 
 Not necessarily in order!
+
+### Conform to JSON numeric value equality
+
+The definition of numeric value equality is that the _mathematical value_ of numbers should be equal. But then it means `1.0` is equal to `1`.
+
+Right now, the code considers these two as being unequal.
 
 ### Include <tt>title</tt> and <tt>description</tt> in error messages
 
@@ -61,3 +79,7 @@ Stop at first validation failure, even non fatal; no messages are collected.
 Useful if you are only interested in whether your JSON is valid and don't care about what errors crept in.
 
 The problem: <tt>disallow</tt>.
+
+### Better documentation, provide examples, etc
+
+A neverending work!
