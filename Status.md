@@ -148,8 +148,13 @@ The draft is quite clear that regexes should conform to ECMA 262. <b>This rules 
 
 Also, even though the draft only implies it, please note that **a regex can match anywhere in the input**. Remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
 
-### Hostname and email validation: not RFC conformant by default
+### Hostname and email validation
 
-These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>). The respective associated RFCs do <b>NOT</b> require that hostnames and emails have a domain part at all, however this implementation chooses to require that they have one by default.
+These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>).
 
-You can choose to get back to strict RFC conformance by using the appropriate validation feature (aptly named <tt>STRICT_RFC_CONFORMANCE</tt>). See the Javadoc for more details.
+It is unclear which RFCs are authoritative in describing what is allowed/disallowed. The two RFCs chosen to embody what valid representations are allowed are:
+
+* <tt>host-name</tt>: RFC 1034;
+* <tt>email</tt>: RFC 3522.
+
+RFC 1034 does not require that a domain part exist for a hostname, therefore <tt>foo</tt> is considered a valid hostname. RC 3522, on the other hand, specifically mentions that an email address should have a domain part after an "at sign" (ie, <tt>@</tt>). This is my interpretation, and the implementation reflects these choices.
