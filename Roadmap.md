@@ -14,6 +14,14 @@ The current state of affairs is therefore rather messy, and it is unclear whethe
 
 Of course, when it comes to host names, we DO NOT want to perform hostname lookups. If the underlying OS relies on a network service which happens to be poorly responsive, we are doomed.
 
+### Experimental draft v4 support
+
+Keywords are mostly there. Start to implement them.
+
+## Candidate features
+
+Not necessarily in order!
+
 ### Recursive schema validation
 
 Right now, only the "current level" of the schema is checked. That is, with:
@@ -29,10 +37,6 @@ Right now, only the "current level" of the schema is checked. That is, with:
 when starting from the root, only the correctness of `properties` is checked, but the schema for `p` is not.
 
 Validating all of the schema at once instead unfortunately requires quite a lot of changes.
-
-## Candidate features
-
-Not necessarily in order!
 
 ### Conform to JSON numeric value equality
 
