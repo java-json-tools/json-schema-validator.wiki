@@ -16,9 +16,11 @@ Of course, when it comes to host names, we DO NOT want to perform hostname looku
 
 <b>Done:</b> hostnames do not require more than one component, emails should have a domain part.
 
-### Experimental draft v4 support
+### Custom schema keyword support
 
-Keywords are mostly there. Start to implement them.
+The `$schema` keyword is not limited to what the draft defines, a custom URI can be provided to one's own schema (whether it be the core schema, the hyper schema etc).
+
+Provide a means to support such custom schemas, starting with draft v4.
 
 ## Candidate features
 
