@@ -2,17 +2,13 @@
 
 ### Rework `id` support
 
-Support both canonical addressing and inner schema addressing, via a feature. Or an addressing mode?
+Support both canonical addressing and inline schema addressing.
 
-<b>Mostly done</b>: an addressing mode has been chosen instead, and it can be used to tell a registry to look up `id` first in schemas. For this, `SchemaContainer` has become an abstract class and one of its implementations does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is contained within it. More tests are needed, though.
+<b>DONE</b>: an addressing mode has to be specified when building a `JsonSchemaFactory`, and `SchemaContainer` has become an abstract class; one implementation does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is contained within it.
 
 ### Figure out what RFCs really say about hostnames/emails
 
 RFC 3522 seems to require that emails have a domain part. RFC 1034 is unclear as to whether this is the case for hostnames.
-
-The current state of affairs is therefore rather messy, and it is unclear whether I do the right thing. Sort it out and get back in line with what is really expected. The first guess is that both format specifiers should require a domain part by default. It makes sense ultimately, and this is what users will probably expect in the long run.
-
-Of course, when it comes to host names, we DO NOT want to perform hostname lookups. If the underlying OS relies on a network service which happens to be poorly responsive, we are doomed.
 
 <b>Done:</b> hostnames do not require more than one component, emails should have a domain part.
 
@@ -21,6 +17,8 @@ Of course, when it comes to host names, we DO NOT want to perform hostname looku
 The `$schema` keyword is not limited to what the draft defines, a custom URI can be provided to one's own schema (whether it be the core schema, the hyper schema etc).
 
 Provide a means to support such custom schemas, starting with draft v4.
+
+<b>MOSTLY DONE:</b> the implementation now has draft v4 support by default. Format attributes are still being worked on.
 
 ## Candidate features
 
@@ -67,26 +65,6 @@ Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but 
 Probably required for Android support...
 
 _There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however_
-
-### Make URIs from various sources
-
-The main problem: exceptions vary. For instance, <tt>File</tt>'s <tt>.getCanonicalFile().toURI()</tt> throws an <tt>IOException</tt>, but <tt>URL</tt>'s <tt>.toURI()</tt> throws a <tt>URISyntaxException</tt>. All exceptions would need to be wrapped, and it should also be ensured that no unchecked exceptions are thrown.
-
-Also, define "sources". Files and URLs are two obvious candidates. Strings? InputStreams?
-
-Last but not least: how can this integrate nicely and transparently?
-
-### Add a <tt>main</tt>?
-
-Could be nice... That would mean creating a manifest (obviously) and also find a way to create a "complete" jar, ie a jar including all dependencies. TODO: check whether licenses get in the way.
-
-### "Validation only" mode
-
-Stop at first validation failure, even non fatal; no messages are collected.
-
-Useful if you are only interested in whether your JSON is valid and don't care about what errors crept in.
-
-The problem: <tt>disallow</tt>.
 
 ### Better documentation, provide examples, etc
 
