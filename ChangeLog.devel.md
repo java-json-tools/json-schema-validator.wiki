@@ -1,3 +1,10 @@
+## 1.3.2
+
+* `KeywordBundle` has disappeared, replaced with `KeywordRegistry`.
+* Implement all draft v4 proposed keywords.
+* Override Jackson's `JsonNodeFactory` so that `DecimalNode` instances are built with `.stripTrailingZeros()`, see https://github.com/FasterXML/jackson-databind/issues/80.
+* The default JsonSchemaFactory instance has now support for both draft v3 and draft v4.
+
 ## 1.3.1
 
 * Some internal code cleanup.
