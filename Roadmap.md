@@ -18,11 +18,16 @@ The `$schema` keyword is not limited to what the draft defines, a custom URI can
 
 Provide a means to support such custom schemas, starting with draft v4.
 
-<b>MOSTLY DONE:</b> the implementation now has draft v4 support by default. Format attributes are still being worked on.
+<b>DONE:</b> the implementation now has draft v4 support. It is still draft v3 by default. Format attributes defined by draft v3 have been re-integrated.
 
 ## Candidate features
 
 Not necessarily in order!
+
+### Better URI redirections
+
+Right now, the `.addRedirection()` method of `JsonSchemaFactory` only knows how to redirect fully qualified
+URIs to schemas. Allow to redirect full paths as well.
 
 ### Recursive schema validation
 
