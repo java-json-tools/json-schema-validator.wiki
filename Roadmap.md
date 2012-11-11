@@ -20,6 +20,12 @@ Provide a means to support such custom schemas, starting with draft v4.
 
 <b>DONE:</b> the implementation now has draft v4 support. It is still draft v3 by default. Format attributes defined by draft v3 have been re-integrated.
 
+### Code examples
+
+The library can do quite a lot; however, documentation is not up to snuff. Provide detailed examples.
+
+<b>DONE</b>
+
 ## Candidate features
 
 Not necessarily in order!
@@ -70,7 +76,3 @@ Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but 
 Probably required for Android support...
 
 _There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however_
-
-### Better documentation, provide examples, etc
-
-A neverending work!
