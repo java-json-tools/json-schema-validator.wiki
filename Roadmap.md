@@ -57,6 +57,8 @@ The definition of numeric value equality is that the _mathematical value_ of num
 
 Right now, the code considers these two as being unequal.
 
+<i>Now that jackson-databind 2.1.1 is here, something may be done about this, by extending ObjectNode</i>
+
 ### Include <tt>title</tt> and <tt>description</tt> in error messages
 
 When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>title</tt> and <tt>description</tt>, but right now these are completely ignored (except at the syntax checking level).
