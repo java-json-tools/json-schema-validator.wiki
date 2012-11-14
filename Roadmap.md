@@ -65,16 +65,9 @@ When reporting error messages, right now we only mention the keyword causing the
 
 On the other hand, since the implementation is purely server side, this feature may be done without. And the problem would then be to transmit these informations down the path (in `ValidationContext`?), and insert them in messages.
 
-### Android support
+### Get rid of `JacksonUtils`
 
-Android is a platform with many potential uses for such a library. Check compatibility, and see the cost to make the library fully compatible.
+It only has one method remaining. It'd be better to just use a custom `ObjectNode` implementation, which can
+be optimized for our use cases.
 
-<i>It appears that it is already compatible, save for potential differences in delicate parts of the JDK, such as `BigDecimal`. Jackson and Guava both work for Android and those are the only two dependencies of the core package.</i>
-
-### Accepting input from other JSON libraries
-
-Jackson is <b>the</b> library to use for anyone wanting to do JSON in Java, but there are plenty others. Design an interface of some sort so that people can transform their existing JSON data to <tt>JsonNode</tt>.
-
-Probably required for Android support...
-
-_There already exists a toy implementation in test sources which can transform Gson's `JsonElement` to `JsonNode` and back, with tests, and it works quite well -- I fail to see how I would integrate that however_
+Especially, the `.emptySchema()` hack is particularly ugly.
