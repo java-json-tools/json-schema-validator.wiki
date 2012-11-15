@@ -18,6 +18,20 @@ All validation aspects of draft v3 and (yet to be adopted) draft v4 are supporte
 
 ## Limitations
 
+### Numeric value equivalence
+
+Unfortunately, the implementation currently suffers a bug in this regard. For instance, consider JSON value `1` and schema:
+
+```json
+{
+    "enum": [ 1.O ]
+}
+```
+
+Currently, the implementation regards the JSON value as invalid, but it is, since by the definition of equivalence, JSON number values are equal to one another if they have the same mathematical value.
+
+Fixing it is not easy...
+
 ### Unsupported keywords
 
 First, a recall: this library is about validation <b>only</b>. As such, all keywords not related to validation per se are not supported. These include:
