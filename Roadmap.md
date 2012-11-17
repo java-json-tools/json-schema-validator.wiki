@@ -26,6 +26,14 @@ The library can do quite a lot; however, documentation is not up to snuff. Provi
 
 <b>DONE</b>
 
+### Conform to JSON numeric value equality
+
+The definition of numeric value equality is that the _mathematical value_ of numbers should be equal. But then it means `1.0` is equal to `1`.
+
+Right now, the code considers these two as being unequal.
+
+<b>DONE</b>, with the drawback that  `.00...` decimal values are now all read as pure integer nodes; it should not really matter. If it ever turns out to be important, it means the API will need to differ depending on whether we read schemas or instances.
+
 ## Candidate features
 
 Not necessarily in order!
@@ -50,14 +58,6 @@ Right now, only the "current level" of the schema is checked. That is, with:
 when starting from the root, only the correctness of `properties` is checked, but the schema for `p` is not.
 
 Validating all of the schema at once instead unfortunately requires quite a lot of changes.
-
-### Conform to JSON numeric value equality
-
-The definition of numeric value equality is that the _mathematical value_ of numbers should be equal. But then it means `1.0` is equal to `1`.
-
-Right now, the code considers these two as being unequal.
-
-<i>Now that jackson-databind 2.1.1 is here, something may be done about this, by extending ObjectNode</i>
 
 ### Include <tt>title</tt> and <tt>description</tt> in error messages
 
