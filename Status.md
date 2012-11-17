@@ -18,19 +18,29 @@ All validation aspects of draft v3 and (yet to be adopted) draft v4 are supporte
 
 ## Limitations
 
-### Numeric value equivalence
+### Numeric value equivalence/coercion
 
-Unfortunately, the implementation currently suffers a bug in this regard. For instance, consider JSON value `1` and schema:
+The current implementation has a particularity with regards to JSON number equality, which is a consequence of JSON Schema numeric value equality definition. Namely, `1.0` and `1` are equal, despite the fact that strictly speaking the first is not an integer but a number.
+
+This correctly handles the case that this enum should be invalid:
 
 ```json
 {
-    "enum": [ 1.O ]
+    "enum": [ 1, 1.0 ]
 }
 ```
 
-Currently, the implementation regards the JSON value as invalid, but it is, since by the definition of equivalence, JSON number values are equal to one another if they have the same mathematical value.
+since JSON Schema says so.
 
-Fixing it is not easy...
+However, the same coercion rules apply to JSON instances read via the current API as well. That is, given this (draft v4) schema:
+
+```json
+{
+    "type": "integer"
+}
+```
+
+then JSON instance `1.0` is considered valid. Strictly speaking, this is wrong.
 
 ### Unsupported keywords
 
