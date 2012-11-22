@@ -1,3 +1,11 @@
+## 1.3.4
+
+* `jackson-databind` dependency update (2.0.6 -> 2.1.1).
+* Conform to JSON Schema equality for numeric instances.
+* Syntax validator API change.
+* User visible change: node type `null` appears before `number` in relevant syntax/validation messages.
+* More Javadoc updates
+
 ## 1.3.3
 
 * Major user API changes in `JsonSchemaFactory`.
