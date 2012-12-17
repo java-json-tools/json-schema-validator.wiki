@@ -30,9 +30,15 @@ The library can do quite a lot; however, documentation is not up to snuff. Provi
 
 The definition of numeric value equality is that the _mathematical value_ of numbers should be equal. But then it means `1.0` is equal to `1`.
 
-Right now, the code considers these two as being unequal.
+Right now, the code considers these two as being unequal. Also, the type should be preserved: `1.0` is a number but not an integer.
 
-<b>DONE</b>, with the drawback that  `.00...` decimal values are now all read as pure integer nodes; it should not really matter. If it ever turns out to be important, it means the API will need to differ depending on whether we read schemas or instances.
+<b>DONE</b>
+
+### Hyper schema syntax validation support
+
+No processing, but at least syntax checking.
+
+<b>DONE</b>, but sketchy.
 
 ## Candidate features
 
