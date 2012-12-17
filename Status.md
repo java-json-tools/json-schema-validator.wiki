@@ -14,6 +14,7 @@ All validation aspects of draft v3 and (yet to be adopted) draft v4 are supporte
 * formats (however, see below),
 * enums,
 * `$schema` detection,
+* draft v3 hyperschema syntax checking support,
 * etc etc.
 
 ## Limitations
