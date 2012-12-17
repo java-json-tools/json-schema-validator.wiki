@@ -1,3 +1,9 @@
+## 1.3.5
+
+* Dependencies update (including TestNG).
+* Implement numeric value equality while preserving numeric type (ie, `1.0` is equal to `1` but the first is a number while the second is an integer).
+* Draft v3 hyperschema syntax checking.
+
 ## 1.3.4
 
 * `jackson-databind` dependency update (2.0.6 -> 2.1.1).
