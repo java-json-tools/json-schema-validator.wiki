@@ -1,3 +1,8 @@
+## 1.3.6
+
+* Add abilities to pre-register schemas with URIs into `JsonSchemaFactory`.
+* The default schema is now draft v3 hyper-schema (instead of the core schema).
+
 ## 1.3.5
 
 * Dependencies update (including TestNG).
