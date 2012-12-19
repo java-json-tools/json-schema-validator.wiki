@@ -19,39 +19,6 @@ All validation aspects of draft v3 and (yet to be adopted) draft v4 are supporte
 
 ## Limitations
 
-### Numeric value equivalence/coercion
-
-The current implementation has a particularity with regards to JSON number equality, which is a consequence of JSON Schema numeric value equality definition. Namely, `1.0` and `1` are equal, despite the fact that strictly speaking the first is not an integer but a number.
-
-This correctly handles the case that this enum should be invalid:
-
-```json
-{
-    "enum": [ 1, 1.0 ]
-}
-```
-
-since JSON Schema says so.
-
-However, the same coercion rules apply to JSON instances read via the current API as well. That is, given this (draft v4) schema:
-
-```json
-{
-    "type": "integer"
-}
-```
-
-then JSON instance `1.0` is considered valid. Strictly speaking, this is wrong.
-
-### Unsupported keywords
-
-First, a recall: this library is about validation <b>only</b>. As such, all keywords not related to validation per se are not supported. These include:
-
-* <tt>default</tt>,
-* <tt>links</tt>,
-* <tt>description</tt>,
-* <tt>title</tt>.
-
 ### Strict JSON input required
 
 Even though Jackson has the ability to parse many malformed JSON documents, this project asks Jackson to obey the specification to the letter (which is the default behavior anyway):
