@@ -1,53 +1,6 @@
-## In 1.3
+## In 1.5
 
-### Rework `id` support
-
-Support both canonical addressing and inline schema addressing.
-
-<b>DONE</b>: an addressing mode has to be specified when building a `JsonSchemaFactory`, and `SchemaContainer` has become an abstract class; one implementation does `id` lookup. What is more, it is up to this class to resolve references and tell whether a given reference is contained within it.
-
-### Figure out what RFCs really say about hostnames/emails
-
-RFC 3522 seems to require that emails have a domain part. RFC 1034 is unclear as to whether this is the case for hostnames.
-
-<b>Done:</b> hostnames do not require more than one component, emails should have a domain part.
-
-### Custom schema keyword support
-
-The `$schema` keyword is not limited to what the draft defines, a custom URI can be provided to one's own schema (whether it be the core schema, the hyper schema etc).
-
-Provide a means to support such custom schemas, starting with draft v4.
-
-<b>DONE:</b> the implementation now has draft v4 support. It is still draft v3 by default. Format attributes defined by draft v3 have been re-integrated.
-
-### Code examples
-
-The library can do quite a lot; however, documentation is not up to snuff. Provide detailed examples.
-
-<b>DONE</b>
-
-### Conform to JSON numeric value equality
-
-The definition of numeric value equality is that the _mathematical value_ of numbers should be equal. But then it means `1.0` is equal to `1`.
-
-Right now, the code considers these two as being unequal. Also, the type should be preserved: `1.0` is a number but not an integer.
-
-<b>DONE</b>
-
-### Hyper schema syntax validation support
-
-No processing, but at least syntax checking.
-
-<b>DONE</b>, but sketchy.
-
-### Get rid of `JacksonUtils`
-
-It only has one method remaining. It'd be better to just use a custom `ObjectNode` implementation, which can
-be optimized for our use cases.
-
-Especially, the `.emptySchema()` hack is particularly ugly.
-
-<b>DONE</b>
+Not decided yet.
 
 ## Candidate features
 
