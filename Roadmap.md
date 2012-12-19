@@ -40,6 +40,13 @@ No processing, but at least syntax checking.
 
 <b>DONE</b>, but sketchy.
 
+### Get rid of `JacksonUtils`
+
+It only has one method remaining. It'd be better to just use a custom `ObjectNode` implementation, which can
+be optimized for our use cases.
+
+Especially, the `.emptySchema()` hack is particularly ugly.
+
 ## Candidate features
 
 Not necessarily in order!
@@ -70,10 +77,3 @@ Validating all of the schema at once instead unfortunately requires quite a lot 
 When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>title</tt> and <tt>description</tt>, but right now these are completely ignored (except at the syntax checking level).
 
 On the other hand, since the implementation is purely server side, this feature may be done without. And the problem would then be to transmit these informations down the path (in `ValidationContext`?), and insert them in messages.
-
-### Get rid of `JacksonUtils`
-
-It only has one method remaining. It'd be better to just use a custom `ObjectNode` implementation, which can
-be optimized for our use cases.
-
-Especially, the `.emptySchema()` hack is particularly ugly.
