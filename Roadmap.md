@@ -47,6 +47,8 @@ be optimized for our use cases.
 
 Especially, the `.emptySchema()` hack is particularly ugly.
 
+<b>DONE</b>
+
 ## Candidate features
 
 Not necessarily in order!
