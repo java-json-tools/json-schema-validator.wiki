@@ -6,9 +6,8 @@ Note that the draft as it currently stands leaves room for interpretation. I try
 
 ## Versions
 
-* development version: <b>1.3.6</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.devel), [Javadoc](http://fge.github.com/json-schema-validator/devel));
-* stable version: <b>1.2.2</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.stable), [Javadoc](http://fge.github.com/json-schema-validator/stable));
-* old version: <b>1.0.6</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.old), [Javadoc](http://fge.github.com/json-schema-validator/old));
+* stable version: <b>1.4.0</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.stable), [Javadoc](http://fge.github.com/json-schema-validator/stable));
+* old version: <b>1.2.2</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.old), [Javadoc](http://fge.github.com/json-schema-validator/old));
 
 <b>Older versions are not supported anymore</b>.
 
