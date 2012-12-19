@@ -1,3 +1,27 @@
+## 1.4.x
+
+### Sample code
+
+There is now a dedicated package for examples: see <a href="http://fge.github.com/json-schema-validator/devel/index.html?org/eel/kitchen/jsonschema/examples/package-summary.html">here</a>. This tells the whole story about the user API and developer API. There are a lot of changes, summarized below.
+
+### Draft v4 core schema, draft v3 hyper schema, and `$schema` detection
+
+The implementation now honours `$schema` when it is present in a JSON Schema. Draft v4 core schema keywords and draft v3 hyper schema keywords are now supported as well (although only syntax validation for the latter, since they have no role in instance validation).
+
+Also note that the default (if `$schema` is not present, or if the URI it refers to is unknown) it to validate the schema syntax against draft v3 hyper schema (previously, it was draft v3 core schema).
+
+### Draft v3 format attributes reinjected
+
+1.2.x got rid of "less used" format attributes in draft v3. They are now here again (except for `color` and `style`.
+
+A new format attribute, `media-type`, is also present in order to be able to successfully validate link description objects in draft v3 hyper schema.
+
+### Numeric value equality
+
+In 1.2.x, `1.0` and `1` were not considered equal, which is a violation of the JSON Schema specification. Worse, even `1.00` and `1.0` were not considered equal (this is due to Jackson's deserialization of floating point instances into `BigDecimal`s in 2.0.x -- this project now uses 2.1.x).
+
+This release fixes this behaviour while retaining the type (`1.0` is still a number, but is not an integer).
+
 ## 1.2.x
 
 ### User API
