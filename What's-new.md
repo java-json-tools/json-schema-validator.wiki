@@ -6,6 +6,10 @@ There is now a dedicated package for examples: see <a href="http://fge.github.co
 
 The most important changes are summarized below.
 
+### Jackson dependency updated
+
+This project now required Jackson 2.1.1 or better. This is due to a misbehaviour being fixed with regards to decimal numeric instances using `BigDecimal` (`1.00` and `1.0` were not considered equal).
+
 ### Draft v4 core schema, draft v3 hyper schema, and `$schema` detection
 
 The implementation now honors `$schema` when it is present in a JSON Schema. Draft v4 core schema keywords and draft v3 hyper schema keywords are now supported as well (although only syntax validation for the latter, since they have no role in instance validation).
@@ -20,7 +24,7 @@ A new format attribute, `media-type`, is also present in order to be able to suc
 
 ### Numeric value equality
 
-In 1.2.x, `1.0` and `1` were not considered equal, which is a violation of the JSON Schema specification. Worse, even `1.00` and `1.0` were not considered equal (this is due to Jackson's deserialization of floating point instances into `BigDecimal`s in 2.0.x -- this project now uses 2.1.x).
+In 1.2.x, `1.0` and `1` were not considered equal, which is a violation of the JSON Schema specification. Worse, even `1.00` and `1.0` were not considered equal (due to a bug in Jackson, see above).
 
 This release fixes this behaviour while retaining the type (`1.0` is still a number, but is not an integer; `1`, `1.0` and `1.00` are all equal).
 
