@@ -1,6 +1,6 @@
 ## In 1.5
 
-Not decided yet.
+Not decided yet. Feature requests welcome!
 
 ## Candidate features
 
