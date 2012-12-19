@@ -16,6 +16,10 @@ when starting from the root, only the correctness of `properties` is checked, bu
 
 Validating all of the schema at once instead unfortunately requires quite a lot of changes.
 
+### Better "metaschema" encapsulation
+
+Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
+
 ## Candidate features
 
 Not necessarily in order!
