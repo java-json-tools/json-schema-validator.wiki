@@ -12,7 +12,7 @@ Also note that the default (if `$schema` is not present, or if the URI it refers
 
 ### Draft v3 format attributes reinjected
 
-1.2.x got rid of "less used" format attributes in draft v3. They are now here again (except for `color` and `style`.
+1.2.x got rid of "less used" format attributes in draft v3. They are now here again (except for `color` and `style`).
 
 A new format attribute, `media-type`, is also present in order to be able to successfully validate link description objects in draft v3 hyper schema.
 
