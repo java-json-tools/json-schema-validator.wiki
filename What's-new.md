@@ -2,7 +2,7 @@
 
 ### Code examples provided
 
-There is now a dedicated package for examples: see <a href="http://fge.github.com/json-schema-validator/devel/index.html?org/eel/kitchen/jsonschema/examples/package-summary.html">here</a>. This tells the whole story about the user API and developer API. Please refer to the examples for code usage.
+There is now a dedicated package for examples: see <a href="http://fge.github.com/json-schema-validator/stable/index.html?org/eel/kitchen/jsonschema/examples/package-summary.html">here</a>. This tells the whole story about the user API and developer API. Please refer to the examples for code usage.
 
 The most important changes are summarized below.
 
