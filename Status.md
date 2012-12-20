@@ -29,16 +29,31 @@ Even though Jackson has the ability to parse many malformed JSON documents, this
 
 There is one element differing from the default Jackson behavior: it is asked to use <tt>BigDecimal</tt> to store decimal numbers instead of <tt>double</tt>. This is on purpose, see below.
 
-### URI dereferencing
+### URI dereferencing and `id`
 
-The only natively supported schemes are <tt>resource<tt>, <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class; support for <tt>https</tt> has deliberately been omitted). The API makes it easy to extend this, though.
+#### Natively supported schemes
 
-There are other important points to consider:
+The API supports extension to allow for any scheme to be registered. Natively, the only supported schemes are <tt>resource<tt>, <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class; support for <tt>https</tt> has deliberately been omitted).
 
-* If you register a schema which has an <tt>id</tt> field, then this id will be considered as this schema's URI <b>if and only if you use inline schema addressing</b>. In addition, this URI <b>must</b> be absolute, and have no fragment or an empty fragment</b>. Any <tt>id</tt> field found which does not obey these requirements will be <b>discarded</b> and the schema will be considered to be "rootless", or anonymous (that is, its id is <tt>#</tt>).
-* Any attempt to dereference a relative URI, if it cannot be resolved to an absolute URI, will fail (note however that this does not apply to "fragment only" URIs, since these will be resolved against the current schema, even if it is anonymous). You can, however, add a root namespace (for instance, you have a set of schemas on the filesystem which reference one another).
-* Fetching of external resources can of course fail, but (with resources available over the network in particular) <b>it can also hang</b>. The implementation can do nothing against that. Be sure to only support the schemes you know will actually work -- or register all your schemas in advance.
-* URI schema resources are cached at runtime and <b>never</b> discarded until your application shuts down. This may, or may not, be a problem to you. But this means that, for instance, you will not be able to rely on external, dynamically generated validators.
+You can override builtin schemes as well.
+
+#### `id` is not trusted by default
+
+This is for security reasons. It is perfectly possible to fetch content at, say, `http://foo.bar/baz#` and obtain in return a schema which says:
+
+```json
+{
+    "id": "http://other.site/schema.json"
+}
+```
+
+In this kind of situation, the implementation, by default, ignores what `id` says and takes for granted that the schema's URI is the URI the schema has been fetched from. If you want to trust `id` nevertheless, you have to tell the implementation to trust it explicitly (by using the `.addressingMode()` method of `JsonSchemaFactory.Builder`).
+
+#### URIs are fetched only once
+
+This can be viewed as a severe limitation, your mileage may vary. At this moment, the implementation caches a URI dereferencing result only once, and keeps the result cached permanently (unless you re-initialize a `JsonSchemaFactory`).
+
+This limitation is being worked on.
 
 ### <tt>format</tt>
 
