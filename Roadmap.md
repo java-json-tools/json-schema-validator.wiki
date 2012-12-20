@@ -1,5 +1,9 @@
 ## In 1.5
 
+### Draft v4 hyper schema validation
+
+This should not be too hard...
+
 ### Recursive schema validation
 
 Right now, only the "current level" of the schema is checked. That is, with:
