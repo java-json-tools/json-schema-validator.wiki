@@ -20,6 +20,12 @@ Validating all of the schema at once instead unfortunately requires quite a lot 
 
 Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
 
+### Cache entries with expiry
+
+Right now, when a schema is fetched from any URI, it is cached permanently until the application shuts down. This is inappropriate in a good number of usage scenarios (for instance, HTTP with an expiry time of 0).
+
+Extend/replace `URIDownloader` to account for this.
+
 ## Candidate features
 
 Not necessarily in order!
