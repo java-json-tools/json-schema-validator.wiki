@@ -24,12 +24,6 @@ Validating all of the schema at once instead unfortunately requires quite a lot 
 
 Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
 
-### Cache entries with expiry
-
-Right now, when a schema is fetched from any URI, it is cached permanently until the application shuts down. This is inappropriate in a good number of usage scenarios (for instance, HTTP with an expiry time of 0).
-
-Extend/replace `URIDownloader` to account for this.
-
 ## Candidate features
 
 Not necessarily in order!
@@ -44,3 +38,9 @@ URIs to schemas. Allow to redirect full paths as well.
 When reporting error messages, right now we only mention the keyword causing the failure. JSON Schema has <tt>title</tt> and <tt>description</tt>, but right now these are completely ignored (except at the syntax checking level).
 
 On the other hand, since the implementation is purely server side, this feature may be done without. And the problem would then be to transmit these informations down the path (in `ValidationContext`?), and insert them in messages.
+
+### Cache entries with expiry
+
+Right now, when a schema is fetched from any URI, it is cached permanently until the application shuts down. This is inappropriate in a good number of usage scenarios (for instance, HTTP with an expiry time of 0).
+
+Extend/replace `URIDownloader` to account for this.
