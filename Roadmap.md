@@ -2,7 +2,7 @@
 
 ### Draft v4 hyper schema validation
 
-This should not be too hard...
+Not that simple. There are a few one-one relationships, but `href`, for instance, is another matter. RFC 6570 is not an easy beast, and the current v4 hyper-schema draft expands upon it even more...
 
 ### Recursive schema validation
 
