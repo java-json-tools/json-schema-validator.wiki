@@ -35,6 +35,11 @@ MetaSchema mySchema = MetaSchema.basedOn(BuiltinSchemas.DRAFTV3_HYPERSCHEMA)
 JsonSchemaFactory factory = JsonSchemaFactory.builder().addMetaSchema(mySchema, true).build();
 ```
 
+The idea would be to have two versions of `.addKeyword` to a (yet non existing) `MetaSchema.Builder` class:
+
+* `.addKeyword(String keyword, NodeType first, NodeType... other)`: add a keyword with only simple syntax checking (the possible types are `first` or `other`);
+* `.addKeyword(Keyword keyword)`: add a full-fledged keyword.
+
 ## Candidate features
 
 Not necessarily in order!
