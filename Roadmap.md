@@ -60,3 +60,5 @@ On the other hand, since the implementation is purely server side, this feature 
 Right now, when a schema is fetched from any URI, it is cached permanently until the application shuts down. This is inappropriate in a good number of usage scenarios (for instance, HTTP with an expiry time of 0).
 
 Extend/replace `URIDownloader` to account for this.
+
+_ehcache seems to be the most likely candidate, however it is far from being simple: ideally, both keys and values would have to implement Serializable. Ugh._
