@@ -24,6 +24,17 @@ Validating all of the schema at once instead unfortunately requires quite a lot 
 
 Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
 
+After some discussion on https://github.com/fge/json-schema-validator/issues/28, this could be an example API:
+
+
+```java
+MetaSchema mySchema = MetaSchema.basedOn(BuiltinSchemas.DRAFTV3_HYPERSCHEMA)
+    .withURI("your://schema/uri#").addKeyword("indexed", NodeType.BOOLEAN).build();
+// Create JsonSchemaFactory with this new schema, make it the default (second argument
+// to .addMetaSchema() is true)
+JsonSchemaFactory factory = JsonSchemaFactory.builder().addMetaSchema(mySchema, true).build();
+```
+
 ## Candidate features
 
 Not necessarily in order!
