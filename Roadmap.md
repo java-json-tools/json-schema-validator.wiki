@@ -20,7 +20,7 @@ when starting from the root, only the correctness of `properties` is checked, bu
 
 Validating all of the schema at once instead unfortunately requires quite a lot of changes.
 
-### Better "metaschema" encapsulation
+### Better "metaschema" encapsulation (in progress)
 
 Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
 
@@ -44,10 +44,10 @@ The idea would be to have two versions of `.addKeyword` to a (yet non existing) 
 
 Not necessarily in order!
 
-### Better URI redirections
+### Better URI handling
 
-Right now, the `.addRedirection()` method of `JsonSchemaFactory` only knows how to redirect fully qualified
-URIs to schemas. Allow to redirect full paths as well.
+* Right now, the `.addRedirection()` method of `JsonSchemaFactory` only knows how to redirect fully qualified URIs to schemas. Allow to redirect full paths as well.
+* Revamp URI handling in general by introducing the notion of a scope.
 
 ### Include <tt>title</tt> and <tt>description</tt> in error messages
 
