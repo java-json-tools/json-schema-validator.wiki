@@ -1,3 +1,7 @@
+## 1.4.2
+
+* Do not add `.asMap()` method to custom (package-equal) `ObjectNode` implementation: if another implementation is loaded before ours, this will lead to class loader errors (issue #30)
+
 ## 1.4.1
 
 * Brown paper bag release: there was no syntax checking done for `properties` when using draft v4... Fixed.
