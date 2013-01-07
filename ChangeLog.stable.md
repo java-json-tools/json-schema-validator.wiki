@@ -1,3 +1,7 @@
+## 1.4.3
+
+* Backport "complete" fix for `ObjectNode`/`ArrayNode` from the master branch.
+
 ## 1.4.2
 
 * Do not add `.asMap()` method to custom (package-equal) `ObjectNode` implementation: if another implementation is loaded before ours, this will lead to class loader errors (issue #30)
