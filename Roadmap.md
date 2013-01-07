@@ -48,3 +48,7 @@ Right now, when a schema is fetched from any URI, it is cached permanently until
 Extend/replace `URIDownloader` to account for this.
 
 _ehcache seems to be the most likely candidate, however it is far from being simple: ideally, both keys and values would have to implement Serializable. Ugh._
+
+### "Partial" validation
+
+The idea: to validate only part of an instance. If we are given a schema, a JSON Pointer (into the instance) and a JSON node, validate only that part against the necessary schema(s).
