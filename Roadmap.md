@@ -51,4 +51,30 @@ _ehcache seems to be the most likely candidate, however it is far from being sim
 
 ### "Partial" validation
 
-The idea: to validate only part of an instance. If we are given a schema, a JSON Pointer (into the instance) and a JSON node, validate only that part against the necessary schema(s).
+The idea: to validate only part of an instance. If we are given a schema, a JSON Pointer (into the instance) and a JSON node, validate only that part against the necessary schema(s). Quoting from a mail:
+
+>
+> - I have a RESTful API with JSON payloads
+> - I rely on JSON Schema validation for full payloads (in other words, I am
+> always passing the resource back and forth)
+> - I have the realities of a mobile environment which is sensitive to battery
+> and bandwidth consumption
+> - Thus, I have a partial update scenario (as do we all)
+>
+> So, how do I validate the partial update against the schema itself without
+> having to do something stupid like suck in the resource to be modified,
+> apply the JSON Patcha and run it through the schema as a whole object?  How
+> do I do that without partitioning my schema into client-specific
+> sub-schemas?
+>
+> I love the idea of using JSON Pointer within the schema to validate the
+> particular changes coming from the client AND it seems like that approach
+> actually syncs pretty well with the partial update strategy of JSON Patch.
+>
+
+The idea is seducing. There are, however, a few obstacles:
+
+* when it comes to object instances, one child instance may have to obey more than one schema;
+* it is possile to "filter" through what schemas have to be valid, but that means either:
+    * the JSON patch tells us about this;
+    * the schema tells us that, for a given path, only a certain container type is valid.
