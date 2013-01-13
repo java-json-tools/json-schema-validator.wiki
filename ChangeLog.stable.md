@@ -1,3 +1,8 @@
+## 1.4.4
+
+* Drop custom NumberNode/ArrayNode/ObjectNode implementations, use Guava's Equivalence instead; this makes the code much more robust (backport from 1.5.x).
+
+
 ## 1.4.3
 
 * Backport "complete" fix for `ObjectNode`/`ArrayNode` from the master branch.
