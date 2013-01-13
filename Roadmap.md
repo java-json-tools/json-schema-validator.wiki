@@ -1,8 +1,16 @@
 ## In 1.5
 
-### Draft v4 hyper schema validation
+### Drop custom JsonNode and associated factory (in progress)
 
-Not that simple. There are a few one-one relationships, but `href`, for instance, is another matter. RFC 6570 is not an easy beast, and the current v4 hyper-schema draft expands upon it even more...
+Guava has Equivalence. Use that instead, where appropriate.
+
+_Nearly done_
+
+### Better "metaschema" encapsulation (in progress)
+
+Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
+
+_Nearly there. Just need to make the code a little nicer._
 
 ### Recursive schema validation
 
@@ -20,11 +28,9 @@ when starting from the root, only the correctness of `properties` is checked, bu
 
 Validating all of the schema at once instead unfortunately requires quite a lot of changes.
 
-### Better "metaschema" encapsulation (in progress)
+### Draft v4 hyper schema validation
 
-Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
-
-_Nearly there. Just need to make the code a little nicer._
+Not that simple. There are a few one-one relationships, but `href`, for instance, is another matter. RFC 6570 is not an easy beast, and the current v4 hyper-schema draft expands upon it even more...
 
 ## Candidate features
 
