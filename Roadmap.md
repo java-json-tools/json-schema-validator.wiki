@@ -1,6 +1,6 @@
 ## In 1.5
 
-### Drop custom JsonNode and associated factory (in progress)
+### Drop custom JsonNode and associated factory (DONE)
 
 Guava has Equivalence. Use that instead, where appropriate.
 
