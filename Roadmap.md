@@ -12,7 +12,7 @@ Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`.
 
 _Nearly there. Just need to make the code a little nicer._
 
-### Recursive schema validation
+### Recursive schema validation (in progress)
 
 Right now, only the "current level" of the schema is checked. That is, with:
 
