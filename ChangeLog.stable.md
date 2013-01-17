@@ -1,3 +1,7 @@
+## 1.4.6
+
+* Critical bug: all value nodes passed as schemas would be considered as empty schemas. Fix.
+
 ## 1.4.5
 
 * Fix numeric equivalence in JsonNodeEquivalence: it would fail for large integers with decimal values.
