@@ -33,7 +33,7 @@ There is one element differing from the default Jackson behavior: it is asked to
 
 #### Natively supported schemes
 
-The API supports extension to allow for any scheme to be registered. Natively, the only supported schemes are <tt>resource<tt>, <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class; support for <tt>https</tt> has deliberately been omitted).
+The API supports extension to allow for any scheme to be registered. Natively, the only supported schemes are <tt>resource</tt>, <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class; support for <tt>https</tt> has deliberately been omitted).
 
 You can override builtin schemes as well.
 
@@ -59,7 +59,7 @@ This limitation is being worked on.
 
 This package contains all format attributes defined by draft v3 except for <tt>color</tt> and <tt>style</tt>, and all format attributes defined by draft v4.
 
-There are a few extra format attributes which are not in either specification, in a separate project:
+There are a few extra format attributes which are not in either specification, in a separate project (note: currently lacking behind):
 
 https://github.com/fge/json-schema-formats
 
