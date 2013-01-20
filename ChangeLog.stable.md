@@ -1,3 +1,7 @@
+## 1.4.7
+
+* Fix bug when using inline addressing: schemas with duplicate `id`s would trigger an `IllegalArgumentException`. Use a regular `Map` instead of an `ImmutableMap.Builder`.
+
 ## 1.4.6
 
 * Critical bug: all value nodes passed as schemas would be considered as empty schemas. Fix.
