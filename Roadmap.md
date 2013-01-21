@@ -4,8 +4,6 @@
 
 Guava has Equivalence. Use that instead, where appropriate.
 
-_Nearly done_
-
 ### Better "metaschema" encapsulation (in progress)
 
 Right now, there is `SchemaURIs`, `KeywordRegistries` and even `BuiltinSchemas`. This is rather messy. Unify all this in a nicer way.
@@ -26,7 +24,11 @@ Right now, only the "current level" of the schema is checked. That is, with:
 
 when starting from the root, only the correctness of `properties` is checked, but the schema for `p` is not.
 
-Validating all of the schema at once instead unfortunately requires quite a lot of changes.
+_Implemented, but not very nicely integrated at this moment_
+
+### Conform to URI contexts as defined by `id`
+
+The definition has changed, and right now the implementation does not obey this at all. Change that.
 
 ### Draft v4 hyper schema validation
 
