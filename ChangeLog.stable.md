@@ -1,3 +1,7 @@
+## 1.4.8
+
+*  Fix fatal error reporting with `type` (draft v3), `oneOf` (draft v4), `not` (draft v4): they were swallowed silently.
+
 ## 1.4.7
 
 * Fix bug when using inline addressing: schemas with duplicate `id`s would trigger an `IllegalArgumentException`. Use a regular `Map` instead of an `ImmutableMap.Builder`.
