@@ -1,3 +1,10 @@
+### 1.5.3
+
+* Fix bug with duplicate ids when using inline schema addressing (`IllegalArgumentException`).
+* Update JSON Pointer to support draft version 8.
+* Namespace change.
+* Remove obsolete code.
+
 ### 1.5.2
 
 * Recursive schema syntax validation.
