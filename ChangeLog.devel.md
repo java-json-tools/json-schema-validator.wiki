@@ -1,3 +1,7 @@
+### 1.5.4
+
+*  Fix fatal error reporting with `type` (draft v3), `oneOf` (draft v4), `not` (draft v4): they were swallowed silently.
+
 ### 1.5.3
 
 * Fix bug with duplicate ids when using inline schema addressing (`IllegalArgumentException`).
