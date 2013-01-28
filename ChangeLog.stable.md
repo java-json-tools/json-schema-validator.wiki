@@ -1,3 +1,7 @@
+## 1.4.9
+
+* Fix issue #35: overzealous caching meant that ref-only nodes were cached, and the equality on schema containers was only done on the loading JSON reference.
+
 ## 1.4.8
 
 *  Fix fatal error reporting with `type` (draft v3), `oneOf` (draft v4), `not` (draft v4): they were swallowed silently.
