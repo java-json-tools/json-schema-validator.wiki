@@ -1,3 +1,9 @@
+### 1.99.0
+
+* Add syntax checking for the "definitions" keyword.
+* Bump JSON Pointer support to version 9.
+* Start complete refactoring: stateful JSON trees and schema trees, processing context, processors, reports, exceptions; start with ref resolving.
+
 ### 1.5.4
 
 *  Fix fatal error reporting with `type` (draft v3), `oneOf` (draft v4), `not` (draft v4): they were swallowed silently.
