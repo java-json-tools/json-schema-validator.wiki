@@ -2,6 +2,16 @@
 
 This page mentions the status of the latest version -- ie, master.
 
+## Major rewrite in progress
+
+The current stable version works fine (some bugs are still found and fixed), but the architecture itself is limitating. A rewrite is therefore in order.
+
+In particular, `id` is a nightmare to handle, and the current stable version does not really do what is dictated by the spec here. Also, reporting is limited, and you cannot do, say, syntax validation only.
+
+All things the current rewrite aims to change.
+
+The writeup below is still up to date for the stable version.
+
 ## What is supported
 
 All validation aspects of draft v3 and (yet to be adopted) draft v4 are supported, apart from the limitations mentioned below. Supported features include:
