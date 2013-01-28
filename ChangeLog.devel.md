@@ -1,3 +1,7 @@
+### 1.99.1
+
+* Brain fart release, or how to use queues properly...
+
 ### 1.99.0
 
 * Add syntax checking for the "definitions" keyword.
