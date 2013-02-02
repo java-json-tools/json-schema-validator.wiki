@@ -1,3 +1,7 @@
+### 1.99.3
+
+* Fix error in syntax validation where subschema errors were incorrectly computed.
+
 ### 1.99.2
 
 * More tests
