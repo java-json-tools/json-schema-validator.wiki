@@ -1,3 +1,10 @@
+### 1.99.2
+
+* More tests
+* Complete draft v4 syntax validation, tested
+* Some changes to the core processing architecture
+* Dedicated dictionary classes for storage (of syntax validators for now)
+
 ### 1.99.1
 
 * Brain fart release, or how to use queues properly...
