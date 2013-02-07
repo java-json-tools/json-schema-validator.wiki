@@ -1,3 +1,9 @@
+### 1.99.4
+
+* Write JSON Schemas for SMD, JSON-RPC 2.0, JSON Patch.
+* Complete validation chain: ref resolving, syntax validation, digesting, keyword building, keyword validation. Test program.
+* Implement all draft v4 keywords, except format.
+
 ### 1.99.3
 
 * Fix error in syntax validation where subschema errors were incorrectly computed.
