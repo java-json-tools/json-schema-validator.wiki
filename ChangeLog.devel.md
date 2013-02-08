@@ -1,3 +1,7 @@
+### 1.5.5
+
+One-liner: add HTTPS support by default to the implementation. Requested by issue #37.
+
 ### 1.99.4
 
 * Write JSON Schemas for SMD, JSON-RPC 2.0, JSON Patch.
