@@ -39,3 +39,5 @@ You can register (_or_ unregister) any of the following:
 * syntax validators;
 * keyword validators;
 * format attributes.
+
+You can even register complete metaschemas of your own with your own `$schema`, _and they will be used_.
