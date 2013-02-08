@@ -24,7 +24,7 @@ This library allows you to:
 * redirect URI namespaces;
 * register a downloader for <b>any</b> URI scheme of your choice (or unregistering schemes which you don't want).
 
-It has builtin support for loading resources from your classpath using a custom URI scheme named `resource`:
+It has builtin support for HTTP, FTP, `file`, and loading resources from your classpath using a custom URI scheme named `resource`:
 
 ```java
 final JsonSchema schema = factory.fromURI("resource:/path/to/resource");
