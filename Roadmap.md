@@ -1,10 +1,38 @@
-## The road to 2.0.x
+## Introduction
 
-Below are the features which are fully done and tested -- they only lack the final polish and documentation:
+This page documents the features of upcoming versions 2.0.x.
+
+This version fixes some shortcomings of the current stable versions while retaining all of its features. Its internal rearchitecturing, also documented in this page, will bring entirely new possibilites currently very hard to achieve with 1.x.
+
+## Shortcomings addressed
+
+### Schema addressing rework
+
+While the current stable version does a good job in general, it is not really in line with the specification; in particular, it does not define URI scopes as per the current specification (draft v4).
+
+Version 2.0.x removes that limitation. It still retains the ability to redefine URI scopes, preload schemas, support arbitrary schemes etc.
+
+### Separate syntax validation
+
+Versions 1.x did not allow for separate syntax validation, this version will do. Moreover, schema syntax validation is recursive (_note that the last 1.x version, 1.6.x, will also do this, but less efficiently_).
+
+### Customized logging/validation behaviour
+
+Versions 1.x never threw exceptions when validating, save for unchecked exceptions. With 2.0.x, this becomes an option, along with the ability to stop at the first validation error.
+
+The new logging system will also allow to log messages at different levels, while 1.x really had only one level -- error.
+
+## New architecture
+
+Here is a preview of the new core architecture of this library. For 2.0.x, these will be split into a separate package, which this library will depend upon.
 
 ### Processors, processor chains and selectors
 
-The main interface is `Processor<IN, OUT>`. This interface is at the core of all the validation process. It has two helper classes: `ProcessorChain` and `ProcessorSelector`. This is a sample code showing what you can do with it, and how it actually happens internally:
+All steps of the validation process (JSON Reference resolution, syntax checking, schema digesting, keyword building, validation) are now separate processors. The existence of these processors is why 2.0.x allows separate syntax validation whereas 1.x could not.
+
+The main interface is `Processor`. It has two helper classes: `ProcessorChain` and `ProcessorSelector`. The first allows to chain processors together, provided their inputs and outputs are compatible; the second one allows to "dispatch" processing to different processors according to a truth value (this truth value uses Guava's `Predicate` interface).
+
+Here is a sample code showing what is possible:
 
 ```java
 final Processor<In, Out> choice1 = ProcessorChain.startWith(p1).chainWtih(p2).failOnError().etc().end();
@@ -21,25 +49,15 @@ final ProcessorSelector<In, Out> selector = new ProcessorSelector<In, Out>
 final Processor<In, Out> realProcessor = selector.getProcessor();
 ```
 
-Voilà! Completely customizable processing chain.
+The validation itself uses such a combination of chained and selected processors, and is itself a processor. You will therefore be able to use it in your own, customized chains.
 
-Note that the default class for validation is not a processor itself, but you will be able to get hold of its internal processor and customize your whole chain.
+### Logging
 
-### Customizable logging
+The base interface for this is `ProcessingReport`. It contains logging methods with familiar names like `.debug()`, `.info()`, `.warn()` and `.error()`. As it is an interface, the way to handle messages passed as arguments (which are always `ProcessingMessage`s) is entirely up to implementations.
 
-This API breathes `JsonNode` and talks `JsonNode`. Even for its default reports. However, you can customize it yourself.
+The bast abstract class implementing this interface allows you to set the logging threshold and exception threshold as well, which is how you can tell the validation process to stop at the first error.
 
-The base interface for this is `ProcessingReport`: it contains the ultra classical `.debug()`, `.info()`, `.warn()` and `.error()` methods. And these can, of course, be implemented the way you wish, along with the log level threshold _and_ exception threshold; which means you can, for instance, stop at the first error without going any further.
-
-### Full validation of draft v3 and draft v4
-
-Compared to the previous versions, the logging is now more complete and accurate. And you will be able to get hold of a syntax validator alone, unlike in the previous versions, since syntax validation is one processor among others.
-
-### Full customization of URI namespaces, schemes support, format attributes, keywords etc
-
-Like before! Nothing new here, except the classes to implement have changed. All this will be documented before the final 2.0 release, of course -- with sample code.
-
-### For 2.0.x final:
+## Future plans
 
 The processor and logging infrastructure will eventually have their own package, upon which this library will depend. This is mainly because other processors can be written to completement the validation API. For instance:
 
