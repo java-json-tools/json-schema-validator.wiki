@@ -35,6 +35,10 @@ The base interface for this is `ProcessingReport`: it contains the ultra classic
 
 Compared to the previous versions, the logging is now more complete and accurate. And you will be able to get hold of a syntax validator alone, unlike in the previous versions, since syntax validation is one processor among others.
 
+### Full customization of URI namespaces, schemes support, format attributes, keywords etc
+
+Like before! Nothing new here, except the classes to implement have changed. All this will be documented before the final 2.0 release, of course -- with sample code.
+
 ### For 2.0.x final:
 
 The processor and logging infrastructure will eventually have their own package, upon which this library will depend. This is mainly because other processors can be written to completement the validation API. For instance:
