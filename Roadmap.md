@@ -12,9 +12,9 @@ While the current stable version does a good job in general, it is not really in
 
 Version 2.0.x removes that limitation. It still retains the ability to redefine URI scopes, preload schemas, support arbitrary schemes etc.
 
-### Separate syntax validation
+### Separate schema syntax validation
 
-Versions 1.x did not allow for separate syntax validation, this version will do. Moreover, schema syntax validation is recursive (_note that the last 1.x version, 1.6.x, will also do this, but less efficiently_).
+Versions 1.x did not allow for separate schema syntax validation, this version will do. Moreover, schema syntax validation is complete and not on demand (_note that the last 1.x version, 1.6.x, will also do this, but less efficiently_).
 
 ### Customized logging/validation behaviour
 
@@ -55,7 +55,7 @@ The validation itself uses such a combination of chained and selected processors
 
 The base interface for this is `ProcessingReport`. It contains logging methods with familiar names like `.debug()`, `.info()`, `.warn()` and `.error()`. As it is an interface, the way to handle messages passed as arguments (which are always `ProcessingMessage`s) is entirely up to implementations.
 
-The bast abstract class implementing this interface allows you to set the logging threshold and exception threshold as well, which is how you can tell the validation process to stop at the first error.
+The base abstract class implementing this interface allows you to set the logging threshold and exception threshold as well, which is how you can tell the validation process to stop at the first error.
 
 ## Future plans
 
