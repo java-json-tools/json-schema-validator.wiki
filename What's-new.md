@@ -1,3 +1,13 @@
+## 1.6.x
+
+### Last 1.x version
+
+2.x will see major changes. This is the last 1.x version.
+
+### Recursive syntax validation
+
+This is the only change in 1.6.x. In all previous 1.x versions, syntax validation was only done on demand; with this version, a schema is fully validated prior to being used.
+
 ## 1.4.x
 
 ### Code examples provided
