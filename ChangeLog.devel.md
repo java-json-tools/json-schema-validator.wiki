@@ -1,3 +1,12 @@
+### 1.99.5
+
+* Complete draft v3/draft v4 validation, with `format`.
+* Implement a first, crude version of a complete validator.
+* New class `ProcessorSelector`: select a processor according to a `Predicate`, with an optional default.
+* Replace tree implementations with thread safe versions.
+* Add methods to `ProcessingReport` interface to get/set log/exception thresholds.
+* Remove all traces of the old API.
+
 ### 1.5.5
 
 One-liner: add HTTPS support by default to the implementation. Requested by issue #37.
