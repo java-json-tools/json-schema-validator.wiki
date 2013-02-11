@@ -5,7 +5,7 @@ This is a pure Java implementation of the validation aspects of JSON Schema. It 
 ## Versions
 
 * development version: <b>1.99.5</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.devel), [Javadoc](http://fge.github.com/json-schema-validator/devel));
-* stable version: <b>1.4.9</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.stable), [Javadoc](http://fge.github.com/json-schema-validator/stable));
+* stable version: <b>1.6.0</b> ([ChangeLog](https://github.com/fge/json-schema-validator/wiki/ChangeLog.stable), [Javadoc](http://fge.github.com/json-schema-validator/stable));
 
 <b>Older versions are not supported anymore</b>.
 
