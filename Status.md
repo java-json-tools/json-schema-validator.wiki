@@ -24,7 +24,6 @@ All validation aspects of draft v3 and (yet to be adopted) draft v4 are supporte
 * formats (however, see below),
 * enums,
 * `$schema` detection,
-* draft v3 hyperschema syntax checking support,
 * etc etc.
 
 ## Limitations
@@ -57,21 +56,15 @@ This is for security reasons. It is perfectly possible to fetch content at, say,
 }
 ```
 
-In this kind of situation, the implementation, by default, ignores what `id` says and takes for granted that the schema's URI is the URI the schema has been fetched from. If you want to trust `id` nevertheless, you have to tell the implementation to trust it explicitly (by using the `.addressingMode()` method of `JsonSchemaFactory.Builder`).
+In this kind of situation, the implementation, by default, ignores what `id` says and takes for granted that the schema's URI is the URI the schema has been fetched from. If you want to trust `id` nevertheless, you have to tell the implementation to trust it explicitly.
 
 #### URIs are fetched only once
 
-This can be viewed as a severe limitation, your mileage may vary. At this moment, the implementation caches a URI dereferencing result only once, and keeps the result cached permanently (unless you re-initialize a `JsonSchemaFactory`).
-
-This limitation is being worked on.
+This can be viewed as a severe limitation, your mileage may vary. At this moment, the implementation caches a URI dereferencing result only once, and keeps the result cached permanently (unless you re-initialize a complete validator...).
 
 ### <tt>format</tt>
 
-This package contains all format attributes defined by draft v3 except for <tt>color</tt> and <tt>style</tt>, and all format attributes defined by draft v4.
-
-There are a few extra format attributes which are not in either specification, in a separate project (note: currently lacking behind):
-
-https://github.com/fge/json-schema-formats
+This library contains all format attributes defined by draft v3 <b>except</b> for <tt>color</tt> and <tt>style</tt>.
 
 ### Limits on <tt>m{in,ax}Length</tt>, <tt>m{in,ax}Items</tt> and `m{in,ax}Properties`
 
@@ -83,31 +76,7 @@ In a schema, these enforce resp. the minimum/maximum length of a string instance
 
 ### Unknown keywords in schemas
 
-Unknown keywords in schemas are purely and simply ignored. <b>Beware of spelling mistakes</b>!
-
-### <tt>divisibleBy</tt>, <tt>exclusiveM{in,ax}imum</tt> <tt>m{in,ax}imum</tt>
-
-Curiously, the draft doesn't say that, for instance, if <tt>exclusiveMinimum</tt> is present, then <tt>minimum</tt> MUST also be present. Neither does it say that the number in <tt>divisibleBy</tt> must not be 0. However, if you have a look at [the schema](http://json-schema.org/draft-03/schema) , you see this:
-
-```json
-{
-    "divisibleBy": {
-        "type": "number",
-        "minimum": 0,
-        "exclusiveMinimum": true,
-        "default": 1
-    },
-    "dependencies": {
-        "exclusiveMinimum": "minimum",
-        "exclusiveMaximum": "maximum"
-    },
-    "etc": "etc"
-}
-```
-
-Which means what it means. Those are therefore enforced at the syntax checking level.
-
-These ambiguities are lifted in draft v4.
+Unknown keywords in schemas will be reported as <b>warnings</b>, not errors. The specification dictates that members which are not keywords be ignored, so beware of spelling mistakes!
 
 ## Discussions about some fine points of the draft
 
@@ -128,14 +97,3 @@ For this reason, the implementation chooses to use Java's <tt>BigDecimal</tt> fo
 The draft is quite clear that regexes should conform to ECMA 262. <b>This rules out <tt>java.util.regex</tt> entirely</b> (for instance, possessive quantifiers, like in <tt>a++</tt>, are legal in Java, but are not supported by ECMA 262). The only Java library (that I know of) in existence which is able to process ECMA 262 regexes is Rhino and its Javascript engine. This project uses it for that very reason (and, again, I don't like inaccuracy).
 
 Also, even though the draft only implies it, please note that **a regex can match anywhere in the input**. Remember this when writing your schemas -- if you want your regex to match the whole input, you **must** anchor it. This is valid for the <tt>pattern</tt> keyword, but also for keys in <tt>patternProperties</tt>. A JSON Schema implementation which doesn't act this way simply does not obey the draft!
-
-### Hostname and email validation
-
-These are two of the format specifications defined by the draft (resp. <tt>host-name</tt> and <tt>email</tt>).
-
-It is unclear which RFCs are authoritative in describing what is allowed/disallowed. The two RFCs chosen to embody what valid representations are allowed are:
-
-* <tt>host-name</tt>: RFC 1034;
-* <tt>email</tt>: RFC 3522.
-
-RFC 1034 does not require that a domain part exist for a hostname, therefore <tt>foo</tt> is considered a valid hostname. RC 3522, on the other hand, specifically mentions that an email address should have a domain part after an "at sign" (ie, <tt>@</tt>). This is my interpretation, and the implementation reflects these choices.
