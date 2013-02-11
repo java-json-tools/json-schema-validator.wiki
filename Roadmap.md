@@ -35,7 +35,7 @@ The main interface is `Processor`. It has two helper classes: `ProcessorChain` a
 Here is a sample code showing what is possible:
 
 ```java
-final Processor<In, Out> choice1 = ProcessorChain.startWith(p1).chainWtih(p2).failOnError().etc().end();
+final Processor<In, Out> choice1 = ProcessorChain.startWith(p1).chainWtih(p2).etc().end();
 final Predicate<In> predicate1 = somePredicate();
 
 // etc etc. And then:
