@@ -1,3 +1,11 @@
+### 1.99.6
+
+* Package reorganization.
+* Some Javadoc completed for already frozen parts.
+* Allow easy processing exception customization; use it in existing processors.
+* More tests and strenghtening of the core API.
+* Create a new schema loading related configuration; use it in one core component.
+
 ### 1.99.5
 
 * Complete draft v3/draft v4 validation, with `format`.
