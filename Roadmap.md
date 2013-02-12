@@ -53,9 +53,19 @@ The validation itself uses such a combination of chained and selected processors
 
 ### Logging
 
-The base interface for this is `ProcessingReport`. It contains logging methods with familiar names like `.debug()`, `.info()`, `.warn()` and `.error()`. As it is an interface, the way to handle messages passed as arguments (which are always `ProcessingMessage`s) is entirely up to implementations.
+The base interface for this is `ProcessingReport`. It contains logging methods with familiar names like `.debug()`, `.info()`, `.warn()` and `.error()`. As it is an interface, the way to handle messages passed as arguments (which are `ProcessingMessage`s, see below) is entirely up to implementations.
 
 The base abstract class implementing this interface allows you to set the logging threshold and exception threshold as well, which is how you can tell the validation process to stop at the first error.
+
+### Logging messages and exceptions
+
+The `ProcessingMessage` class is what processors use to report messages to a `ProcessingReport`, as already mentioned. One feature of processing messages is that they have a builtin exception mechanism, via the `.asException()` method.
+
+By default, the exception thrown is a plain `ProcessingException`. You can change that by using `.setExceptionProvider()` and provide this method with an implementation of `ExceptionProvider`. This allows to differentiate exceptions according to which processor threw the exception.
+
+Note however that all exceptions must be subclasses of `ProcessingException`.
+
+There is also an <b>unchecked</b> exception class called `ProcessingConfigurationError`. As its name says, this class, and its subclasses, are used when configuration errors are encountered. As you cannot alter a validator when it is built, those exceptions are guaranteed never to be thrown while processing.
 
 ## Future plans
 
