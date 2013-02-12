@@ -59,7 +59,7 @@ The base abstract class implementing this interface allows you to set the loggin
 
 ### Logging messages and exceptions
 
-The `ProcessingMessage` class is what processors use to report messages to a `ProcessingReport`, as already mentioned. One feature of processing messages is that they have a builtin exception mechanism, via the `.asException()` method.
+The `ProcessingMessage` class is what processors use to report messages to a `ProcessingReport`, as already mentioned. One feature of processing messages is that they have a builtin exception mechanism, via the `.asException()` method. The base abstract implementation of a report, `AbstractProcessingReport`, uses that (`throw message.asException();`) to throw exceptions when the log level of a message is greater than, or equal to, the exception threshold.
 
 By default, the exception thrown is a plain `ProcessingException`. You can change that by using `.setExceptionProvider()` and provide this method with an implementation of `ExceptionProvider`. This allows to differentiate exceptions according to which processor threw the exception.
 
