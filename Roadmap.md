@@ -65,7 +65,7 @@ By default, the exception thrown is a plain `ProcessingException`. You can chang
 
 Note however that all exceptions must be subclasses of `ProcessingException`.
 
-There is also an <b>unchecked</b> exception class called `ProcessingConfigurationError`. As its name says, this class, and its subclasses, are used when configuration errors are encountered. As you cannot alter a validator when it is built, those exceptions are guaranteed never to be thrown while processing.
+There is also an <b>unchecked</b> exception class called `ProcessingConfigurationError`. As its name says, this class, and its subclasses, are used when configuration errors are encountered. As you cannot alter a validator once it is built (at least, not with this library), those exceptions are guaranteed never to be thrown while processing.
 
 ## Future plans
 
