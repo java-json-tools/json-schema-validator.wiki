@@ -14,7 +14,7 @@ Version 2.0.x removes that limitation. It still retains the ability to redefine 
 
 ### Separate schema syntax validation
 
-Versions 1.x did not allow for separate schema syntax validation, this version will do. Moreover, schema syntax validation is complete and not on demand (_note that the last 1.x version, 1.6.x, will also do this, but less efficiently_).
+Versions 1.x did not allow for separate schema syntax validation, 2.0.x will do, and as a matter of fact, <a href="http://json-schema-validator.herokuapp.com/syntax.html">1.99.x already does</a>. Moreover, schema syntax validation is complete and not on demand (note that the last 1.x version, 1.6.x, also does recursive syntax validation, but less efficiently).
 
 ### Customized logging/validation behaviour
 
