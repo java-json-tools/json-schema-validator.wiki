@@ -1,3 +1,11 @@
+### 1.99.7
+
+* Fix two bugs with `InlineSchemaTree` where it wouldn't find refs which it should have found.
+* Create, test all configuration classes.
+* Create a set of unchecked exceptions for configuration errors.
+* Create the first main user class: `JsonValidator`.
+* Some code cleanup.
+
 ### 1.99.6
 
 * Package reorganization.
