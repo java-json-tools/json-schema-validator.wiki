@@ -1,3 +1,10 @@
+### 1.99.8
+
+* Fix incorrect pointer reporting in subschemas for keywords `disallow`, `type` (draft v3), `allOf`, `anyOf`, `oneOf`.
+* `host-name` format attribute in v3 is `hostname` in v4: fix
+* When encountering a JSON Reference, the array/object subschema calculation should be done on the resolved reference, not the reference itself.
+* Some minor code cleanups.
+
 ### 1.99.7
 
 * Fix two bugs with `InlineSchemaTree` where it wouldn't find refs which it should have found.
