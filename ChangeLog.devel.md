@@ -1,3 +1,10 @@
+### 1.99.9
+
+* Rework caching: cache at the `ValidationProcessor` level and not the indidivual processors.
+* Fix an NPE due to syntax validation wrongly considering a schema as valid, hence triggering the digester to build a digest for inappropriate contents.
+* Make inline dereferencing not resolve "subpointers" anymore (ie, it will not try and resolve `/b` when seeing ref `foo#/a/b` with an id reading `foo#/a`).
+
+
 ### 1.99.8
 
 * Fix incorrect pointer reporting in subschemas for keywords `disallow`, `type` (draft v3), `allOf`, `anyOf`, `oneOf`.
