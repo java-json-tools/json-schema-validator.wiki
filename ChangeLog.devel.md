@@ -1,3 +1,10 @@
+### 1.99.11
+
+* All the core infrastructure is now migrated to -core.
+* Simplify ins/outs of ref resolver and syntax validator processors.
+* Class renaming.
+* Some code simplifications.
+
 ### 1.99.10
 
 * Depend on <a href="https://github.com/fge/json-schema-core">json-schema-core</a>; nearly all core pieces now gone from this package.
