@@ -1,6 +1,6 @@
 ## 1.6.1
 
-* Rewrite `RhinoHelper` so that it plays nicer with older Rhino versions. A problem was at least reported when using YUI, which uses 1.6R7, which would make the JVM failed because the context was sealed.
+* Rewrite `RhinoHelper` so that it plays nicer with older Rhino versions. A problem was at least reported when using YUI, which uses 1.6R7, which would make the JVM fail because the context was sealed.
 
 ## 1.6.0
 
