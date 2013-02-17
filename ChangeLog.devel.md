@@ -1,3 +1,10 @@
+### 1.99.10
+
+* Depend on <a href="https://github.com/fge/json-schema-core">json-schema-core</a>; nearly all core pieces now gone from this package.
+* Simplify JSON Reference handling.
+* Simplify schema tree handling.
+* Some internal code rework for further migration to -core.
+
 ### 1.99.9
 
 * Rework caching: cache at the `ValidationProcessor` level and not the indidivual processors.
