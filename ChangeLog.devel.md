@@ -1,3 +1,7 @@
+### 1.99.12
+
+* Brown paper bag release: fix false "invalid schema" reporting.
+
 ### 1.99.11
 
 * All the core infrastructure is now migrated to -core.
