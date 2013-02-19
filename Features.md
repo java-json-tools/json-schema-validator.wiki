@@ -10,6 +10,16 @@ It also has complete `format` support, except for `color` and `style`.
 
 It also <b>uses ECMA 262 regexes</b>, like the standard dictates, and <b>detects `$schema`</b>, which means it switches automatically between drafts v3 and v4.
 
+### Warning: deliberate break of section 5.1 of draft v3
+
+This section says that custom primitive types (ie, strings) are possible. However, nobody uses that. This implementation therefore purposefully breaks this and bundles with a metaschema which disallows this.
+
+If you want "custom types", the solution is simple enough anyway: use `$ref`. And remember that this library _does_ support this kind of construct:
+
+```json
+{ "type": [ { "$ref": "#/mytype" }, "string", { "$ref": "#/myothertype" } ] }
+```
+ 
 ## Thread-safe, concurrent-friendly validation
 
 This library makes good use of Guava's [LoadingCache](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/cache/LoadingCache.html) to provide validation which is not only thread-safe, but also concurrent-friendly and _very_ fast.
