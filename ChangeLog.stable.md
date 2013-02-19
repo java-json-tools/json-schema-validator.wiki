@@ -1,6 +1,6 @@
 ## 1.6.2
 
-* Bundle a modified draft v3 core metaschema so as to disallow unknown simple types when using it to validate another schema as an instance (breaks section 5.1 of draft v3, but who cares? Nobody uses custom simple types, and union types are supported anyway, so just use that)
+* Bundle a modified draft v3 core metaschema so as to disallow unknown simple types when using it to validate another schema as an instance (breaks section 5.1 of draft v3, but who cares? Nobody uses custom simple types, and union types are supported anyway, so just use that -- and syntax validation already dubbed such schemas as illegal)
 
 ## 1.6.1
 
