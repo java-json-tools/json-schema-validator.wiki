@@ -1,3 +1,19 @@
+### 1.99.14
+
+* Depend on -core 1.0.1
+* More Javadoc
+* More tests
+* Rationalize some method names
+* Add JSON Schema Test Suite
+* Finish `JsonSchemaFactory`
+
+### 1.99.13
+
+* Remove unneeded classes.
+* Use -core 0.99.6: change logging handling in tests.
+* Use `CachingProcessor` instead of `ProcessingCache`.
+* Improve some random code.
+
 ### 1.99.12
 
 * Brown paper bag release: fix false "invalid schema" reporting.
