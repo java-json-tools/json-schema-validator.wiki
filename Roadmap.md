@@ -8,7 +8,7 @@ This page documents various features for future versions (2.2.x and beyond)
 
 The main API is not fully tested. It is simple enough but needs testing nonetheless.
 
-### Make `SyntaxValidator` return its `Processor`
+### Make `SyntaxValidator` return its `Processor` (DONE)
 
 Right now it does not, you have to create a `SyntaxProcessor` by hand. Sure, it is doable, but you lose `$schema` detection -- or you have to duplicate it.
 
