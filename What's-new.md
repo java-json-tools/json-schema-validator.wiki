@@ -19,3 +19,7 @@ The validation draft requires that it be possible. This library offers this poss
 ## Draft v4 is now the default
 
 In 1.x, it was draft v3.
+
+## No more hyper schema syntax validation
+
+This will be reintroduced in a separate package. Unless someone writes a processor for that before I do...
