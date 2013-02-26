@@ -12,6 +12,8 @@ The main API is not fully tested. It is simple enough but needs testing nonethel
 
 Right now it does not, you have to create a `SyntaxProcessor` by hand. Sure, it is doable, but you lose `$schema` detection -- or you have to duplicate it.
 
+_(note: fix is simple enough that it can make it in the next 2.0.x release)_
+
 ### Reorganize exception messages, make them nicer to use
 
 Configuration messages, in particular, could do with some method like:
