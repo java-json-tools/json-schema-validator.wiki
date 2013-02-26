@@ -2,29 +2,11 @@
 
 This page mentions the status of the latest version -- ie, master.
 
-## Major rewrite in progress
-
-The current stable version works fine (some bugs are still found and fixed), but the architecture itself is limitating. A rewrite is therefore in order.
-
-In particular, `id` is a nightmare to handle, and the current stable version does not really do what is dictated by the spec here. Also, reporting is limited, and you cannot do, say, syntax validation only.
-
-All things the current rewrite aims to change.
-
-The writeup below is still up to date for the stable version.
-
 ## What is supported
 
-All validation aspects of draft v3 and (yet to be adopted) draft v4 are supported, apart from the limitations mentioned below. Supported features include:
+All validation aspects of draft v4 and draft v3 are supported, apart from the limitations mentioned below. 
 
-* union types (in <tt>type</tt> _as well as_ in <tt>disallow</tt>) (draft v3),
-* full dependencies (ie, property dependencies as well as schema dependencies) (draft v3),
-* "multiple extends" (ie, an array of schemas) (draft v3),
-* tuple/non-tuple validation for arrays,
-* <tt>$ref</tt> <b>with loop detection</b>,
-* formats (however, see below),
-* enums,
-* `$schema` detection,
-* etc etc.
+This library also detects `$schema` and switches appropriately, has complete `$ref` support (including registering downloaders for arbitrary URI schemes and loop detection), allows to register new keywords/format attributes etc etc.
 
 ## Limitations
 
@@ -42,9 +24,9 @@ There is one element differing from the default Jackson behavior: it is asked to
 
 #### Natively supported schemes
 
-The API supports extension to allow for any scheme to be registered. Natively, the only supported schemes are <tt>resource</tt>, <tt>http</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt> (save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class; support for <tt>https</tt> has deliberately been omitted).
+The API supports extension to allow for any scheme to be registered. Natively, the only supported schemes are <tt>resource</tt>, <tt>http</tt>, <tt>https</tt>, <tt>file</tt>, <tt>ftp</tt> and <tt>jar</tt>. Save for `resource`, these are all the schemes natively sypported by Java's <tt>URL</tt> class.
 
-You can override builtin schemes as well.
+But this also means you have to do with <tt>URL</tt>'s limitations. Fortunately, you can replace a scheme handler with your own.
 
 #### `id` is not trusted by default
 
@@ -66,23 +48,23 @@ This can be viewed as a severe limitation, your mileage may vary. At this moment
 
 This library contains all format attributes defined by draft v3 <b>except</b> for <tt>color</tt> and <tt>style</tt>.
 
+It has a known limitation with `date-time`: in theory, milliseconds are allowed; however, this implementation considers milliseconds in ISO 8601 timestamps as invalid.
+
 ### Limits on <tt>m{in,ax}Length</tt>, <tt>m{in,ax}Items</tt> and `m{in,ax}Properties`
 
 In a schema, these enforce resp. the minimum/maximum length of a string instance, the minimum/maximum number of items of an array instance, and the minimum/maximum number of members in an object instance. This project is Java, as such the implementation won't accept any values for these which are greater than <tt>Integer.MAX_VALUE</tt>, that is 2^31 - 1. You don't have JSON documents <i>that</i> big, do you? Well, OK, some modern NoSQL databases may have JSON data as large, if not even larger.
 
-## What the draft doesn't say explicitly, but which is implicit, and is implemented
-
-(for some definition of "implicit")
+## Discussions about some fine points of the draft
 
 ### Unknown keywords in schemas
 
 Unknown keywords in schemas will be reported as <b>warnings</b>, not errors. The specification dictates that members which are not keywords be ignored, so beware of spelling mistakes!
 
-## Discussions about some fine points of the draft
+Fortunately, you have full control over how reports are logged, so you can easily detect these.
 
-### Ref resolution failure is a fatal error -- even in <tt>disallow</tt>
+### Ref resolution failures are always fatal errors
 
-This is an implementation choice. The draft does not say anything about what should happen in the event of a JSON Reference resolution failure: in this implementation, any reference resolution failure is considered a fatal error, and validation stops immediately (and fails).
+This is an implementation choice. The JSON Reference draft says that reference resolution should fail to complete, and this implementation throws an exception in such a situation.
 
 ### Numeric instance validation
 
