@@ -8,12 +8,6 @@ This page documents various features for future versions (2.2.x and beyond)
 
 The main API is not fully tested. It is simple enough but needs testing nonetheless.
 
-### Make `SyntaxValidator` return its `Processor` (DONE)
-
-Right now it does not, you have to create a `SyntaxProcessor` by hand. Sure, it is doable, but you lose `$schema` detection -- or you have to duplicate it.
-
-_(note: fix is simple enough that it can make it in the next 2.0.x release)_
-
 ### Reorganize exception messages, make them nicer to use
 
 Configuration messages, in particular, could do with some method like:
@@ -32,12 +26,8 @@ Yes, still not done.
 
 Milliseconds _are_ legal. Right now the format attribute fails at validating that.
 
-### More examples
+## Beyond...
 
-Some features are not demoed:
+### Make JSON Schema POJOs?
 
-* syntax validation;
-* reporting configuration;
-* others?
-
-Write examples for these.
+Can it have uses? How would it be done?
