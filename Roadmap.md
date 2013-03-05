@@ -26,6 +26,10 @@ Yes, still not done.
 
 Milliseconds _are_ legal. Right now the format attribute fails at validating that.
 
+### Change `{Array,Object}Schema{Digester,Selector}` to use POJOs, migrate to -core
+
+There is no reason for the production of these to be `JsonNode`s. The selection algorithm is fixed. What is more, making them POJOs will allow them to be more easily reused.
+
 ## Beyond...
 
 ### Make JSON Schema POJOs?
