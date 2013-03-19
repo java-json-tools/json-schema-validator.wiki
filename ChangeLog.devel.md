@@ -1,3 +1,8 @@
+### 2.1.1
+
+* Update -core dependency (including Guava), adapt code.
+* Some error message rework.
+
 ### 2.1.0
 
 * Depend on -core 1.1.1. Change relevant code accordingly.
