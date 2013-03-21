@@ -1,3 +1,8 @@
+### 2.1.2
+
+* Update -core dependency to 1.1.3
+* Update libphonenumber dependency
+
 ### 2.1.1
 
 * Update -core dependency (including Guava), adapt code.
