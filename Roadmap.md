@@ -8,7 +8,7 @@ This page documents various features for future versions (2.2.x and beyond)
 
 The main API is not fully tested. It is simple enough but needs testing nonetheless.
 
-### Reorganize exception messages, make them nicer to use
+### Reorganize exception messages, make them nicer to use (DONE)
 
 Configuration messages, in particular, could do with some method like:
 
@@ -18,11 +18,7 @@ T checkNotNull(final T value);
 
 This check is done a _lot_ in current code and grants this kind of shortcut.
 
-### URI path redirections
-
-Yes, still not done.
-
-### Fix `datetime` format attribute and milliseconds
+### Fix `datetime` format attribute and milliseconds (DONE)
 
 Milliseconds _are_ legal. Right now the format attribute fails at validating that.
 
