@@ -1,3 +1,9 @@
+### 2.1.4
+
+* Update -core dependency.
+* Use resource bundles for all configuration/validation messages (issue #55).
+* Modify pom.xml to allow OSGi-capable deployments (courtesy of Matt Bishop).
+
 ### 2.1.3
 
 * Modify date/time format checkings to accurately check for the required number of digits
