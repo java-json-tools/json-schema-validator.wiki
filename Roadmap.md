@@ -10,21 +10,19 @@ The main API is not fully tested. It is simple enough but needs testing nonethel
 
 ### Reorganize exception messages, make them nicer to use (DONE)
 
-Configuration messages, in particular, could do with some method like:
-
-```java
-T checkNotNull(final T value);
-```
-
-This check is done a _lot_ in current code and grants this kind of shortcut.
+Now using [msg-simple](https://github.com/fge/msg-simple).
 
 ### Fix `datetime` format attribute and milliseconds (DONE)
 
 Milliseconds _are_ legal. Right now the format attribute fails at validating that.
 
-### Change `{Array,Object}Schema{Digester,Selector}` to use POJOs, migrate to -core
+### Reinject all of [json-schema-formats](https://github.com/fge/json-schema-formats) into this package
 
-There is no reason for the production of these to be `JsonNode`s. The selection algorithm is fixed. What is more, making them POJOs will allow them to be more easily reused.
+This project seriously lags behind :(
+
+### Use dependency injection
+
+Rely on -core for that. Guice?
 
 ## Beyond...
 
