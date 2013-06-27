@@ -29,3 +29,9 @@ Rely on -core for that. Guice?
 ### Make JSON Schema POJOs?
 
 Can it have uses? How would it be done?
+
+### Include line numbers in reports?
+
+See (issue #59)[https://github.com/fge/json-schema-validator/issues/59].
+
+This one is tough, since it will require extending `JsonParser`...
