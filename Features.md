@@ -12,7 +12,7 @@ The full validation processor being itself a processor, it means you can chain i
 
 And in addition, it can <b>validate numeric data of arbitrary scale and/or precision</b>. It is still, as far as I know, the only library able to do that.
 
-It also has complete `format` support, except for `color` and `style`.
+It also has complete `format` support, except for `color` and `style`, and adds many other custom format attributes: `md5`, `sha1`, `sha256`, `sha512`, `json-pointer`, `uri-template`, `uuid`.
 
 It also <b>uses ECMA 262 regexes</b>, like the standard dictates, and <b>detects `$schema`</b>, which means it switches automatically between drafts v3 and v4.
 
