@@ -16,11 +16,11 @@ Now using [msg-simple](https://github.com/fge/msg-simple).
 
 Milliseconds _are_ legal. Right now the format attribute fails at validating that.
 
-### Reinject all of [json-schema-formats](https://github.com/fge/json-schema-formats) into this package
+### Reinject all of [json-schema-formats](https://github.com/fge/json-schema-formats) into this package (DONE)
 
 This project seriously lags behind :(
 
-### Use dependency injection
+### Use dependency injection (IN PROGRESS)
 
 Rely on -core for that. Guice?
 
@@ -30,7 +30,7 @@ Rely on -core for that. Guice?
 
 Can it have uses? How would it be done?
 
-### Include line numbers in reports?
+### Include line numbers in reports? (note: in -core)
 
 See (issue #59)[https://github.com/fge/json-schema-validator/issues/59].
 
