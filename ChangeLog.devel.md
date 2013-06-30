@@ -1,3 +1,26 @@
+### 2.1.7
+
+* Import all format attributes from
+  [json-schema-formats](https://github.com/fge/json-schema-formats).
+* Switch to gradle for build.
+* Major dependencies updates; drop ServiceLoader for message bundles.
+* Fix javadoc generation.
+
+### 2.1.6
+
+* Update json-schema-core dependency to 1.1.7.
+* Fix a bug in pom.xml which would cause the service file to not be generated.
+* Fix two places where core messages would not be fetched properly.
+
+### 2.1.5
+
+* Update json-schema-core dependency to 1.1.6.
+* Use [msg-simple](https://github.com/fge/msg-simple) for message bundles.
+* Remove all unchecked exceptions, now unneeded.
+* Improve, test all error messages.
+* pom.xml improvements.
+* Remove obsolete code.
+
 ### 2.1.4
 
 * Update -core dependency.
