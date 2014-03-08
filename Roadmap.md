@@ -20,10 +20,6 @@ Milliseconds _are_ legal. Right now the format attribute fails at validating tha
 
 This project seriously lags behind :(
 
-### Use dependency injection (IN PROGRESS)
-
-Rely on -core for that. Guice?
-
 ## Beyond...
 
 ### Make JSON Schema POJOs?
@@ -32,6 +28,6 @@ Can it have uses? How would it be done?
 
 ### Include line numbers in reports? (note: in -core)
 
-See (issue #59)[https://github.com/fge/json-schema-validator/issues/59].
+See [issue #59](https://github.com/fge/json-schema-validator/issues/59).
 
 This one is tough, since it will require extending `JsonParser`...
