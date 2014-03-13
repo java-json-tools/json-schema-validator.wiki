@@ -9,7 +9,7 @@ Implementing this keyword requires support for [JSON merge-patch](http://tools.i
 * the value of this keyword MUST be a JSON Object;
 * it MUST have two members: `source`, `with`;
 * the value of `source` MUST be a valid JSON Schema;
-* the value of `with` MUST be a valid JSON merge patch.
+* the value of `with` MUST be a JSON Object.
 
 Example:
 
