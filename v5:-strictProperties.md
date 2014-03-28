@@ -5,7 +5,6 @@ This keyword is intended as an alternative to `additionalProperties`.
 ## Syntax
 
 * the value of this keyword MUST be a JSON boolean;
-* if not present, if may be considered present with JSON boolean `false`;
 * when this keyword is present, `additionalProperties` MUST NOT be present.
 
 ## Applicability
