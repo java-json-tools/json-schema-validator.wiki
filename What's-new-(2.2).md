@@ -66,6 +66,12 @@ With 2.2.x you can now redirect full paths; that is, you can tell that all schem
 
 This package now correctly analyzes that `2013-10-10T12:00:00.0+03:00` is a valid ISO 8601 date time; prior to this, only three digits were allowed in milliseconds.
 
+### "Lenient" validation of instance container children
+
+When validating instances, if an array or object was deemed invalid, the process would not attempt to validate its children; you now have the option to validate children nevertheless.
+
+Note however that this can lead to bizarre results since, in this case, there is no guarantee that the schema selected for this or that child (array element or object member) is the one you expected! The implementation will make a best effort at choosing, but that is only it, a best effort...
+
 ### Messages: internationalization and parameterized messages
 
 Thanks to its (new) dependency on [msg-simple](https://github.com/fge/msg-simple), this package now has i18n support for validation messages.
