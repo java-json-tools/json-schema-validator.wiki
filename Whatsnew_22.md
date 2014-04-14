@@ -28,6 +28,10 @@ java -jar path/to/jar --help
 
 to see the full help.
 
+### Better compatibility with OSGi/APK builds
+
+This of course implies that some packages (a lot, in fact) have been moved around; but you should now be able to reliably use this package on OSGi deployments and APK builds.
+
 ## Validation
 
 ### Full ISO 8601 support
