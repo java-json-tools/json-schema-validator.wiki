@@ -28,7 +28,7 @@ java -jar path/to/jar --help
 
 to see the full help.
 
-## Validation and reporting
+## Validation
 
 ### Full ISO 8601 support
 
