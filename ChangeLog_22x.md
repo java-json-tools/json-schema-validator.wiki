@@ -1,6 +1,6 @@
 ### 2.2.2
 
-* (in -core) Don't seal the context; other packages may do so.
+* (in -core) Don't seal the Rhino context; other packages may do so.
 
 ### 2.2.1
 
