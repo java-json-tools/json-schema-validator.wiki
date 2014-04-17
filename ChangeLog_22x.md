@@ -1,3 +1,7 @@
+### 2.2.3
+
+* 2.2.2 was compiled with Java 1.8... Re-release with a version compiled with Java 1.6.
+
 ### 2.2.2
 
 * (in -core) Don't seal the Rhino context; other packages may do so.
