@@ -1,3 +1,7 @@
+### 2.0.4
+
+* (in -core) Don't seal the Rhino context; other packages may do so.
+
 ### 2.0.3
 
 * Fix incorrect string length calculation: count the number of code points in a string, not Java `char`s, which gives incorrect results if the string contains Unicode code points outside the BMP (Basic Multilingual Plane), as, for instance, [U+1F4A9](http://www.fileformat.info/info/unicode/char/1F4A9/index.htm); see issue #92
