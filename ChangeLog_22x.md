@@ -1,3 +1,9 @@
+## 2.2.6
+
+* Fix issue #112: fix circular validation detection; use a "validation stack" to  detect and spot those situations.
+* Depend on -core 1.2.5.
+* Update dependencies for libphonenumber, jsr305.
+
 ### 2.2.5
 
 * Fix issue #102; required modifications to -core, as such depend on newer version of -core.
