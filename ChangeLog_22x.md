@@ -1,4 +1,14 @@
-## 2.2.6
+### 2.2.8
+
+* update important dependencies like libphonenumber and others. See #210 and #209
+
+### 2.2.7
+
+* The secFracs field will support upto 12 chars
+* Switch KeywordValidators to use a factory model
+* Changed JsonSchema to an interface
+
+### 2.2.6
 
 * Fix issue #112: fix circular validation detection; use a "validation stack" to  detect and spot those situations.
 * Depend on -core 1.2.5.
