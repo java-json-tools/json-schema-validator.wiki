@@ -20,7 +20,8 @@
 
 ### 2.2.7
 
-* The secFracs field will support upto 12 chars
+* First time publishing under com.github.java-json-tools.
+* The secFracs field will support up to 12 chars
 * Switch KeywordValidators to use a factory model
 * Changed JsonSchema to an interface
 
